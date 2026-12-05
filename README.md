@@ -1,6 +1,8 @@
 # Ueda-type linearization for singular curves
 
-Supplementary Lean 4 code for *Ueda-type linearization for singular curves* by Takayuki Koike. The reference is the manuscript submitted to arXiv, author’s file version **1.0.1**. The paper is the primary reference for the mathematical statements and proofs. OpenAI Codex was used to develop the Lean implementation.
+This repository contains supplementary Lean 4 code for Takayuki Koike’s preprint *Ueda-type linearization for singular curves*. The paper is the primary reference for the mathematical statements and proofs.
+
+At the author’s request, OpenAI Codex generated the Lean code from the completed manuscript. ChatGPT helped prepare the documentation. The author has not independently reviewed the formal statements or proofs in Lean.
 
 ## From the manuscript to the code
 
@@ -58,14 +60,14 @@ python3 verify_publication.py --fetch-cache --require-clean
 
 The recorded verification covered 378 library modules, 11 top-level checks and an axiom audit of 9,779 declarations. The five new modules were built with their own compiled artifacts removed. The full verification run reused existing build caches. [Recorded results](verification/publication_driver/README_JA.md) · [Five-module build and audit](verification/round70/VERIFICATION_JA.md) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md).
 
-## Reference files
+## Manuscript checksums
 
-These SHA-256 digests identify the author’s local copies of the submitted version. arXiv may generate its own PDF from the submitted source.
+These SHA-256 digests identify the author’s copies of the manuscript files supplied for the formalization cross-check.
 
-| Author’s file | SHA-256 |
+| Manuscript file | SHA-256 |
 | --- | --- |
-| `ms01_arxiv_v1_0_1.pdf` | `fc940cd937fc79490bbc845d089f9f0ad3524dff78b179146a3dd915aecdbb06` |
-| `ms01_arxiv_v1_0_1.zip` | `0ed32c313142456f1cada68bf7830323f6dbed50ebd111870149a6f3eadcac02` |
+| Manuscript PDF | `fc940cd937fc79490bbc845d089f9f0ad3524dff78b179146a3dd915aecdbb06` |
+| TeX source archive | `0ed32c313142456f1cada68bf7830323f6dbed50ebd111870149a6f3eadcac02` |
 
 ## Funding
 
