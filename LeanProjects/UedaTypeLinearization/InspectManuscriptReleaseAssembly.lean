@@ -1,0 +1,13 @@
+module
+public import UedaTypeLinearization.ManuscriptReleaseAssembly
+#check Ueda.Manuscript.theorem_1_1
+#check Ueda.Manuscript.theorem_1_1_intrinsic
+#check Ueda.Manuscript.theorem_1_2_reference
+#check Ueda.Manuscript.theorem_1_2_reference_arbitrary
+#check Ueda.Manuscript.constructed_extension_germ_comparison_proved
+#check Ueda.Ordinary.extension_germ_independent_proved
+#print Ueda.Literature.ReferenceMetricUeda
+#check Ueda.Literature.sameClass_distance_lower
+#check Ueda.Literature.uniformForMetric_transfer
+#check Ueda.compactUnitaryCochainContinuity
+#check Ueda.Flat.trivialNear_of_center_trivial

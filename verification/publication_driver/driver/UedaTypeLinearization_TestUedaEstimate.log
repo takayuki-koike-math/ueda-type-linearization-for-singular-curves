@@ -1,0 +1,47 @@
+Ueda.Manuscript.theorem_1_1_intrinsic {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (hMontel : Ueda.Background.SurfaceMontel X) (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C) (hconn : IsConnected C)
+  (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hfinite : IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+  (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+    (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+      (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+Ueda.Manuscript.theorem_1_2_classical {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C)
+  (hcompact : IsCompact C) (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hEuclidean : Ueda.Background.UnitaryPicardEuclideanPresentation X) (d : Ueda.Ordinary.EuclideanPicardMetric Pic)
+  (hD : Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩)
+  (hNormalization : Ueda.Background.ReducedCurveNormalization X)
+  (hCurveMetric : Ueda.Background.CompactCurveFlatMetric X)
+  (hRiemannMetric : ∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source)
+  (hLie : Ueda.Background.FlatHomExponential) (hconn : IsConnected C)
+  (hlocal : Ueda.Geometry.CurveLocallyIrreducible C) :
+  Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+Ueda.Manuscript.theorem_1_2_classical_arbitrary {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C)
+  (hcompact : IsCompact C) (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hEuclidean : Ueda.Background.UnitaryPicardEuclideanPresentation X) (d : Ueda.Ordinary.EuclideanPicardMetric Pic)
+  (hD : Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩)
+  (hNormalization : Ueda.Background.ReducedCurveNormalization X)
+  (hCurveMetric : Ueda.Background.CompactCurveFlatMetric X)
+  (hRiemannMetric : ∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source)
+  (hLie : Ueda.Background.FlatHomExponential) (hconn : IsConnected C) (hlocal : Ueda.Geometry.CurveLocallyIrreducible C)
+  (L : Ueda.Ordinary.ExtensionOf Pic (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+'Ueda.UedaEstimate.uniform_for_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.referenceMetricUeda_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_classical_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]

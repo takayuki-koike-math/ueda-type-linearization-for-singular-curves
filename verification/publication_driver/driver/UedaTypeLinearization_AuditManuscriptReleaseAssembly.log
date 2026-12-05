@@ -1,0 +1,17 @@
+Release60 project audit passed: 8771 declarations including private declarations; 23 required targets.
+Allowed axioms only: propext, Classical.choice, Quot.sound.
+Both final manuscript theorems use ordinary normal/Picard hypotheses and intrinsic formal triviality. All quantitative models are internal constructions; arbitrary-extension and choice-free versions are checked. All background inputs remain explicit; no new background.
+'Ueda.Manuscript.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_1_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.constructed_extension_germ_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Final statement audit passed: Ueda.Manuscript.theorem_1_1; 20 input binders; no constructed model or BG-019; intrinsic conclusion.
+Final statement audit passed: Ueda.Manuscript.theorem_1_2_reference_arbitrary; 27 input binders; no constructed model or BG-019; intrinsic conclusion.
+Final statement audit passed: Ueda.Manuscript.theorem_1_1_intrinsic; 19 input binders; no constructed model or BG-019; intrinsic conclusion.
+Final statement audit passed: Ueda.Manuscript.theorem_1_2_reference; 26 input binders; no constructed model or BG-019; intrinsic conclusion.
+BG-019 discharge audit passed: theorem proof without external background input; both germ comparisons omit BG-019.
+'Ueda.compactUnitaryCochainContinuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Literature.smoothUniformUeda_of_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_reference_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]

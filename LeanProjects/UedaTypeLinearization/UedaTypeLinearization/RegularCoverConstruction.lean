@@ -1,0 +1,11 @@
+module
+
+public import UedaTypeLinearization.CoverConstruction.IntersectionWitnesses
+public import UedaTypeLinearization.CoverConstruction.CompactTransverseTubes
+public import UedaTypeLinearization.CoverConstruction.RegularProductExtension
+public import UedaTypeLinearization.CoverConstruction.FiniteRegularCover
+public import UedaTypeLinearization.CoverConstruction.MixedCenterShrinking
+public import UedaTypeLinearization.CoverConstruction.MixedAmbientCover
+public import UedaTypeLinearization.CoverConstruction.CoverExtensionBridge
+
+/-! Round13 opt-in aggregate. New and not compiled in the delivery environment. -/

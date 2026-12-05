@@ -1,0 +1,17 @@
+name = "UedaTypeLinearization"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["UedaTypeLinearization"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "SiegelMajorant"
+path = "../SiegelMajorant"
+
+[[lean_lib]]
+name = "UedaTypeLinearization"

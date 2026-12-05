@@ -1,0 +1,14 @@
+Round61 project audit passed: 8844 declarations; 19 required targets.
+Allowed axioms only: propext, Classical.choice, Quot.sound.
+Ueda discharge signature passed: Ueda.Flat.transition_distance_bound; only existing qualitative metric/Lie premises.
+Ueda discharge signature passed: Ueda.UedaEstimate.normalized_distance_estimate; only existing qualitative metric/Lie premises.
+Ueda discharge signature passed: Ueda.UedaEstimate.uniform_for_metric; only existing qualitative metric/Lie premises.
+Ueda discharge signature passed: Ueda.referenceMetricUeda_proved; only existing qualitative metric/Lie premises.
+Ueda discharge signature passed: Ueda.smoothUniformUeda_proved; only existing qualitative metric/Lie premises.
+Final manuscript signature passed without LIT-001 or BG-019: Ueda.Manuscript.theorem_1_1_intrinsic.
+Final manuscript signature passed without LIT-001 or BG-019: Ueda.Manuscript.theorem_1_2_classical.
+Final manuscript signature passed without LIT-001 or BG-019: Ueda.Manuscript.theorem_1_2_classical_arbitrary.
+'Ueda.Flat.transition_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.UedaEstimate.uniform_for_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_classical_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]

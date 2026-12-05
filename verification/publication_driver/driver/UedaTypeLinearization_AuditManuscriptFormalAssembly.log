@@ -1,0 +1,6 @@
+Round57 project audit passed: 8744 declarations including private declarations; 20 required targets.
+Allowed axioms only: propext, Classical.choice, Quot.sound.
+Ordinary Cartier atlases, actual ambient germs at all formal orders, arbitrary extension choice independence, and the genuine tensor Picard meaning are proved; no new background.
+'Ueda.Manuscript.infiniteType_extension_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.infiniteType_iff_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Formal.flat_transition_jet_is_ambient_germ' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+Round58 project audit passed: 8756 declarations including private declarations; 13 required targets.
+Allowed axioms only: propext, Classical.choice, Quot.sound.
+Both final manuscript theorems use ordinary normal/Picard hypotheses and intrinsic formal triviality. All quantitative models are internal constructions; arbitrary-extension and choice-free versions are checked. All background inputs remain explicit; no new background.
+'Ueda.Manuscript.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_1_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.constructed_extension_germ_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Final statement audit passed: Ueda.Manuscript.theorem_1_1; 20 input binders; no constructed model or BG-019; intrinsic conclusion.
+Final statement audit passed: Ueda.Manuscript.theorem_1_2; 27 input binders; no constructed model or BG-019; intrinsic conclusion.
+Final statement audit passed: Ueda.Manuscript.theorem_1_1_intrinsic; 19 input binders; no constructed model or BG-019; intrinsic conclusion.
+Final statement audit passed: Ueda.Manuscript.theorem_1_2_intrinsic; 26 input binders; no constructed model or BG-019; intrinsic conclusion.

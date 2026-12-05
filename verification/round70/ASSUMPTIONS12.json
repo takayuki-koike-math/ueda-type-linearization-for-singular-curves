@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "remaining_classical_count": 12,
+  "remaining_literature_count": 0,
+  "previous_assumptions_sha256": "6ab98c9cb6e37df0895763a09b4963ec0d2742591ee1be81000a18e370b6b490",
+  "external": [
+    {
+      "id": "C01",
+      "name": "Ueda.Background.PolydiscSteinExtension",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/LocalExtension/SteinRemainderBridge.lean",
+      "declaration_line": 37,
+      "source_sha256": "13423d0d6d4f8a8f2c225c5821f5a1a590efb2b15ab9cce0477d83bca559326f",
+      "statement_and_reference_ja": "多重円板内の解析的零集合上の正則関数は同じ開多重円板へ正則延長できる。Cartan Bの標準的帰結。既存照合はAgler–McCarthy, Theorem 1.1, p.289",
+      "exclusions_ja": "有界性、線形な選択、作用素ノルム、次数独立Dは結論にない"
+    },
+    {
+      "id": "C02",
+      "name": "Ueda.Background.PlaneWeierstrassPreparation",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/LocalExtension/WeierstrassPreparationInput.lean",
+      "declaration_line": 66,
+      "source_sha256": "508ffded89b828884dd875c04c9f7d1c1ca5ede066997a77b62cb70282427ddf",
+      "statement_and_reference_ja": "非零関数芽に線形座標変更後のWeierstrass準備。Demailly II.(2.1), pp.79–80",
+      "exclusions_ja": "`PlanePreparation` 全フィールドを確認。単元・monic多項式・局所半径まで。最終根分離、collar、拡張作用素なし"
+    },
+    {
+      "id": "C04",
+      "name": "Ueda.Background.PlaneHolomorphicAnalytic",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/ReducedCurveGeometry.lean",
+      "declaration_line": 58,
+      "source_sha256": "461196c218f343d7eee59a2785f93a20d959548cdcb7a7cfb7d312919f01de16",
+      "statement_and_reference_ja": "開集合上の複素正則関数の解析性。ANNS III.1.18, pp.353–354",
+      "exclusions_ja": "複素 `ContDiffOn ℂ`。実C∞から解析性を仮定していない"
+    },
+    {
+      "id": "C06",
+      "name": "Ueda.Background.ReducedCurveLocalEquations",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/ReducedCurveGeometry.lean",
+      "declaration_line": 72,
+      "source_sha256": "461196c218f343d7eee59a2785f93a20d959548cdcb7a7cfb7d312919f01de16",
+      "statement_and_reference_ja": "非特異曲面の被約曲線は局所Cartier。ANNS III.2.60、III.1.33、III.2.37、III.2.163",
+      "exclusions_ja": "実際の全消滅イデアルの局所生成元。指定平坦フレーム、良い被覆、評価は返さない"
+    },
+    {
+      "id": "C12",
+      "name": "Ueda.Background.CurveNormalizationOneDimensionalConsequences",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CurveNormalizationStatement.lean",
+      "declaration_line": 70,
+      "source_sha256": "3cee4353c252d55db214247d809d351a9837ab4e7f8e1fe1b50cc2da8f32a250",
+      "statement_and_reference_ja": "岡の第三連接性定理の有限正規化（ANNS III.2.167、印刷p.509）と、一次元正規空間がRiemann面であること・ファイバーと局所枝の対応という標準的帰結。有限なRiemann面からのproper全射正則写像と枝の条件に分けた。旧C12とLeanで同値。正規化層の連接性そのものの正式化ではない。",
+      "exclusions_ja": "`NormalizedCurve` にコンパクト性・同相性・被覆・距離下界・解評価は入っていない",
+      "previous_name": "Ueda.Background.ReducedCurveNormalization",
+      "equivalence_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_iff"
+    },
+    {
+      "id": "C13",
+      "name": "Ueda.Background.CompactCurveFlatMetric",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/FlatLieGeometry.lean",
+      "declaration_line": 25,
+      "source_sha256": "9c0a34ff91bd685ed42367d1d3ab93af26c1c639ae8ab7ebbb34670e3400c3ba",
+      "statement_and_reference_ja": "compact reduced curveのunitary指標群と、固定有限被覆で自明化可能な閉部分群のEuclidean幾何。ANNS II.3.81、III.2.55、p.549の記述",
+      "exclusions_ja": "実cocycle商の自然位相を指定。正規化引戻しの単射性・大域距離下界・解析評価なし"
+    },
+    {
+      "id": "C14",
+      "name": "Ueda.Background.CompactRiemannFlatMetric",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/FlatLieGeometry.lean",
+      "declaration_line": 33,
+      "source_sha256": "9c0a34ff91bd685ed42367d1d3ab93af26c1c639ae8ab7ebbb34670e3400c3ba",
+      "statement_and_reference_ja": "compact Riemann面の有限円板被覆について同じ幾何。円板上の局所系は自明",
+      "exclusions_ja": "任意の歪んだ不変距離を許す仮定ではない。束に対する解析評価なし"
+    },
+    {
+      "id": "C15",
+      "name": "Ueda.Background.FlatHomExponential",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/FlatLieGeometry.lean",
+      "declaration_line": 42,
+      "source_sha256": "9c0a34ff91bd685ed42367d1d3ab93af26c1c639ae8ab7ebbb34670e3400c3ba",
+      "statement_and_reference_ja": "compact abelian Lie群の連続準同型を局所指数座標で線形化。Lie群の通常の指数写像の自然性。Etingof Theorems 3.13, 7.5",
+      "exclusions_ja": "`ExponentialPullbackData` に線形写像の単射性・正の最小特異値・大域距離下界を入れていない"
+    },
+    {
+      "id": "C16",
+      "name": "Ueda.Background.SurfaceFlatNeighborhoodExtension",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/FlatNeighborhoodExtension.lean",
+      "declaration_line": 44,
+      "source_sha256": "327f96bf7bcf13d25c14d422c9e863feb64936100eb343e47d5db39beb8507e4",
+      "statement_and_reference_ja": "コンパクト中心上のunitary LC cocycleを、有限細分後に開近傍へ延長。ANNS II.3.115(i),(iii)、II.3.117",
+      "exclusions_ja": "法線フレームへの適合、形式自明性、解析線形化なし。通常の局所系の近傍連続性"
+    },
+    {
+      "id": "C17",
+      "name": "Ueda.Background.OrdinaryLineBundleClassification",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Ordinary/OrdinaryPicardBackground.lean",
+      "declaration_line": 88,
+      "source_sha256": "628757118f416d0989d10189c2bb4e26583ced17f71d71b0a825c8b8755cb289",
+      "statement_and_reference_ja": "実際の階数1層の同型類上のPicard群、実テンソル積、unitary cocycleの貼り合わせ。ANNS II.3.103–104、III.2.58、III.2.123",
+      "exclusions_ja": "`PicardTheory` にflat類の単射性、ねじれ反映、位数一致、距離評価を入れていない。それらは下流で証明"
+    },
+    {
+      "id": "C18",
+      "name": "Ueda.Background.UnitaryPicardEuclideanPresentation",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Ordinary/UnitaryPicardGeometry.lean",
+      "declaration_line": 91,
+      "source_sha256": "b40391d5d4a9e55349b6b8880f15d8cc4342ac08afba6eb15304f7952d5b8281",
+      "statement_and_reference_ja": "全unitary局所系を表示する有限被覆と、通常P(C)の自然位相・Euclidean距離の被覆商への移送。ANNS II.3.81、III.2.55、III.2.123、p.549",
+      "exclusions_ja": "入力として既に証明したflat単射性を要求する。`FullEuclideanCover` の全射・等長性はこの分類・距離移送の内容。Diophantine下界そのものは返さない"
+    },
+    {
+      "id": "D01",
+      "name": "Ueda.Background.SurfacePointKrullDimensionTwo",
+      "status": "external_classical_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/ReducedGeneratorFromDimension.lean",
+      "declaration_line": 65,
+      "source_sha256": "87897e3e272744ab5b40c9c59ff517d1f33f70afb3f7c6d47af1767a2f8694c3",
+      "statement_and_reference_ja": "複素曲面の正則関数芽環のKrull次元は2。ANNS v1.2、Definition III.2.40直後、印刷頁423/PDF頁441。局所座標による随伴次数環とHilbert–Poincareの計算。",
+      "exclusions_ja": "曲線の生成元・被覆・正規化・距離・上田評価を含まない。実際のHolomorphicAlongの芽環に対するこの事実は未証明の外部入力。"
+    }
+  ],
+  "discharged": [
+    {
+      "id": "C09",
+      "proof": "Ueda.Background.regularCurveGeneratorDerivative_of_analytic",
+      "inputs": [
+        "C04"
+      ]
+    },
+    {
+      "id": "C07",
+      "proof": "Ueda.Background.reducedCurveGeneratorsReduced_of_dimension",
+      "inputs": [
+        "D01"
+      ]
+    },
+    {
+      "id": "C10",
+      "proof": "Ueda.Background.compactReducedNormRigidity_of_normalization",
+      "inputs": [
+        "C12"
+      ]
+    },
+    {
+      "id": "C11",
+      "proof": "Ueda.Background.surfaceMontel_proved",
+      "inputs": []
+    },
+    {
+      "id": "C08",
+      "proof": "Ueda.Background.reducedCurveSingularLocus_of_preparation",
+      "inputs": [
+        "C02",
+        "C03",
+        "C04",
+        "C06",
+        "D01"
+      ],
+      "effective_external_inputs_after_C03_derivation": [
+        "C02",
+        "C04",
+        "C06",
+        "D01"
+      ]
+    },
+    {
+      "id": "C03",
+      "proof": "Ueda.Background.reducedWeierstrassSimpleFibres_proved",
+      "inputs": []
+    },
+    {
+      "id": "C05",
+      "proof": "Ueda.Background.surfacePointNoetherian_proved",
+      "inputs": [
+        "C02",
+        "C04"
+      ]
+    }
+  ],
+  "c11_status": "proved_without_external_background",
+  "c08_status": "proved_from_five_existing_inputs",
+  "note_ja": "C05を既存のC02・C04から導出。独立古典12件・上田評価0件。新しい外部入力なし。",
+  "c03_status": "proved_without_external_background",
+  "analytic_coefficient_integral_closedness": "proved_without_external_background",
+  "c05_status": "proved_from_C02_C04_on_actual_surface_point_rings"
+}

@@ -1,0 +1,10 @@
+TestManuscriptFormalAssembly.lean:36:0: warning: automatically included section variable(s) unused in theorem `Round57Regression.inverse_normal_convention`:
+  [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X]
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace (ℂ × ℂ) X] [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Round57 regression audit passed: 6 declarations; 6 required targets.
+Allowed axioms only: propext, Classical.choice, Quot.sound.

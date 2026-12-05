@@ -1,0 +1,6 @@
+module
+
+public import UedaTypeLinearization.CoverConstruction.BoundaryTraceGeometry
+public import UedaTypeLinearization.CoverConstruction.BoundaryControlledSurfacePatch
+public import UedaTypeLinearization.CoverConstruction.TracedSingularPatches
+public import UedaTypeLinearization.CoverConstruction.BoundaryTraceCoverBridge

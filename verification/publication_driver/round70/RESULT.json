@@ -1,0 +1,143 @@
+{
+  "state": "PASSED",
+  "toolchain": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "old_source_manifest_sha256": "9570133f30e7265b59c4d97384210dc06ded92b7a867ba54bba6dab9f2a52ac6",
+  "additive_cache_present_at_start": {
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneGerms.olean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneGerms.olean.private": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneGerms.olean.server": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneGerms.ilean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneGerms.ir": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/PreparedGermDivision.olean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/PreparedGermDivision.olean.private": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/PreparedGermDivision.olean.server": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/PreparedGermDivision.ilean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/PreparedGermDivision.ir": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneNoetherian.olean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneNoetherian.olean.private": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneNoetherian.olean.server": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneNoetherian.ilean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/AnalyticPlaneNoetherian.ir": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/SurfaceGermNoetherian.olean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/SurfaceGermNoetherian.olean.private": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/SurfaceGermNoetherian.olean.server": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/SurfaceGermNoetherian.ilean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/Background/SurfaceGermNoetherian.ir": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/ManuscriptNoetherianFoundationsAssembly.olean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/ManuscriptNoetherianFoundationsAssembly.olean.private": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/ManuscriptNoetherianFoundationsAssembly.olean.server": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/ManuscriptNoetherianFoundationsAssembly.ilean": true,
+    ".lake/build/lib/lean/UedaTypeLinearization/ManuscriptNoetherianFoundationsAssembly.ir": true
+  },
+  "baseline_caches_reused": true,
+  "full_cold_rebuild": false,
+  "remaining_classical_backgrounds": 12,
+  "remaining_ueda_estimates": 0,
+  "commands": [
+    {
+      "label": "build_additions",
+      "command": [
+        "<ELAN_BIN>/lake",
+        "build",
+        "UedaTypeLinearization.Background.RegularGeneratorDerivative",
+        "UedaTypeLinearization.Background.ReducedGeneratorFromDimension",
+        "UedaTypeLinearization.Background.ClassicalCoverFoundations",
+        "UedaTypeLinearization.ManuscriptFoundationsAssembly",
+        "UedaTypeLinearization.Background.CompactHolomorphicNormRigidity",
+        "UedaTypeLinearization.Background.CompactReducedNormFromNormalization",
+        "UedaTypeLinearization.Background.MontelEquicontinuity",
+        "UedaTypeLinearization.Background.MontelCompactSubsequence",
+        "UedaTypeLinearization.Background.SurfaceMontelCompactStep",
+        "UedaTypeLinearization.Background.SurfaceMontelCountableStep",
+        "UedaTypeLinearization.ManuscriptNormalizedFoundationsAssembly",
+        "UedaTypeLinearization.Background.HolomorphicUniformLimit",
+        "UedaTypeLinearization.Background.RelcompactDomainExhaustion",
+        "UedaTypeLinearization.Background.SurfaceMontelGlobalLimit",
+        "UedaTypeLinearization.Background.SurfaceMontelDerived",
+        "UedaTypeLinearization.ManuscriptMontelFoundationsAssembly",
+        "UedaTypeLinearization.Background.RegularLocusFromCoordinates",
+        "UedaTypeLinearization.Background.PreparedRegularPuncture",
+        "UedaTypeLinearization.Background.SingularLocusFromPreparation",
+        "UedaTypeLinearization.Background.ClassicalLocalFoundations",
+        "UedaTypeLinearization.ManuscriptLocalFoundationsAssembly",
+        "UedaTypeLinearization.Background.WeierstrassFractionAlgebra",
+        "UedaTypeLinearization.Background.AnalyticCoefficientGerms",
+        "UedaTypeLinearization.Background.AnalyticPolynomialFactorBridge",
+        "UedaTypeLinearization.Background.CurveNormalizationStatement",
+        "UedaTypeLinearization.ManuscriptClassicalStatementsAssembly",
+        "UedaTypeLinearization.Background.AnalyticGermIntegralClosure",
+        "UedaTypeLinearization.Background.FiniteCoefficientPolynomial",
+        "UedaTypeLinearization.Background.CoefficientResultantGerms",
+        "UedaTypeLinearization.Background.ReducedWeierstrassDerived",
+        "UedaTypeLinearization.Background.ClassicalAnalyticFoundations",
+        "UedaTypeLinearization.ManuscriptAnalyticFoundationsAssembly",
+        "UedaTypeLinearization.Background.AnalyticGermNoetherian",
+        "UedaTypeLinearization.Background.WeierstrassNoetherianCriterion",
+        "UedaTypeLinearization.Background.ReducedIdealAlgebra",
+        "UedaTypeLinearization.Background.ParametricCauchyDivision",
+        "UedaTypeLinearization.Background.AnalyticPlaneGerms",
+        "UedaTypeLinearization.Background.PreparedGermDivision",
+        "UedaTypeLinearization.Background.AnalyticPlaneNoetherian",
+        "UedaTypeLinearization.Background.SurfaceGermNoetherian",
+        "UedaTypeLinearization.ManuscriptNoetherianFoundationsAssembly"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.016,
+      "log": "build_additions.log",
+      "log_sha256": "8c0c67091f585c7d8d24c610ef67ec25189a730309ef0154240e55eac45ae0ff"
+    },
+    {
+      "label": "audit_surface",
+      "command": [
+        "<ELAN_BIN>/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round70/audits/AuditSurface70.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.428,
+      "log": "audit_surface.log",
+      "log_sha256": "e875ce62ff208abd68fe36ad1bd084b5ecb7e609bd9c0d04415987fc34eb4e22"
+    },
+    {
+      "label": "audit_inherited",
+      "command": [
+        "<ELAN_BIN>/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round70/audits/AuditInherited68.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.02,
+      "log": "audit_inherited.log",
+      "log_sha256": "ee1e02f91390360bc93f0ad9882e9d51af29ca2070d2c5697cf3b643a620e24f"
+    },
+    {
+      "label": "audit_all_sources",
+      "command": [
+        "<ELAN_BIN>/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round70/audits/AuditAllSources70.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.92,
+      "log": "audit_all_sources.log",
+      "log_sha256": "3ee1bebafde4a786563a62619bd412e2fe07867dc5323fd3ae471923cfe5709c"
+    },
+    {
+      "label": "audit_classical_inputs",
+      "command": [
+        "<ELAN_BIN>/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round70/audits/AuditClassicalInputs70.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.117,
+      "log": "audit_classical_inputs.log",
+      "log_sha256": "e9199a9c7392e10609c779d5b15239af0c5214d032f68dfd64dcaecd736bdbaf"
+    }
+  ]
+}

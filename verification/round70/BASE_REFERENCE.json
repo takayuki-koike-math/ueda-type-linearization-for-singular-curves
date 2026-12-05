@@ -1,0 +1,9 @@
+{
+  "base_zip": "ueda_formalization_release61_final.zip",
+  "base_sha256": "4e8cf286fc492f537950b2f4e9821456f88580ae072788cb1a0ba2c8b3fdc414",
+  "previous_zip": "ueda_noetherian_round69_addendum.zip",
+  "previous_sha256": "0ef7117384ad264e2bafb8872214c2f4de71526a51c8410d2ad6b4cea8c494dc",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "previous_thirty_six_sources_included_unchanged": true
+}

@@ -1,0 +1,96 @@
+Ueda.Manuscript.theorem_1_1 {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (hMontel : Ueda.Background.SurfaceMontel X) (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C) (hconn : IsConnected C)
+  (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hfinite : IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0))
+  (L : Ueda.Ordinary.ExtensionOf Pic (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+  (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+    (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+      (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+Ueda.Manuscript.theorem_1_1_intrinsic {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (hMontel : Ueda.Background.SurfaceMontel X) (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C) (hconn : IsConnected C)
+  (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hfinite : IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+  (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+    (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+      (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+Ueda.Manuscript.theorem_1_2_reference {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C)
+  (hcompact : IsCompact C) (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hEuclidean : Ueda.Background.UnitaryPicardEuclideanPresentation X) (d : Ueda.Ordinary.EuclideanPicardMetric Pic)
+  (hD : Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩)
+  (hNormalization : Ueda.Background.ReducedCurveNormalization X)
+  (hCurveMetric : Ueda.Background.CompactCurveFlatMetric X)
+  (hRiemannMetric : ∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source)
+  (hLie : Ueda.Background.FlatHomExponential)
+  (hReference : ∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Literature.ReferenceMetricUeda N.Source)
+  (hconn : IsConnected C) (hlocal : Ueda.Geometry.CurveLocallyIrreducible C) :
+  Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+Ueda.Manuscript.theorem_1_2_reference_arbitrary {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X)
+  (hExtension : Ueda.Background.SurfaceFlatNeighborhoodExtension X) (hNoeth : Ueda.Background.SurfacePointNoetherian X)
+  (hmax : Ueda.Background.CompactReducedNormRigidity X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C)
+  (hcompact : IsCompact C) (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary)
+  (hEuclidean : Ueda.Background.UnitaryPicardEuclideanPresentation X) (d : Ueda.Ordinary.EuclideanPicardMetric Pic)
+  (hD : Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩)
+  (hNormalization : Ueda.Background.ReducedCurveNormalization X)
+  (hCurveMetric : Ueda.Background.CompactCurveFlatMetric X)
+  (hRiemannMetric : ∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source)
+  (hLie : Ueda.Background.FlatHomExponential)
+  (hReference : ∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Literature.ReferenceMetricUeda N.Source)
+  (hconn : IsConnected C) (hlocal : Ueda.Geometry.CurveLocallyIrreducible C)
+  (L : Ueda.Ordinary.ExtensionOf Pic (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+Ueda.Manuscript.constructed_extension_germ_comparison_proved {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (B : Ueda.Geometry.ClassicalCoverFacts X) {C : Set X}
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) {Λ : Type} (V : Λ → Set X) (hV : ∀ (a : Λ), IsOpen (V a))
+  (T : Ueda.Conormal.UnitarySheafPresentation C V hV (Ueda.Conormal.normalModuleSheaf C))
+  (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N) (hmax : Ueda.Background.CompactReducedNormRigidity X)
+  (hc : IsCompact C) {R : Type}
+  (H : Ueda.Flat.NeighborhoodCocycleExtension C V (Ueda.Geometry.recoveredCenterFraming B hC V hV T).transition R)
+  (L : Ueda.Ordinary.ExtensionOf Pic (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  Nonempty (Ueda.Flat.GermIso H.normalModel ↑L)
+Ueda.Ordinary.extension_germ_independent_proved {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] {C : Set X} (P : Ueda.Ordinary.PicardTheory C)
+  (N : Ueda.Ordinary.PicardClass C) (hmax : Ueda.Background.CompactReducedNormRigidity X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hc : IsCompact C) (L M : Ueda.Ordinary.ExtensionOf P N) :
+  Nonempty (Ueda.Flat.GermIso ↑L ↑M)
+@[expose] def Ueda.Literature.ReferenceMetricUeda : (Y : Type) →
+  [inst : TopologicalSpace Y] → [ChartedSpace ℂ Y] → Prop :=
+fun Y [TopologicalSpace Y] [ChartedSpace ℂ Y] =>
+  IsManifold (modelWithCornersSelf ℂ ℂ) (↑⊤) Y →
+    T2Space Y →
+      CompactSpace Y →
+        ConnectedSpace Y →
+          ∀ (I : Type) [Fintype I] (D : I → Ueda.Geometry.HolomorphicDisc Y),
+            (∀ (y : Y), ∃ j, y ∈ (D j).domain) → ∃ Q, Ueda.Literature.UniformForMetric (fun j => (D j).domain) Q
+Ueda.Literature.sameClass_distance_lower {Z J : Type} [TopologicalSpace Z] {V : J → Set Z}
+  (hLie : Ueda.Background.FlatHomExponential) (Q R : Ueda.Flat.EuclideanClassMetric V) :
+  ∃ c, 0 < c ∧ ∀ (x : Ueda.Flat.Class V), c * Ueda.Literature.metricDistance Q x ≤ Ueda.Literature.metricDistance R x
+Ueda.Literature.uniformForMetric_transfer {Y : Type} [TopologicalSpace Y] [ChartedSpace ℂ Y]
+  (hLie : Ueda.Background.FlatHomExponential) {I : Type} (W : I → Set Y) (Q R : Ueda.Flat.EuclideanClassMetric W)
+  (hQ : Ueda.Literature.UniformForMetric W Q) : Ueda.Literature.UniformForMetric W R
+Ueda.compactUnitaryCochainContinuity (X : Type) [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] : Ueda.Background.CompactUnitaryCochainContinuity X
+Ueda.Flat.trivialNear_of_center_trivial {X J : Type} [TopologicalSpace X] [RegularSpace X] {C : Set X} {V : J → Set X}
+  (hC : IsCompact C) (hV : ∀ (j : J), IsOpen (V j)) (hcover : C ⊆ ⋃ j, V j) (t : Ueda.Flat.Cocycle V)
+  (ht : (Ueda.Flat.classOf fun j => Subtype.val ⁻¹' V j) (Ueda.Flat.Cocycle.onCenter V C t) = 1) :
+  ∃ R x, Nonempty (Ueda.Flat.TrivialNear C V t R)

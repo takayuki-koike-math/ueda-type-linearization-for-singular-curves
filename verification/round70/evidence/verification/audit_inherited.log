@@ -1,0 +1,138 @@
+'Ueda.Extension.AnalyticCoefficientGerm.analyticCoefficientIntegrallyClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ueda.Background.reducedWeierstrassSimpleFibres_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_1_analytic_foundations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_1_analytic_foundations_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_analytic_foundations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ueda.Manuscript.theorem_1_2_analytic_foundations_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXACT C03 PROOF BOUNDARY PASSED: original ReducedWeierstrassSimpleFibres; no extra parameter.
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.exists_parameter_pow_mul_unit: ∀
+  (a : Ueda.Extension.AnalyticCoefficientGerm),
+  a ≠ 0 → ∃ n u, a = Ueda.Extension.AnalyticCoefficientGerm.parameter ^ n * ↑u
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.analytic_germ_dvd_total: ∀
+  (a b : Ueda.Extension.AnalyticCoefficientGerm), a ∣ b ∨ b ∣ a
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.analyticCoefficientValuationRing: ValuationRing
+  Ueda.Extension.AnalyticCoefficientGerm
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.analyticCoefficientIntegrallyClosed: IsIntegrallyClosed
+  Ueda.Extension.AnalyticCoefficientGerm
+PROVED HELPER BOUNDARY Ueda.Extension.finiteCoefficientPolynomial_map: ∀ {R : Type u_1} {S : Type u_2}
+  [inst : Semiring R] [inst_1 : Semiring S] (a : ℕ → R) (n : ℕ) (φ : R →+* S),
+  Polynomial.map φ (Ueda.Extension.finiteCoefficientPolynomial a n) =
+    Ueda.Extension.finiteCoefficientPolynomial (fun i => φ (a i)) n
+PROVED HELPER BOUNDARY Ueda.Extension.finiteCoefficientPolynomial_monic_degree: ∀ {R : Type u_1} [inst : Semiring R]
+  [Nontrivial R] (a : ℕ → R) (k : ℕ),
+  a k = 1 →
+    (Ueda.Extension.finiteCoefficientPolynomial a (k + 1)).Monic ∧
+      (Ueda.Extension.finiteCoefficientPolynomial a (k + 1)).natDegree = k
+PROVED HELPER BOUNDARY Ueda.Extension.functionCoefficientPolynomial_resultant: ∀ (c : ℂ → ℕ → ℂ) (k : ℕ),
+  (Ueda.Extension.functionCoefficientPolynomial c (k + 1)).resultant
+      (Polynomial.derivative (Ueda.Extension.functionCoefficientPolynomial c (k + 1))) k (k - 1) =
+    Ueda.Extension.coefficientResultant c k
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.finite_polynomial_germ_map: ∀
+  (a : ℕ → Ueda.Extension.AnalyticCoefficientGerm) (c : ℂ → ℕ → ℂ) (n : ℕ),
+  (∀ i < n, ↑(a i) = ↑fun x => c x i) →
+    Polynomial.map Ueda.Extension.analyticCoefficientSubring.subtype (Ueda.Extension.finiteCoefficientPolynomial a n) =
+      Polynomial.map (Filter.Germ.coeRingHom (nhds 0)) (Ueda.Extension.functionCoefficientPolynomial c n)
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.finite_polynomial_value_map: ∀
+  (a : ℕ → Ueda.Extension.AnalyticCoefficientGerm) (c : ℂ → ℕ → ℂ) (n : ℕ),
+  (∀ i < n, ↑(a i) = ↑fun x => c x i) →
+    Polynomial.map Ueda.Extension.AnalyticCoefficientGerm.value (Ueda.Extension.finiteCoefficientPolynomial a n) =
+      Ueda.Extension.coefficientPolynomial c n 0
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.finite_polynomial_plane: ∀
+  (a : ℕ → Ueda.Extension.AnalyticCoefficientGerm) (c : ℂ → ℕ → ℂ) (n : ℕ),
+  (∀ i < n, ↑(a i) = ↑fun x => c x i) →
+    Ueda.Extension.AnalyticCoefficientGerm.planePolynomial (Ueda.Extension.finiteCoefficientPolynomial a n) =
+      ↑fun z => Polynomial.eval z.2 (Ueda.Extension.coefficientPolynomial c n z.1)
+PROVED HELPER BOUNDARY Ueda.Extension.AnalyticCoefficientGerm.finite_resultant_germ: ∀
+  (a : ℕ → Ueda.Extension.AnalyticCoefficientGerm) (c : ℂ → ℕ → ℂ) (k : ℕ),
+  (∀ i < k + 1, ↑(a i) = ↑fun x => c x i) →
+    ↑((Ueda.Extension.finiteCoefficientPolynomial a (k + 1)).resultant
+          (Polynomial.derivative (Ueda.Extension.finiteCoefficientPolynomial a (k + 1))) k (k - 1)) =
+      ↑(Ueda.Extension.coefficientResultant c k)
+EXACT FIVE-FIELD RECORD PASSED: no simpleFibres or singularLocus constructor field.
+C03-FREE MANUSCRIPT ENDPOINT Ueda.Manuscript.theorem_1_1_analytic_foundations: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [inst_3 : T2Space X]
+  (B : Ueda.Geometry.ClassicalAnalyticFoundations X),
+  Ueda.Background.SurfaceFlatNeighborhoodExtension X →
+    Ueda.Background.SurfacePointNoetherian X →
+      Ueda.Background.CurveNormalizationOneDimensionalConsequences X →
+        ∀ (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+          IsCompact C →
+            IsConnected C →
+              ∀ (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+                (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N),
+                Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary →
+                  IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0) →
+                    have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+                    (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                        Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+                      (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                          Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+                        (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                          Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+C03-FREE MANUSCRIPT ENDPOINT Ueda.Manuscript.theorem_1_1_analytic_foundations_arbitrary: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X]
+  [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [inst_3 : T2Space X]
+  (B : Ueda.Geometry.ClassicalAnalyticFoundations X),
+  Ueda.Background.SurfaceFlatNeighborhoodExtension X →
+    Ueda.Background.SurfacePointNoetherian X →
+      Ueda.Background.CurveNormalizationOneDimensionalConsequences X →
+        ∀ (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+          IsCompact C →
+            IsConnected C →
+              ∀ (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+                (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N),
+                Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary →
+                  IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0) →
+                    ∀ (L : Ueda.Ordinary.ExtensionOf Pic (Ueda.Ordinary.manuscriptNormalClass A0)),
+                      have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+                      (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔
+                          Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+                        (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+                          (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+C03-FREE MANUSCRIPT ENDPOINT Ueda.Manuscript.theorem_1_2_analytic_foundations: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [inst_3 : T2Space X]
+  (B : Ueda.Geometry.ClassicalAnalyticFoundations X),
+  Ueda.Background.SurfaceFlatNeighborhoodExtension X →
+    Ueda.Background.SurfacePointNoetherian X →
+      ∀ (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+        IsCompact C →
+          ∀ (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+            (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+            (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary),
+            Ueda.Background.UnitaryPicardEuclideanPresentation X →
+              ∀ (d : Ueda.Ordinary.EuclideanPicardMetric Pic),
+                Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩ →
+                  Ueda.Background.CurveNormalizationOneDimensionalConsequences X →
+                    Ueda.Background.CompactCurveFlatMetric X →
+                      (∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source) →
+                        Ueda.Background.FlatHomExponential →
+                          IsConnected C →
+                            Ueda.Geometry.CurveLocallyIrreducible C →
+                              (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                                Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+C03-FREE MANUSCRIPT ENDPOINT Ueda.Manuscript.theorem_1_2_analytic_foundations_arbitrary: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X]
+  [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [inst_3 : T2Space X]
+  (B : Ueda.Geometry.ClassicalAnalyticFoundations X),
+  Ueda.Background.SurfaceFlatNeighborhoodExtension X →
+    Ueda.Background.SurfacePointNoetherian X →
+      ∀ (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+        IsCompact C →
+          ∀ (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+            (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+            (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary),
+            Ueda.Background.UnitaryPicardEuclideanPresentation X →
+              ∀ (d : Ueda.Ordinary.EuclideanPicardMetric Pic),
+                Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩ →
+                  Ueda.Background.CurveNormalizationOneDimensionalConsequences X →
+                    Ueda.Background.CompactCurveFlatMetric X →
+                      (∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source) →
+                        Ueda.Background.FlatHomExponential →
+                          IsConnected C →
+                            Ueda.Geometry.CurveLocallyIrreducible C →
+                              ∀ (L : Ueda.Ordinary.ExtensionOf Pic (Ueda.Ordinary.manuscriptNormalClass A0)),
+                                Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔
+                                  Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+ROUND68 AUDIT PASSED: 58 new declarations; exact C03 proof; 5 input fields; 4 manuscript endpoints.

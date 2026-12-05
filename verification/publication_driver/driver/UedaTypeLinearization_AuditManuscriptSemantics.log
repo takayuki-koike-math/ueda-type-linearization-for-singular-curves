@@ -1,0 +1,523 @@
+Background namespace inventory passed: 20 historical definitions. BG-019 is now proved; SmoothUniformUeda is derived from ReferenceMetricUeda. Remaining external inputs: 18 classical plus 1 literature estimate.
+PREMISE Ueda.Background.PolydiscSteinExtension: ∀ (a b : ℝ),
+  0 < a →
+    0 < b →
+      ∀ (g f : ℂ × ℂ → ℂ),
+        AnalyticOnNhd ℂ g (Ueda.Extension.planePolydisc a b) →
+          Ueda.LocallyHolomorphicOnSubset 𝓘(ℂ, ℂ × ℂ) {z | z ∈ Ueda.Extension.planePolydisc a b ∧ g z = 0} f →
+            ∃ F,
+              AnalyticOnNhd ℂ F (Ueda.Extension.planePolydisc a b) ∧
+                EqOn F f {z | z ∈ Ueda.Extension.planePolydisc a b ∧ g z = 0}
+PREMISE Ueda.Background.PlaneWeierstrassPreparation: ∀ (Ω : Set (ℂ × ℂ)),
+  IsOpen Ω →
+    0 ∈ Ω →
+      ∀ (s : ℂ × ℂ → ℂ),
+        AnalyticOnNhd ℂ s Ω →
+          s 0 = 0 → (¬∀ᶠ (z : ℂ × ℂ) in 𝓝 0, s z = 0) → Nonempty (Ueda.Extension.PlanePreparation s Ω)
+PREMISE Ueda.Background.ReducedWeierstrassSimpleFibres: ∀ (c : ℂ → ℕ → ℂ) (κ : ℕ),
+  0 < κ →
+    ∀ (R : ℝ),
+      0 < R →
+        (∀ i < κ + 1, AnalyticOnNhd ℂ (fun x => c x i) (Metric.ball 0 R)) →
+          (∀ x ∈ Metric.ball 0 R, c x κ = 1) →
+            (∀ i < κ, c 0 i = 0) →
+              Ueda.Extension.NoRepeatedAnalyticFactorAt
+                  (fun z => Polynomial.eval z.2 (Ueda.Extension.coefficientPolynomial c (κ + 1) z.1)) 0 →
+                ∃ᶠ (x : ℂ) in 𝓝 0, (Ueda.Extension.coefficientPolynomial c (κ + 1) x).Separable
+PREMISE Ueda.Background.PlaneHolomorphicAnalytic: ∀ (V : Set (ℂ × ℂ)),
+  IsOpen V → ∀ (f : ℂ × ℂ → ℂ), ContDiffOn ℂ ∞ f V → AnalyticOnNhd ℂ f V
+PREMISE Ueda.Background.SurfacePointNoetherian: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X] =>
+  ∀ (p : X), IsNoetherianRing ↥(Ueda.HolomorphicAlong 𝓘(ℂ, ℂ × ℂ) {p})
+PREMISE Ueda.Background.ReducedCurveLocalEquations: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] =>
+  ∀ (C : Set X), Ueda.Geometry.ReducedAnalyticCurve C → ∀ (p : ↑C), Nonempty (Ueda.Conormal.DefiningEquationAt C p)
+PREMISE Ueda.Background.ReducedCurveGeneratorsReduced: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] =>
+  ∀ (C : Set X),
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      ∀ (V : Set X) (hV : IsOpen V) (f : X → ℂ) (hf : ContMDiffOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) ∞ f V) (p : X) (hp : p ∈ C ∩ V),
+        Ideal.span {Ueda.Main.scalarPointGerm V hV f hf p ⋯} = Ueda.centerStalkIdeal 𝓘(ℂ, ℂ × ℂ) C p →
+          Ueda.Extension.NoRepeatedAnalyticFactorAt (Ueda.Extension.surfaceEquationInChart p f) 0
+PREMISE Ueda.Background.ReducedCurveSingularLocus: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X] =>
+  ∀ (C : Set X),
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      IsClosed (Ueda.Geometry.singularSet C) ∧ _root_.IsDiscrete (Ueda.Geometry.singularSet C)
+PREMISE Ueda.Background.RegularCurveGeneratorDerivative: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] =>
+  ∀ (C V : Set X) (hV : IsOpen V) (f : X → ℂ) (hf : ContMDiffOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) ∞ f V) (p : X) (hp : p ∈ C ∩ V),
+    Ueda.Geometry.IsRegularAt C p →
+      Ideal.span {Ueda.Main.scalarPointGerm V hV f hf p ⋯} = Ueda.centerStalkIdeal 𝓘(ℂ, ℂ × ℂ) C p →
+        Nonempty (Ueda.Extension.PrescribedRegularEquation (fun x => V) (fun x => f) p)
+PREMISE Ueda.Background.CompactReducedNormRigidity: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X),
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      IsCompact C →
+        ∀ (J : Type) (V : J → Set X),
+          (∀ (j : J), IsOpen (V j)) →
+            C ⊆ ⋃ j, V j →
+              ∀ (f : J → X → ℂ),
+                (∀ (j : J), Ueda.LocallyHolomorphicOnSubset 𝓘(ℂ, ℂ × ℂ) (C ∩ V j) (f j)) →
+                  (∀ (j k : J), ∀ x ∈ C ∩ V j, x ∈ C ∩ V k → ‖f j x‖ = ‖f k x‖) →
+                    ∀ (j : J), IsLocallyConstant fun x => f j ↑x
+PREMISE Ueda.Background.SurfaceMontel: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X] [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X]
+    [T2Space X] =>
+  ∀ (J : Type) [Fintype J] (V : J → Set X),
+    (∀ (j : J), IsOpen (V j)) →
+      (∀ (j : J), IsCompact (closure (V j))) →
+        ∀ (f : ℕ → J → X → ℂ),
+          (∀ (n : ℕ) (j : J), ContMDiffOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) ∞ (f n j) (V j)) →
+            ∀ (M : ℝ),
+              0 ≤ M →
+                (∀ (n : ℕ) (j : J), ∀ x ∈ V j, ‖f n j x‖ ≤ M) →
+                  ∃ s,
+                    StrictMono s ∧
+                      ∃ a,
+                        (∀ (j : J), ContMDiffOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) ∞ (a j) (V j)) ∧
+                          ∀ (j : J) (K : Set X),
+                            IsCompact K →
+                              K ⊆ V j →
+                                ∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ x ∈ K, ‖f (s n) j x - a j x‖ ≤ ε
+PREMISE Ueda.Background.ReducedCurveNormalization: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X), Ueda.Geometry.ReducedAnalyticCurve C → Nonempty (Ueda.Geometry.NormalizedCurve C)
+PREMISE Ueda.Background.CompactCurveFlatMetric: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X),
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      IsCompact C →
+        ∀ (J : Type) [Fintype J] (V : J → Set X),
+          (∀ (j : J), IsOpen (V j)) →
+            C ⊆ ⋃ j, V j → Nonempty (Ueda.Flat.EuclideanClassMetric fun j => Subtype.val ⁻¹' V j)
+PREMISE Ueda.Background.CompactRiemannFlatMetric: fun Y [TopologicalSpace Y] [ChartedSpace ℂ Y] [IsManifold 𝓘(ℂ, ℂ) ∞ Y]
+    [T2Space Y] =>
+  CompactSpace Y →
+    ∀ (J : Type) [Fintype J] (D : J → Ueda.Geometry.HolomorphicDisc Y),
+      (∀ (y : Y), ∃ j, y ∈ (D j).domain) → Nonempty (Ueda.Flat.EuclideanClassMetric fun j => (D j).domain)
+PREMISE Ueda.Background.FlatHomExponential: ∀ (Z Y J L : Type) [inst : TopologicalSpace Z] [inst_1 : TopologicalSpace Y]
+  (V : J → Set Z) (W : L → Set Y) (Q : Ueda.Flat.EuclideanClassMetric V) (R : Ueda.Flat.EuclideanClassMetric W)
+  (f : Ueda.Flat.Class V →* Ueda.Flat.Class W),
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+      ⇑f →
+    Nonempty
+      (Ueda.Geometry.ExponentialPullbackData f (EuclideanSpace ℝ (Fin Q.dimension))
+        (EuclideanSpace ℝ (Fin R.dimension)))
+PREMISE Ueda.Background.SurfaceFlatNeighborhoodExtension: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X),
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      IsCompact C →
+        ∀ (Λ : Type) (V : Λ → Set X),
+          (∀ (a : Λ), IsOpen (V a)) →
+            C ⊆ ⋃ a, V a →
+              ∀ (t : Ueda.Flat.Cocycle fun a => Subtype.val ⁻¹' V a),
+                ∃ R x, Nonempty (Ueda.Flat.NeighborhoodCocycleExtension C V t R)
+PREMISE Ueda.Background.OrdinaryLineBundleClassification: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X), Ueda.Geometry.ReducedAnalyticCurve C → Nonempty (Ueda.Ordinary.PicardTheory C)
+PREMISE Ueda.Background.UnitaryPicardEuclideanPresentation: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X),
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      IsCompact C →
+        ∀ (P : Ueda.Ordinary.PicardTheory C),
+          (∀ (R : Type) (V : R → Set X) (hV : ∀ (a : R), IsOpen (V a)) (hc : C ⊆ ⋃ a, V a),
+              Function.Injective ⇑(P.toUnitary V hV hc)) →
+            ∀ (d : Ueda.Ordinary.EuclideanPicardMetric P), Nonempty (Ueda.Ordinary.FullEuclideanCover P d)
+PREMISE Ueda.Background.CompactUnitaryCochainContinuity: fun X [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+    [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] =>
+  ∀ (C : Set X),
+    IsCompact C →
+      ∀ (J : Type) (V : J → Set X),
+        (∀ (j : J), IsOpen (V j)) →
+          C ⊆ ⋃ j, V j →
+            ∀ (t : Ueda.Flat.Cocycle V),
+              (Ueda.Flat.classOf fun j => Subtype.val ⁻¹' V j) (Ueda.Flat.Cocycle.onCenter V C t) = 1 →
+                ∃ R x, Nonempty (Ueda.Flat.TrivialNear C V t R)
+PREMISE Ueda.Background.SmoothUniformUeda: fun Y [TopologicalSpace Y] [ChartedSpace ℂ Y] =>
+  IsManifold 𝓘(ℂ, ℂ) ∞ Y →
+    T2Space Y →
+      CompactSpace Y →
+        ConnectedSpace Y →
+          ∀ (J : Type) [Fintype J] (D : J → Ueda.Geometry.HolomorphicDisc Y),
+            (∀ (y : Y), ∃ j, y ∈ (D j).domain) →
+              ∀ (Q : Ueda.Flat.EuclideanClassMetric fun j => (D j).domain),
+                ∃ KY,
+                  0 < KY ∧
+                    ∀ (t : Ueda.Flat.Cocycle fun j => (D j).domain),
+                      (Ueda.Flat.classOf fun j => (D j).domain) t ≠ 1 →
+                        Ueda.FunctionCechCoercive univ (fun j => (D j).domain)
+                          (Ueda.Flat.Cocycle.toComplex (fun j => (D j).domain) t)
+                          (KY / dist 1 ((Ueda.Flat.classOf fun j => (D j).domain) t))
+CARRIER Ueda.Extension.PlanePreparation: {s : ℂ × ℂ → ℂ} →
+  {Ω : Set (ℂ × ℂ)} →
+    (coordinateChange : (ℂ × ℂ) ≃L[ℂ] ℂ × ℂ) →
+      (degree : ℕ) →
+        0 < degree →
+          (baseRadius fiberRadius : ℝ) →
+            0 < baseRadius →
+              0 < fiberRadius →
+                (coefficient : ℂ → ℕ → ℂ) →
+                  (unit : ℂ × ℂ → ℂ) →
+                    MapsTo (⇑coordinateChange) (Ueda.Extension.planePolydisc baseRadius fiberRadius) Ω →
+                      (∀ i < degree + 1, AnalyticOnNhd ℂ (fun x => coefficient x i) (Metric.ball 0 baseRadius)) →
+                        (∀ x ∈ Metric.ball 0 baseRadius, coefficient x degree = 1) →
+                          (∀ i < degree, coefficient 0 i = 0) →
+                            AnalyticOnNhd ℂ unit (Ueda.Extension.planePolydisc baseRadius fiberRadius) →
+                              (∀ z ∈ Ueda.Extension.planePolydisc baseRadius fiberRadius, unit z ≠ 0) →
+                                (∀ z ∈ Ueda.Extension.planePolydisc baseRadius fiberRadius,
+                                    s (coordinateChange z) =
+                                      unit z *
+                                        Polynomial.eval z.2
+                                          (Ueda.Extension.coefficientPolynomial coefficient (degree + 1) z.1)) →
+                                  Ueda.Extension.PlanePreparation s Ω
+CARRIER Ueda.Conormal.DefiningEquationAt: {E X : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace X] →
+        [inst_3 : ChartedSpace E X] →
+          [inst_4 : IsManifold 𝓘(ℂ, E) ∞ X] →
+            {Z : Set X} →
+              {p : ↑Z} →
+                (domain : Set X) →
+                  (isOpen : IsOpen domain) →
+                    ↑p ∈ domain →
+                      (func : X → ℂ) →
+                        (holomorphic : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, ℂ) ∞ func domain) →
+                          (∀ q ∈ domain, func q = 0 ↔ q ∈ Z) →
+                            (∀ (q : X) (hq : q ∈ Z ∩ domain),
+                                Ideal.span {Ueda.Main.scalarPointGerm domain isOpen func holomorphic q ⋯} =
+                                  Ueda.centerStalkIdeal 𝓘(ℂ, E) Z q) →
+                              Ueda.Conormal.DefiningEquationAt Z p
+CARRIER Ueda.Extension.PrescribedRegularEquation: {X Λ : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      {U : Λ → Set X} →
+        {σ : Λ → X → ℂ} →
+          {x : X} →
+            (index : Λ) →
+              (chart : OpenPartialHomeomorph X (ℂ × ℂ)) →
+                (coordinateDomain : Set (ℂ × ℂ)) →
+                  IsOpen coordinateDomain →
+                    coordinateDomain ⊆ chart.target →
+                      x ∈ chart.source →
+                        ↑chart x ∈ coordinateDomain →
+                          ContMDiffOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) ∞ (↑chart) chart.source →
+                            ContMDiffOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) ∞ (↑chart.symm) chart.target →
+                              AnalyticOnNhd ℂ (fun z => σ index (↑chart.symm z)) coordinateDomain →
+                                MapsTo (↑chart.symm) coordinateDomain (U index) →
+                                  deriv (fun t => σ index (↑chart.symm ((↑chart x).1, t))) (↑chart x).2 ≠ 0 →
+                                    Ueda.Extension.PrescribedRegularEquation U σ x
+CARRIER Ueda.Geometry.NormalizedCurve: {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      {C : Set X} →
+        (Source : Type) →
+          [topology : TopologicalSpace Source] →
+            [charted : ChartedSpace ℂ Source] →
+              [manifold : IsManifold 𝓘(ℂ, ℂ) ∞ Source] →
+                [hausdorff : T2Space Source] →
+                  (map : Source → ↑C) →
+                    (ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) ∞ fun y => ↑(map y)) →
+                      IsProperMap map →
+                        Function.Surjective map →
+                          (∀ (x : ↑C), (map ⁻¹' {x}).Finite) →
+                            (∀ (y z : Source),
+                                map y = map z → (Ueda.centerStalkIdeal 𝓘(ℂ, ℂ × ℂ) C ↑(map y)).IsPrime → y = z) →
+                              Ueda.Geometry.NormalizedCurve C
+CARRIER Ueda.Geometry.ExponentialPullbackData: {H : Type u_1} →
+  {H' : Type u_2} →
+    [inst : Group H] →
+      [inst_1 : MetricSpace H] →
+        [inst_2 : Group H'] →
+          [inst_3 : MetricSpace H'] →
+            {f : H →* H'} →
+              {E : Type u_5} →
+                {F : Type u_6} →
+                  [inst_4 : NormedAddCommGroup E] →
+                    [inst_5 : NormedSpace ℝ E] →
+                      [inst_6 : NormedAddCommGroup F] →
+                        [inst_7 : NormedSpace ℝ F] →
+                          (expSource : E → H) →
+                            (expTarget : F → H') →
+                              (linear : E →ₗ[ℝ] F) →
+                                (∀ (v : E), f (expSource v) = expTarget (linear v)) →
+                                  (radius : ℝ) →
+                                    0 < radius →
+                                      InjOn expSource (Metric.ball 0 radius) →
+                                        (domain : Set H) →
+                                          IsOpen domain →
+                                            1 ∈ domain →
+                                              (coord : H → E) →
+                                                (∀ x ∈ domain, dist 1 x = ‖coord x‖) →
+                                                  (∀ x ∈ domain, dist 1 (f x) = ‖linear (coord x)‖) →
+                                                    Ueda.Geometry.ExponentialPullbackData f E F
+CARRIER Ueda.Flat.EuclideanClassMetric: {Z J : Type} →
+  [inst : TopologicalSpace Z] →
+    {V : J → Set Z} →
+      [metric : MetricSpace (Ueda.Flat.Class V)] →
+        inferInstance = Ueda.Flat.classTopology V →
+          [compact : CompactSpace (Ueda.Flat.Class V)] →
+            [topologicalGroup : IsTopologicalGroup (Ueda.Flat.Class V)] →
+              (∀ (a b c : Ueda.Flat.Class V), dist (a * c) (b * c) = dist a b) →
+                (dimension : ℕ) →
+                  (chart : OpenPartialHomeomorph (Ueda.Flat.Class V) (EuclideanSpace ℝ (Fin dimension))) →
+                    1 ∈ chart.source →
+                      ↑chart 1 = 0 →
+                        (∀ (a b : Ueda.Flat.Class V),
+                            a ∈ chart.source →
+                              b ∈ chart.source → a * b ∈ chart.source → ↑chart (a * b) = ↑chart a + ↑chart b) →
+                          (∀ (a b : Ueda.Flat.Class V),
+                              a ∈ chart.source → b ∈ chart.source → dist a b = ‖↑chart a - ↑chart b‖) →
+                            Ueda.Flat.EuclideanClassMetric V
+CARRIER Ueda.Flat.NeighborhoodCocycleExtension: {X Λ : Type} →
+  [inst : TopologicalSpace X] →
+    {C : Set X} →
+      {V : Λ → Set X} →
+        {t : Ueda.Flat.Cocycle fun a => Subtype.val ⁻¹' V a} →
+          {R : Type} →
+            (domain : R → Set X) →
+              (∀ (r : R), IsOpen (domain r)) →
+                (source : R → Λ) →
+                  (∀ (r : R), domain r ⊆ V (source r)) →
+                    C ⊆ ⋃ r, domain r →
+                      (transition : Ueda.Flat.Cocycle domain) →
+                        (∀ (r s : R) (x : ↑C),
+                            ↑x ∈ domain r →
+                              ↑x ∈ domain s →
+                                Ueda.Flat.Cocycle.toComplex domain transition r s ↑x =
+                                  Ueda.Flat.Cocycle.toComplex (fun a => Subtype.val ⁻¹' V a) t (source r) (source s)
+                                    x) →
+                          Ueda.Flat.NeighborhoodCocycleExtension C V t R
+CARRIER Ueda.Flat.TrivialNear: {X J : Type} →
+  [inst : TopologicalSpace X] →
+    {C : Set X} →
+      {V : J → Set X} →
+        {t : Ueda.Flat.Cocycle V} →
+          {R : Type} →
+            (domain : R → Set X) →
+              (∀ (r : R), IsOpen (domain r)) →
+                (source : R → J) →
+                  (subordinate : ∀ (r : R), domain r ⊆ V (source r)) →
+                    C ⊆ ⋃ r, domain r →
+                      (gauge : Ueda.Flat.Cochain domain) →
+                        (Ueda.Flat.coboundary domain) gauge =
+                            (Ueda.Flat.Refinement.pull V domain
+                                (have this := { map := id, continuous := ⋯, index := source, subordinate := ⋯ };
+                                this))
+                              t →
+                          Ueda.Flat.TrivialNear C V t R
+CARRIER Ueda.Ordinary.PicardTheory: {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] →
+        [inst_3 : T2Space X] →
+          {C : Set X} →
+            [group : CommGroup (Ueda.Ordinary.PicardClass C)] →
+              Ueda.Ordinary.classOf C (Ueda.Ordinary.unitLine C) = 1 →
+                (∀ (x y : Ueda.Ordinary.PicardClass C), Ueda.Ordinary.TensorRepresents C x y (x * y)) →
+                  (flat :
+                      (Λ : Type) →
+                        (V : Λ → Set X) →
+                          (∀ (a : Λ), IsOpen (V a)) →
+                            C ⊆ ⋃ a, V a →
+                              (Ueda.Flat.Class fun a => Subtype.val ⁻¹' V a) →* Ueda.Ordinary.PicardClass C) →
+                    (∀ (Λ : Type) (V : Λ → Set X) (hV : ∀ (a : Λ), IsOpen (V a))
+                        (M : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+                        (T : Ueda.Conormal.UnitarySheafPresentation C V hV M),
+                        (flat Λ V hV ⋯) ((Ueda.Flat.classOf fun a => Subtype.val ⁻¹' V a) T.transition) =
+                          T.picardClass) →
+                      (∀ (Λ : Type) (V : Λ → Set X) (hV : ∀ (a : Λ), IsOpen (V a)),
+                          C ⊆ ⋃ a, V a →
+                            ∀ (t : Ueda.Flat.Cocycle fun a => Subtype.val ⁻¹' V a), ∃ M T, T.transition = t) →
+                        (unitary : Subgroup (Ueda.Ordinary.PicardClass C)) →
+                          (∀ (L : Ueda.Ordinary.PicardClass C),
+                              L ∈ unitary ↔ Ueda.Conormal.IsUnitaryFlatClass C (Ueda.Ordinary.forgetClass C L)) →
+                            Ueda.Ordinary.PicardTheory C
+CARRIER Ueda.Ordinary.FullEuclideanCover: {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] →
+        [inst_3 : T2Space X] →
+          {C : Set X} →
+            {P : Ueda.Ordinary.PicardTheory C} →
+              {d : Ueda.Ordinary.EuclideanPicardMetric P} →
+                (cover : Ueda.Ordinary.FlatOpenCover C) →
+                  [finite : Fintype cover.Index] →
+                    (sourceMetric : Ueda.Flat.EuclideanClassMetric (Ueda.Ordinary.FlatOpenCover.center C cover)) →
+                      Function.Surjective ⇑(P.toUnitary cover.domain ⋯ ⋯) →
+                        Isometry ⇑(P.toUnitary cover.domain ⋯ ⋯) → Ueda.Ordinary.FullEuclideanCover P d
+CARRIER Ueda.Ordinary.EuclideanPicardMetric: {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] →
+        [inst_3 : T2Space X] →
+          {C : Set X} →
+            {P : Ueda.Ordinary.PicardTheory C} →
+              [metric : MetricSpace ↥P.UnitaryClass] →
+                inferInstance = Ueda.Ordinary.unitaryTopology P →
+                  [compact : CompactSpace ↥P.UnitaryClass] →
+                    [topologicalGroup : IsTopologicalGroup ↥P.UnitaryClass] →
+                      (∀ (a b c : ↥P.UnitaryClass), dist (a * c) (b * c) = dist a b) →
+                        (dimension : ℕ) →
+                          (chart : OpenPartialHomeomorph (↥P.UnitaryClass) (EuclideanSpace ℝ (Fin dimension))) →
+                            1 ∈ chart.source →
+                              ↑chart 1 = 0 →
+                                (∀ (a b : ↥P.UnitaryClass),
+                                    a ∈ chart.source →
+                                      b ∈ chart.source → a * b ∈ chart.source → ↑chart (a * b) = ↑chart a + ↑chart b) →
+                                  (∀ (a b : ↥P.UnitaryClass),
+                                      a ∈ chart.source → b ∈ chart.source → dist a b = ‖↑chart a - ↑chart b‖) →
+                                    Ueda.Ordinary.EuclideanPicardMetric P
+CARRIER Ueda.Geometry.ClassicalCoverFacts: ∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X]
+  [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X],
+  Ueda.Background.PolydiscSteinExtension →
+    Ueda.Background.PlaneWeierstrassPreparation →
+      Ueda.Background.ReducedWeierstrassSimpleFibres →
+        Ueda.Background.PlaneHolomorphicAnalytic →
+          Ueda.Background.ReducedCurveLocalEquations X →
+            Ueda.Background.ReducedCurveGeneratorsReduced X →
+              Ueda.Background.ReducedCurveSingularLocus X →
+                Ueda.Background.RegularCurveGeneratorDerivative X → Ueda.Geometry.ClassicalCoverFacts X
+Background carrier scan passed: 12 returned structures; protected analytic fields absent.
+REFERENCE INPUT Ueda.Literature.ReferenceMetricUeda: fun Y [TopologicalSpace Y] [ChartedSpace ℂ Y] =>
+  IsManifold 𝓘(ℂ, ℂ) ∞ Y →
+    T2Space Y →
+      CompactSpace Y →
+        ConnectedSpace Y →
+          ∀ (I : Type) [Fintype I] (D : I → Ueda.Geometry.HolomorphicDisc Y),
+            (∀ (y : Y), ∃ j, y ∈ (D j).domain) → ∃ Q, Ueda.Literature.UniformForMetric (fun j => (D j).domain) Q
+REFERENCE INPUT Ueda.Literature.UniformForMetric: fun {Y} [TopologicalSpace Y] [ChartedSpace ℂ Y] {I} W Q =>
+  ∃ K,
+    0 < K ∧
+      ∀ (t : Ueda.Flat.Cocycle W),
+        (Ueda.Flat.classOf W) t ≠ 1 →
+          Ueda.FunctionCechCoercive univ W (Ueda.Flat.Cocycle.toComplex W t)
+            (K / Ueda.Literature.metricDistance Q ((Ueda.Flat.classOf W) t))
+CHECKED FinalAudit59.flatSystemOfEquations: {X J : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] →
+        {C Ω : Set X} →
+          (D : Ueda.Main.ScalarDefiningCover (ℂ × ℂ) X J C Ω) →
+            interior C = ∅ →
+              (t : J → J → X → ℂ) →
+                (∀ (j k : J), IsLocallyConstant fun x => t j k ↑x) →
+                  (∀ (j k : J), ∀ x ∈ D.domain j ∩ D.domain k, ‖t j k x‖ = 1) →
+                    (∀ (j k : J), ∀ x ∈ D.domain j ∩ D.domain k, D.coord j x = t j k x * D.coord k x) →
+                      Ueda.Main.FlatDefiningSystem (ℂ × ℂ) X J C Ω
+CHECKED FinalAudit59.rootSystemOfEquations: {X J : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] →
+        {C Ω : Set X} →
+          (D : Ueda.Main.ScalarDefiningCover (ℂ × ℂ) X J C Ω) →
+            interior C = ∅ →
+              (m : ℕ) →
+                0 < m →
+                  (t : J → J → X → ℂ) →
+                    (∀ (j k : J), IsLocallyConstant fun x => t j k ↑x) →
+                      (∀ (j k : J), ∀ x ∈ D.domain j ∩ D.domain k, t j k x ^ m = 1) →
+                        (∀ (j k : J), ∀ x ∈ D.domain j ∩ D.domain k, D.coord j x = t j k x * D.coord k x) →
+                          Ueda.Main.RootUnityDefiningSystem (ℂ × ℂ) X J C Ω m
+CHECKED FinalAudit59.reciprocal_metric_rescaling: ∀ (a dE dU K B : ℝ),
+  0 < a → 0 < dE → a * dE ≤ dU → 0 ≤ K → 0 ≤ B → K / dU * B ≤ K / a / dE * B
+CHECKED Ueda.Geometry.NormalizedDiscCover.construct_estimates_for_metric: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] {C : Set X} {I : Type} {U : I → Set X}
+  {N : Ueda.Geometry.NormalizedCurve C} (D : Ueda.Geometry.NormalizedDiscCover N U)
+  (Q : Ueda.Flat.EuclideanClassMetric fun j => Subtype.val ⁻¹' U j),
+  Ueda.Background.CompactRiemannFlatMetric N.Source →
+    Ueda.Background.FlatHomExponential →
+      Ueda.Background.SmoothUniformUeda N.Source →
+        IsCompact C → _root_.IsConnected C → Ueda.Geometry.CurveLocallyIrreducible C → ∃ E, E.sourceMetric = Q
+CHECKED Ueda.Geometry.NormalizedDiscCover.flat_injective: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [T2Space X] {C : Set X} {I : Type} {U : I → Set X}
+  {N : Ueda.Geometry.NormalizedCurve C} (D : Ueda.Geometry.NormalizedDiscCover N U),
+  IsCompact C →
+    Ueda.Geometry.CurveLocallyIrreducible C →
+      Function.Injective
+        ⇑(Ueda.Flat.Refinement.pullClass (fun j => Subtype.val ⁻¹' U j) (fun l => (D.disc l).domain) D.flatRefinement)
+CHECKED Ueda.Geometry.ExponentialPullbackData.distance_comparison: ∀ {H : Type u_1} {H' : Type u_2} [inst : Group H]
+  [inst_1 : MetricSpace H] [CompactSpace H] [inst_3 : Group H'] [inst_4 : MetricSpace H'] {E : Type u_3} {F : Type u_4}
+  [inst_5 : NormedAddCommGroup E] [inst_6 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_8 : NormedAddCommGroup F]
+  [inst_9 : NormedSpace ℝ F] {f : H →* H'} (Q : Ueda.Geometry.ExponentialPullbackData f E F),
+  Continuous ⇑f →
+    Function.Injective ⇑f → ∃ c R, 0 < c ∧ 0 < R ∧ (∀ (x : H), c * dist 1 x ≤ dist 1 (f x)) ∧ ∀ (x : H), dist 1 x ≤ R
+CHECKED Ueda.Ordinary.ordinary_diophantine_metric_independent: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [inst_3 : T2Space X] {C : Set X}
+  (P : Ueda.Ordinary.PicardTheory C),
+  Ueda.Background.CompactReducedNormRigidity X →
+    Ueda.Geometry.ReducedAnalyticCurve C →
+      IsCompact C →
+        Ueda.Background.UnitaryPicardEuclideanPresentation X →
+          Ueda.Background.FlatHomExponential →
+            ∀ (d e : Ueda.Ordinary.EuclideanPicardMetric P) (L : ↥P.UnitaryClass),
+              Ueda.Ordinary.IsDiophantine L ↔ Ueda.Ordinary.IsDiophantine L
+CHECKED Ueda.HolomorphicCoverPullback.metric_transfer: ∀ {E X J : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [inst_2 : TopologicalSpace X] [inst_3 : ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
+  {F Y L : Type} [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℂ F] [inst_7 : TopologicalSpace Y]
+  [inst_8 : ChartedSpace F Y] [IsManifold 𝓘(ℂ, F) ∞ Y] {C : Set X} {V : J → Set X}
+  (P : Ueda.HolomorphicCoverPullback C V) (τ : J → J → X → ℂ),
+  (∀ (j k : J), ∀ x ∈ C ∩ V j, x ∈ C ∩ V k → ‖τ j k x‖ = 1) →
+    ∀ (KY c R dT dY : ℝ),
+      0 ≤ KY →
+        0 < c →
+          0 < dT →
+            c * dT ≤ dY →
+              dT ≤ R →
+                Ueda.FunctionCechCoercive univ P.domain (P.transition τ) (KY / dY) →
+                  Ueda.FunctionCechCoercive C V τ ((KY / c + R) / dT)
+CHECKED Ueda.Geometry.FramedMixedCover.finitePowerEstimates: ∀ {X Λ J K : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [inst_3 : T2Space X] [inst_4 : Fintype J]
+  {C : Set X} {p : J → X} {V : Λ → Set X} {hV : ∀ (a : Λ), IsOpen (V a)}
+  {frames : (a : Λ) → Ueda.Conormal.Frame C (Ueda.Conormal.centerOpen C (V a) ⋯)}
+  {A : Ueda.Conormal.FramedAuxiliaryCover C p V hV frames K} (G : Ueda.Geometry.FramedMixedCover A) (T : Λ → Λ → X → ℂ)
+  (hunit : ∀ (a b : Λ), ∀ x ∈ V a ∩ V b, ‖T a b x‖ = 1) (hMontel : Ueda.Background.SurfaceMontel X)
+  (hcompact : IsCompact C) (m : ℕ) (r : Fin m),
+  Ueda.FunctionCechEstimate C G.domain (fun j k x => (T (G.source j) (G.source k) x)⁻¹ ^ ↑r)
+    (G.fixedPowerConstants T hunit hMontel hcompact m r)
+CHECKED Ueda.Manuscript.theorem_1_1_intrinsic: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [inst_3 : T2Space X]
+  (B : Ueda.Geometry.ClassicalCoverFacts X),
+  Ueda.Background.SurfaceFlatNeighborhoodExtension X →
+    Ueda.Background.SurfacePointNoetherian X →
+      Ueda.Background.CompactReducedNormRigidity X →
+        Ueda.Background.SurfaceMontel X →
+          ∀ (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+            IsCompact C →
+              _root_.IsConnected C →
+                ∀ (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+                  (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N),
+                  Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary →
+                    IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0) →
+                      have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+                      (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                          Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+                        (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                            Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+                          (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                            Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+CHECKED Ueda.Manuscript.theorem_1_2_intrinsic: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X] [inst_3 : T2Space X]
+  (B : Ueda.Geometry.ClassicalCoverFacts X),
+  Ueda.Background.SurfaceFlatNeighborhoodExtension X →
+    Ueda.Background.SurfacePointNoetherian X →
+      Ueda.Background.CompactReducedNormRigidity X →
+        ∀ (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+          IsCompact C →
+            ∀ (Pic : Ueda.Ordinary.PicardTheory C) (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+              (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+              (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ Pic.unitary),
+              Ueda.Background.UnitaryPicardEuclideanPresentation X →
+                ∀ (d : Ueda.Ordinary.EuclideanPicardMetric Pic),
+                  Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩ →
+                    Ueda.Background.ReducedCurveNormalization X →
+                      Ueda.Background.CompactCurveFlatMetric X →
+                        (∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.CompactRiemannFlatMetric N.Source) →
+                          Ueda.Background.FlatHomExponential →
+                            (∀ (N : Ueda.Geometry.NormalizedCurve C), Ueda.Background.SmoothUniformUeda N.Source) →
+                              _root_.IsConnected C →
+                                Ueda.Geometry.CurveLocallyIrreducible C →
+                                  (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ Pic A0 ↔
+                                    Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+Final semantic audit passed: 11 targets; 3 additional bridge proofs; allowed logical axioms only.

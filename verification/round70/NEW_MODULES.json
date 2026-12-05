@@ -1,0 +1,7 @@
+{
+  "UedaTypeLinearization/Background/AnalyticPlaneGerms.lean": "99782806cabeee9e30bf5c0ee31e40336dbe0bbf10b367faacf4c2de2fce5673",
+  "UedaTypeLinearization/Background/PreparedGermDivision.lean": "466d67ca4c90bd4ca4ba7b08b17efcb7b71c95ceb22991de17716fac1c89f3b3",
+  "UedaTypeLinearization/Background/AnalyticPlaneNoetherian.lean": "54251f526111d03dd702383b2d03508cd2850ec10362bd756ac870d47b8da0b5",
+  "UedaTypeLinearization/Background/SurfaceGermNoetherian.lean": "abf06cc7a971cc9e44083b171fa7caccad63ac44e5e9c4abfee769724bc48cb2",
+  "UedaTypeLinearization/ManuscriptNoetherianFoundationsAssembly.lean": "fdf5153eacefa2dcfe9529500f6ed9fb3f8a0cca7de001e76f77af125d61bfca"
+}
