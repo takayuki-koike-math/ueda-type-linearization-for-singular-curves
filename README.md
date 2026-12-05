@@ -67,4 +67,10 @@ These SHA-256 digests identify the author’s local copies of the submitted vers
 | `ms01_arxiv_v1_0_1.pdf` | `fc940cd937fc79490bbc845d089f9f0ad3524dff78b179146a3dd915aecdbb06` |
 | `ms01_arxiv_v1_0_1.zip` | `0ed32c313142456f1cada68bf7830323f6dbed50ebd111870149a6f3eadcac02` |
 
-The author has not selected a software license for this code. External dependencies retain their respective licenses.
+## Funding
+
+The accompanying paper acknowledges support from JSPS KAKENHI Grant Number JP23K03119 and MEXT Supporting Pioneering Research through AI for 1,000 Discovery challenges Program (SPReAD) Japan Grant Number JPMXP1726263378.
+
+## License
+
+The original Lean and Python source files in this repository are licensed under the [Apache License, Version 2.0](LICENSE). External dependencies retain their respective licenses.
