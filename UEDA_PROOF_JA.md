@@ -1,6 +1,13 @@
-# 上田の一様評価：証明と距離比較
+# Round79での保持
 
-今回証明したのは、コンパクト連結Riemann面の非自明なunitary flat cocycleについて、被覆とEuclidean距離にのみ依存する正数 `L` が存在し、すべての正則0-cochainに
+下記の上田評価の証明・距離比較は変更していない。
+最新主定理の標準入力はC02・A01削除により5件。上田評価自体の入力はA04・C04のまま。
+
+---
+
+# 上田の一様評価：証明と距離比較 — Round78
+
+Release61で証明し、Round78でも保持している解析的結論は、コンパクト連結Riemann面の非自明なunitary flat cocycleについて、被覆とEuclidean距離にのみ依存する正数 `L` が存在し、すべての正則0-cochainに
 
 \[
 \|a\|_\infty \leq \frac{L}{d_Q(1,[t])}\,\|\delta_t a\|_\infty
@@ -43,7 +50,7 @@
 |t_{jk}(x)u_k-u_j|\leq b \Longrightarrow d_Q(1,[t])\leq Gb
 \]
 
-を得ます。また、同じ面上の開細分についてflat類の写像の単射性・連続性を使い、既存の局所Lie背景C15から正数 `c` と
+を得ます。また、同じ面上の開細分についてflat類の写像の単射性・連続性を使い、Round75で証明済みとなった元のC15を供給し、正数 `c` と
 
 \[
 c\,d_Q(1,[t])\leq d_R(1,[t|_W])
@@ -62,13 +69,23 @@ L=G(1+20K)/c+2KT+1
 を取ります。`2KB<1` では位相ゲージと距離比較を、`2KB≥1` では直径上界を使います。
 正規化を戻すことで、最初の被覆のすべての係数について `L/d` 評価を得ます。
 新しい一般的な入口 `uniform_for_metric` は、元の開被覆とその実際の `EuclideanClassMetric` が与えられていれば適用できます。
-有限座標円板被覆についてその計量の存在を与えるのは従来のC14です。
+有限座標円板被覆についてその計量の存在を与える元のC14は、Round74で既存A04・C04から証明済みです。
 
 ## 使用した背景・文献との関係
 
-外部入力として使うのは、以前から登録していたC14 `CompactRiemannFlatMetric` とC15 `FlatHomExponential` です。
-これらの定義・出典・内容は変更していません。C14は自然位相に整合するEuclidean計量の存在、C15は連続準同型の局所指数座標での線形化です。
-定量的な解析評価は上記の証明で構成しました。
+最新の3入口は `Background/UedaFromDerivedExponentials.lean` の
+`Ueda.UedaEstimate.uniform_for_metric_of_classical_geometry`、
+`Ueda.referenceMetricUeda_of_classical_geometry`、
+`Ueda.smoothUniformUeda_of_classical_geometry` です。
+名前付き背景入力はA04（コンパクト曲線の三角形分割）とC04（正則関数の解析性）のみ。
+以前は外部入力だったC14をRound74、C15をRound75で導出し、その証明を旧入口へ供給します。
+定量的な解析評価は上記の証明で構成しています。
+
+Round76では通常Picard群のunitary部分群P(C)への表示と距離移送C18も証明しました。
+Round77では局所系の近傍延長C16をコンパクトHausdorffの位相論から証明しました。
+Round78では通常直線束の分類・Picard群の構成C17も証明し、原稿主定理の標準入力は7件です。
+C16・C17の削減はここでの上田評価の解析的証明を変更しません。
+正確な範囲と出典は `ASSUMPTIONS7_STANDARD_JA.md` と `FOUNDATIONS_ROUND78_EN.md` を参照してください。
 
 解析部分の方針は、著者提供版 Koike–Uehara, *A gluing construction of K3 surfaces*, §8、Lemma 8.1、Lemmas 8.7–8.9と位相による結論に対応します。
 使用版の本文ページ38、43–45を照合済みです。PDFのSHA-256は
@@ -79,3 +96,10 @@ KUのinfimum距離そのもの、およびAppendix A.3全体を形式化した�
 今回必要な向きの距離評価を実際のcocycle商上で直接証明したため、それらを追加前提として使う必要がありません。
 Hashimoto–Koike–Matsumuraの一般複素多様体上のL²評価から、その入力である上田評価を逆に導く循環は用いていません。
 一般複素多様体のL²理論への拡張は別の今後の課題です。
+
+
+## Round78のC17導出
+
+C17の元の通常Picard分類・テンソル積・unitary貼り合わせを全て構成した。
+最新4入口は構成済みPicard群を用い、外部PicardTheoryを要求しない。
+標準入力は7件、上田評価の独立入力は0件。詳細はCLASSICAL_FOUNDATIONS_REVIEW_JA.md。

@@ -1,4 +1,5 @@
-⚠ [1654/1786] Replayed SiegelMajorant.Eq70
+✔ [2/196] Built SiegelMajorant.Basic (96ms)
+⚠ [4561/4625] Built SiegelMajorant.Eq70 (3.6s)
 warning: SiegelMajorant/Eq70.lean:6:0: The module doc-string for a file should be the first command after the imports
 and any necessary `set_option` commands.
 Please, add a module doc-string (`/-! ... -/`) before `namespace SiegelMajorant`.
@@ -27,85 +28,7 @@ Copyright too short!
 
 Note: This linter can be disabled with `set_option linter.style.header false`
 info: SiegelMajorant/Eq70.lean:32:0: 'SiegelMajorant.eq70' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4164/4402] Replayed SiegelMajorant.SmallDivisorBounds
-warning: SiegelMajorant/SmallDivisorBounds.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-info: SiegelMajorant/SmallDivisorBounds.lean:48:0: 'SiegelMajorant.reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/SmallDivisorBounds.lean:49:0: 'SiegelMajorant.neighbor_min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4166/4402] Replayed SiegelMajorant.GapMergeBounds
-warning: SiegelMajorant/GapMergeBounds.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-info: SiegelMajorant/GapMergeBounds.lean:78:0: 'SiegelMajorant.gap_merge_base' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/GapMergeBounds.lean:79:0: 'SiegelMajorant.gap_merge_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/GapMergeBounds.lean:80:0: 'SiegelMajorant.gap_removal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4168/4402] Replayed SiegelMajorant.ChainProducts
-warning: SiegelMajorant/ChainProducts.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-warning: SiegelMajorant/ChainProducts.lean:91:11: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp [edgeProduct]
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-info: SiegelMajorant/ChainProducts.lean:106:0: 'SiegelMajorant.edgeProduct_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ChainProducts.lean:107:0: 'SiegelMajorant.vertexProduct_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ChainProducts.lean:108:0: 'SiegelMajorant.edgeProduct_before_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ChainProducts.lean:109:0: 'SiegelMajorant.edgeProduct_after_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ChainProducts.lean:110:0: 'SiegelMajorant.edgeProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ChainProducts.lean:111:0: 'SiegelMajorant.chainGapProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4170/4402] Replayed SiegelMajorant.DeletionBounds
-warning: SiegelMajorant/DeletionBounds.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-warning: SiegelMajorant/DeletionBounds.lean:53:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
-Context:
-                                                        ↓
-  ⏎/-- The anchor 0 gives the initial factor in (69). -/⏎⏎public theorem gapWeight_anchor (α : ℝ) (p : ℕ) :⏎
-
-Note: This linter can be disabled with `set_option linter.style.emptyLine false`
-info: SiegelMajorant/DeletionBounds.lean:150:0: 'SiegelMajorant.exists_least_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:151:0: 'SiegelMajorant.gapWeight_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:152:0: 'SiegelMajorant.gapWeight_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:153:0: 'SiegelMajorant.pair_min_real_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:154:0: 'SiegelMajorant.scaled_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:155:0: 'SiegelMajorant.singleton_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:156:0: 'SiegelMajorant.head_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:157:0: 'SiegelMajorant.tail_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/DeletionBounds.lean:158:0: 'SiegelMajorant.interior_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4172/4402] Replayed SiegelMajorant.ChainProductBound
-warning: SiegelMajorant/ChainProductBound.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-info: SiegelMajorant/ChainProductBound.lean:179:0: 'SiegelMajorant.decreasing_delete' depends on axioms: [propext, Quot.sound]
-info: SiegelMajorant/ChainProductBound.lean:180:0: 'SiegelMajorant.chain_edge_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ChainProductBound.lean:181:0: 'SiegelMajorant.chain_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4174/4402] Replayed SiegelMajorant.LemmaII1_6
-warning: SiegelMajorant/LemmaII1_6.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-info: SiegelMajorant/LemmaII1_6.lean:144:0: 'SiegelMajorant.indexedChain_length' does not depend on any axioms
-info: SiegelMajorant/LemmaII1_6.lean:145:0: 'SiegelMajorant.indexedChain_mem' depends on axioms: [propext]
-info: SiegelMajorant/LemmaII1_6.lean:146:0: 'SiegelMajorant.indexed_strict_decrease' does not depend on any axioms
-info: SiegelMajorant/LemmaII1_6.lean:147:0: 'SiegelMajorant.indexedChain_pairwise' depends on axioms: [propext]
-info: SiegelMajorant/LemmaII1_6.lean:148:0: 'SiegelMajorant.indexed_vertexProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_6.lean:149:0: 'SiegelMajorant.indexed_edgeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_6.lean:150:0: 'SiegelMajorant.lemma_II_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4176/4402] Replayed SiegelMajorant.AppendixA2Basics
+⚠ [4563/4625] Built SiegelMajorant.AppendixA2Basics (3.3s)
 warning: SiegelMajorant/AppendixA2Basics.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -124,7 +47,7 @@ info: SiegelMajorant/AppendixA2Basics.lean:101:0: 'SiegelMajorant.lemma_A_2_1' d
 info: SiegelMajorant/AppendixA2Basics.lean:102:0: 'SiegelMajorant.lemma_A_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2Basics.lean:103:0: 'SiegelMajorant.cubic_endpoint_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2Basics.lean:104:0: 'SiegelMajorant.lemma_A_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4178/4402] Replayed SiegelMajorant.AppendixA2Products
+⚠ [4565/4625] Built SiegelMajorant.AppendixA2Products (483ms)
 warning: SiegelMajorant/AppendixA2Products.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -138,7 +61,7 @@ info: SiegelMajorant/AppendixA2Products.lean:138:0: 'SiegelMajorant.lemma_A_2_4_
 info: SiegelMajorant/AppendixA2Products.lean:139:0: 'SiegelMajorant.lemma_A_2_4_iii_low' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2Products.lean:140:0: 'SiegelMajorant.lemma_A_2_4_iii_high' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2Products.lean:141:0: 'SiegelMajorant.lemma_A_2_4_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4180/4402] Replayed SiegelMajorant.AppendixA2Cases
+⚠ [4567/4625] Built SiegelMajorant.AppendixA2Cases (596ms)
 warning: SiegelMajorant/AppendixA2Cases.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -167,7 +90,24 @@ info: SiegelMajorant/AppendixA2Cases.lean:174:0: 'SiegelMajorant.a2_case2_endpoi
 info: SiegelMajorant/AppendixA2Cases.lean:175:0: 'SiegelMajorant.a2_case2_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2Cases.lean:176:0: 'SiegelMajorant.a2_case2_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2Cases.lean:177:0: 'SiegelMajorant.a2_two_terms_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4182/4402] Replayed SiegelMajorant.AppendixA2ListBridge
+⚠ [4569/4625] Built SiegelMajorant.SmallDivisorBounds (1.9s)
+warning: SiegelMajorant/SmallDivisorBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: SiegelMajorant/SmallDivisorBounds.lean:48:0: 'SiegelMajorant.reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/SmallDivisorBounds.lean:49:0: 'SiegelMajorant.neighbor_min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4571/4625] Built SiegelMajorant.GapMergeBounds (4.7s)
+warning: SiegelMajorant/GapMergeBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: SiegelMajorant/GapMergeBounds.lean:78:0: 'SiegelMajorant.gap_merge_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/GapMergeBounds.lean:79:0: 'SiegelMajorant.gap_merge_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/GapMergeBounds.lean:80:0: 'SiegelMajorant.gap_removal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4573/4625] Built SiegelMajorant.AppendixA2ListBridge (594ms)
 warning: SiegelMajorant/AppendixA2ListBridge.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -175,40 +115,46 @@ Copyright too short!
 Note: This linter can be disabled with `set_option linter.style.header false`
 info: SiegelMajorant/AppendixA2ListBridge.lean:145:0: 'SiegelMajorant.a2_list_two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/AppendixA2ListBridge.lean:146:0: 'SiegelMajorant.a2_list_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4184/4402] Replayed SiegelMajorant.LemmaII1_4
-warning: SiegelMajorant/LemmaII1_4.lean:1:1: * `-/`:
+⚠ [4575/4625] Built SiegelMajorant.ChainProducts (487ms)
+warning: SiegelMajorant/ChainProducts.lean:1:1: * `-/`:
 Copyright too short!
 
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-info: SiegelMajorant/LemmaII1_4.lean:154:0: 'SiegelMajorant.a2RealList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:155:0: 'SiegelMajorant.a2RealList_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:156:0: 'SiegelMajorant.a2RealList_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:157:0: 'SiegelMajorant.a2RealList_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:158:0: 'SiegelMajorant.a2_cast_indexed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:159:0: 'SiegelMajorant.a2_floor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:160:0: 'SiegelMajorant.a2_floor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:161:0: 'SiegelMajorant.lemma_II_1_4_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LemmaII1_4.lean:162:0: 'SiegelMajorant.lemma_II_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4186/4402] Replayed SiegelMajorant.LambdaBounds
-warning: SiegelMajorant/LambdaBounds.lean:1:1: * `-/`:
+warning: SiegelMajorant/ChainProducts.lean:91:11: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [edgeProduct]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: SiegelMajorant/ChainProducts.lean:106:0: 'SiegelMajorant.edgeProduct_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ChainProducts.lean:107:0: 'SiegelMajorant.vertexProduct_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ChainProducts.lean:108:0: 'SiegelMajorant.edgeProduct_before_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ChainProducts.lean:109:0: 'SiegelMajorant.edgeProduct_after_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ChainProducts.lean:110:0: 'SiegelMajorant.edgeProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ChainProducts.lean:111:0: 'SiegelMajorant.chainGapProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4577/4625] Built SiegelMajorant.DeletionBounds (504ms)
+warning: SiegelMajorant/DeletionBounds.lean:1:1: * `-/`:
 Copyright too short!
 
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-warning: SiegelMajorant/LambdaBounds.lean:58:6: Unused tactic linter: `exact Real.rpow_le_rpow_right (by norm_num : (1 : ℝ) ≤ 2) hExp` is never executed.
+warning: SiegelMajorant/DeletionBounds.lean:53:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                        ↓
+  ⏎/-- The anchor 0 gives the initial factor in (69). -/⏎⏎public theorem gapWeight_anchor (α : ℝ) (p : ℕ) :⏎
 
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: SiegelMajorant/LambdaBounds.lean:58:6: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-info: SiegelMajorant/LambdaBounds.lean:126:0: 'SiegelMajorant.lambda_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LambdaBounds.lean:127:0: 'SiegelMajorant.lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LambdaBounds.lean:128:0: 'SiegelMajorant.lambda_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LambdaBounds.lean:129:0: 'SiegelMajorant.lambda_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LambdaBounds.lean:130:0: 'SiegelMajorant.lambda_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/LambdaBounds.lean:131:0: 'SiegelMajorant.lambda_list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4188/4402] Replayed SiegelMajorant.DeltaPartitions
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+info: SiegelMajorant/DeletionBounds.lean:150:0: 'SiegelMajorant.exists_least_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:151:0: 'SiegelMajorant.gapWeight_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:152:0: 'SiegelMajorant.gapWeight_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:153:0: 'SiegelMajorant.pair_min_real_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:154:0: 'SiegelMajorant.scaled_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:155:0: 'SiegelMajorant.singleton_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:156:0: 'SiegelMajorant.head_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:157:0: 'SiegelMajorant.tail_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/DeletionBounds.lean:158:0: 'SiegelMajorant.interior_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4579/4625] Built SiegelMajorant.DeltaPartitions (513ms)
 warning: SiegelMajorant/DeltaPartitions.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -226,7 +172,34 @@ info: SiegelMajorant/DeltaPartitions.lean:178:0: 'SiegelMajorant.delta_admissibl
 info: SiegelMajorant/DeltaPartitions.lean:179:0: 'SiegelMajorant.delta_admissible_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaPartitions.lean:180:0: 'SiegelMajorant.delta_mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaPartitions.lean:181:0: 'SiegelMajorant.delta_partition_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4190/4402] Replayed SiegelMajorant.DeltaRecursion
+⚠ [4581/4625] Built SiegelMajorant.LambdaBounds (656ms)
+warning: SiegelMajorant/LambdaBounds.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SiegelMajorant/LambdaBounds.lean:58:6: Unused tactic linter: `exact Real.rpow_le_rpow_right (by norm_num : (1 : ℝ) ≤ 2) hExp` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SiegelMajorant/LambdaBounds.lean:58:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: SiegelMajorant/LambdaBounds.lean:126:0: 'SiegelMajorant.lambda_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LambdaBounds.lean:127:0: 'SiegelMajorant.lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LambdaBounds.lean:128:0: 'SiegelMajorant.lambda_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LambdaBounds.lean:129:0: 'SiegelMajorant.lambda_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LambdaBounds.lean:130:0: 'SiegelMajorant.lambda_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LambdaBounds.lean:131:0: 'SiegelMajorant.lambda_list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4583/4625] Built SiegelMajorant.ChainProductBound (567ms)
+warning: SiegelMajorant/ChainProductBound.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: SiegelMajorant/ChainProductBound.lean:179:0: 'SiegelMajorant.decreasing_delete' depends on axioms: [propext, Quot.sound]
+info: SiegelMajorant/ChainProductBound.lean:180:0: 'SiegelMajorant.chain_edge_delete_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ChainProductBound.lean:181:0: 'SiegelMajorant.chain_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4585/4625] Built SiegelMajorant.DeltaRecursion (475ms)
 warning: SiegelMajorant/DeltaRecursion.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -247,7 +220,20 @@ info: SiegelMajorant/DeltaRecursion.lean:143:0: 'SiegelMajorant.deltaSequence_eq
 info: SiegelMajorant/DeltaRecursion.lean:144:0: 'SiegelMajorant.deltaSequence_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaRecursion.lean:145:0: 'SiegelMajorant.deltaSequence_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaRecursion.lean:146:0: 'SiegelMajorant.deltaSequence_candidate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4192/4402] Replayed SiegelMajorant.DeltaDecomposition
+⚠ [4587/4625] Built SiegelMajorant.LemmaII1_6 (499ms)
+warning: SiegelMajorant/LemmaII1_6.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: SiegelMajorant/LemmaII1_6.lean:144:0: 'SiegelMajorant.indexedChain_length' does not depend on any axioms
+info: SiegelMajorant/LemmaII1_6.lean:145:0: 'SiegelMajorant.indexedChain_mem' depends on axioms: [propext]
+info: SiegelMajorant/LemmaII1_6.lean:146:0: 'SiegelMajorant.indexed_strict_decrease' does not depend on any axioms
+info: SiegelMajorant/LemmaII1_6.lean:147:0: 'SiegelMajorant.indexedChain_pairwise' depends on axioms: [propext]
+info: SiegelMajorant/LemmaII1_6.lean:148:0: 'SiegelMajorant.indexed_vertexProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_6.lean:149:0: 'SiegelMajorant.indexed_edgeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_6.lean:150:0: 'SiegelMajorant.lemma_II_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4589/4625] Built SiegelMajorant.DeltaDecomposition (495ms)
 warning: SiegelMajorant/DeltaDecomposition.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -257,7 +243,22 @@ info: SiegelMajorant/DeltaDecomposition.lean:109:0: 'SiegelMajorant.vertexProduc
 info: SiegelMajorant/DeltaDecomposition.lean:110:0: 'SiegelMajorant.delta_sort_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaDecomposition.lean:111:0: 'SiegelMajorant.delta_candidate_any_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaDecomposition.lean:112:0: 'SiegelMajorant.delta_max_head' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4194/4402] Replayed SiegelMajorant.DeltaIteration
+⚠ [4591/4625] Built SiegelMajorant.LemmaII1_4 (574ms)
+warning: SiegelMajorant/LemmaII1_4.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: SiegelMajorant/LemmaII1_4.lean:154:0: 'SiegelMajorant.a2RealList_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:155:0: 'SiegelMajorant.a2RealList_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:156:0: 'SiegelMajorant.a2RealList_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:157:0: 'SiegelMajorant.a2RealList_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:158:0: 'SiegelMajorant.a2_cast_indexed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:159:0: 'SiegelMajorant.a2_floor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:160:0: 'SiegelMajorant.a2_floor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:161:0: 'SiegelMajorant.lemma_II_1_4_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/LemmaII1_4.lean:162:0: 'SiegelMajorant.lemma_II_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4593/4625] Built SiegelMajorant.DeltaIteration (639ms)
 warning: SiegelMajorant/DeltaIteration.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -267,7 +268,7 @@ info: SiegelMajorant/DeltaIteration.lean:182:0: 'SiegelMajorant.spineGapsFrom_le
 info: SiegelMajorant/DeltaIteration.lean:183:0: 'SiegelMajorant.spineGapsFrom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaIteration.lean:184:0: 'SiegelMajorant.delta_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaIteration.lean:185:0: 'SiegelMajorant.delta_iteration_root' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4196/4402] Replayed SiegelMajorant.DeltaSpineBounds
+⚠ [4595/4625] Built SiegelMajorant.DeltaSpineBounds (497ms)
 warning: SiegelMajorant/DeltaSpineBounds.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -282,7 +283,7 @@ info: SiegelMajorant/DeltaSpineBounds.lean:179:0: 'SiegelMajorant.spine_shift_pa
 info: SiegelMajorant/DeltaSpineBounds.lean:180:0: 'SiegelMajorant.spine_shift_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaSpineBounds.lean:181:0: 'SiegelMajorant.spine_shift_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaSpineBounds.lean:182:0: 'SiegelMajorant.spine_reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4198/4402] Replayed SiegelMajorant.DeltaProductAlgebra
+⚠ [4597/4625] Built SiegelMajorant.DeltaProductAlgebra (534ms)
 warning: SiegelMajorant/DeltaProductAlgebra.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -295,7 +296,40 @@ info: SiegelMajorant/DeltaProductAlgebra.lean:191:0: 'SiegelMajorant.lambda_weig
 info: SiegelMajorant/DeltaProductAlgebra.lean:192:0: 'SiegelMajorant.spine_cast_list_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaProductAlgebra.lean:193:0: 'SiegelMajorant.spine_cast_list_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/DeltaProductAlgebra.lean:194:0: 'SiegelMajorant.spine_combinatorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4200/4402] Replayed SiegelMajorant.LemmaII1_7
+⚠ [4599/4625] Built SiegelMajorant.CoefficientMajorant (499ms)
+warning: SiegelMajorant/CoefficientMajorant.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: SiegelMajorant/CoefficientMajorant.lean:188:0: 'SiegelMajorant.coefficient_mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/CoefficientMajorant.lean:189:0: 'SiegelMajorant.coefficient_part_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/CoefficientMajorant.lean:190:0: 'SiegelMajorant.coefficient_vertex_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/CoefficientMajorant.lean:191:0: 'SiegelMajorant.comparison_coeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/CoefficientMajorant.lean:192:0: 'SiegelMajorant.coefficient_majorant_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/CoefficientMajorant.lean:193:0: 'SiegelMajorant.coefficient_majorant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4601/4625] Built SiegelMajorant.ComparisonRecursion (442ms)
+warning: SiegelMajorant/ComparisonRecursion.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SiegelMajorant/ComparisonRecursion.lean:66:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SiegelMajorant/ComparisonRecursion.lean:66:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: SiegelMajorant/ComparisonRecursion.lean:112:0: 'SiegelMajorant.coefficientSum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ComparisonRecursion.lean:113:0: 'SiegelMajorant.comparisonSequence_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ComparisonRecursion.lean:114:0: 'SiegelMajorant.comparisonSequence_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ComparisonRecursion.lean:115:0: 'SiegelMajorant.comparisonSequence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ComparisonRecursion.lean:116:0: 'SiegelMajorant.comparisonSequence_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ComparisonRecursion.lean:117:0: 'SiegelMajorant.comparisonSequence_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SiegelMajorant/ComparisonRecursion.lean:118:0: 'SiegelMajorant.coefficient_majorant_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4603/4625] Built SiegelMajorant.LemmaII1_7 (615ms)
 warning: SiegelMajorant/LemmaII1_7.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -323,40 +357,7 @@ info: SiegelMajorant/LemmaII1_7.lean:201:0: 'SiegelMajorant.majorant_constants' 
 info: SiegelMajorant/LemmaII1_7.lean:202:0: 'SiegelMajorant.delta_scalar_close' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/LemmaII1_7.lean:203:0: 'SiegelMajorant.delta_bound_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/LemmaII1_7.lean:204:0: 'SiegelMajorant.lemma_II_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4202/4402] Replayed SiegelMajorant.CoefficientMajorant
-warning: SiegelMajorant/CoefficientMajorant.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-info: SiegelMajorant/CoefficientMajorant.lean:188:0: 'SiegelMajorant.coefficient_mem_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/CoefficientMajorant.lean:189:0: 'SiegelMajorant.coefficient_part_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/CoefficientMajorant.lean:190:0: 'SiegelMajorant.coefficient_vertex_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/CoefficientMajorant.lean:191:0: 'SiegelMajorant.comparison_coeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/CoefficientMajorant.lean:192:0: 'SiegelMajorant.coefficient_majorant_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/CoefficientMajorant.lean:193:0: 'SiegelMajorant.coefficient_majorant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4204/4402] Replayed SiegelMajorant.ComparisonRecursion
-warning: SiegelMajorant/ComparisonRecursion.lean:1:1: * `-/`:
-Copyright too short!
-
-
-Note: This linter can be disabled with `set_option linter.style.header false`
-warning: SiegelMajorant/ComparisonRecursion.lean:66:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-warning: SiegelMajorant/ComparisonRecursion.lean:66:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-info: SiegelMajorant/ComparisonRecursion.lean:112:0: 'SiegelMajorant.coefficientSum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ComparisonRecursion.lean:113:0: 'SiegelMajorant.comparisonSequence_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ComparisonRecursion.lean:114:0: 'SiegelMajorant.comparisonSequence_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ComparisonRecursion.lean:115:0: 'SiegelMajorant.comparisonSequence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ComparisonRecursion.lean:116:0: 'SiegelMajorant.comparisonSequence_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ComparisonRecursion.lean:117:0: 'SiegelMajorant.comparisonSequence_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SiegelMajorant/ComparisonRecursion.lean:118:0: 'SiegelMajorant.coefficient_majorant_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4206/4402] Replayed SiegelMajorant.ComparisonMass
+⚠ [4605/4625] Built SiegelMajorant.ComparisonMass (623ms)
 warning: SiegelMajorant/ComparisonMass.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -380,7 +381,7 @@ info: SiegelMajorant/ComparisonMass.lean:230:0: 'SiegelMajorant.comparisonWords_
 info: SiegelMajorant/ComparisonMass.lean:231:0: 'SiegelMajorant.comparison_vertex_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/ComparisonMass.lean:232:0: 'SiegelMajorant.comparison_compositions_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/ComparisonMass.lean:233:0: 'SiegelMajorant.comparisonMass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4208/4402] Replayed SiegelMajorant.MajorantConvergence
+⚠ [4607/4625] Built SiegelMajorant.MajorantConvergence (567ms)
 warning: SiegelMajorant/MajorantConvergence.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -401,7 +402,7 @@ info: SiegelMajorant/MajorantConvergence.lean:146:0: 'SiegelMajorant.comparison_
 info: SiegelMajorant/MajorantConvergence.lean:147:0: 'SiegelMajorant.delta_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/MajorantConvergence.lean:148:0: 'SiegelMajorant.normalized_coeff_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/MajorantConvergence.lean:149:0: 'SiegelMajorant.normalized_coeff_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4210/4402] Replayed SiegelMajorant.GeneralMajorantConvergence
+⚠ [4609/4625] Built SiegelMajorant.GeneralMajorantConvergence (553ms)
 warning: SiegelMajorant/GeneralMajorantConvergence.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -440,7 +441,7 @@ info: SiegelMajorant/GeneralMajorantConvergence.lean:180:0: 'SiegelMajorant.scal
 info: SiegelMajorant/GeneralMajorantConvergence.lean:181:0: 'SiegelMajorant.scaledMagnitude_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/GeneralMajorantConvergence.lean:182:0: 'SiegelMajorant.general_coeff_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/GeneralMajorantConvergence.lean:183:0: 'SiegelMajorant.general_coeff_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4298/4402] Replayed SiegelMajorant.FormalPowerCoefficients
+⚠ [4611/4625] Built SiegelMajorant.FormalPowerCoefficients (630ms)
 warning: SiegelMajorant/FormalPowerCoefficients.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -463,7 +464,7 @@ info: SiegelMajorant/FormalPowerCoefficients.lean:148:0: 'SiegelMajorant.formal_
 info: SiegelMajorant/FormalPowerCoefficients.lean:149:0: 'SiegelMajorant.formalPositiveWords_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalPowerCoefficients.lean:150:0: 'SiegelMajorant.formal_coeff_pow_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalPowerCoefficients.lean:151:0: 'SiegelMajorant.formal_coeff_pow_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4613/4625] Replayed SiegelMajorant.FormalGeometricExpansion
+⚠ [4613/4625] Built SiegelMajorant.FormalGeometricExpansion (785ms)
 warning: SiegelMajorant/FormalGeometricExpansion.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -475,7 +476,7 @@ info: SiegelMajorant/FormalGeometricExpansion.lean:108:0: 'SiegelMajorant.formal
 info: SiegelMajorant/FormalGeometricExpansion.lean:109:0: 'SiegelMajorant.formal_one_sub_inverse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalGeometricExpansion.lean:110:0: 'SiegelMajorant.formal_inverse_geometric_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalGeometricExpansion.lean:111:0: 'SiegelMajorant.formal_nonlinear_geometric_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4615/4625] Replayed SiegelMajorant.FormalMajorantEquation
+⚠ [4615/4625] Built SiegelMajorant.FormalMajorantEquation (510ms)
 warning: SiegelMajorant/FormalMajorantEquation.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -501,7 +502,7 @@ info: SiegelMajorant/FormalMajorantEquation.lean:172:0: 'SiegelMajorant.formal_v
 info: SiegelMajorant/FormalMajorantEquation.lean:173:0: 'SiegelMajorant.weightedCoefficientSum_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalMajorantEquation.lean:174:0: 'SiegelMajorant.formal_equation_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalMajorantEquation.lean:175:0: 'SiegelMajorant.formal_solution_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4617/4625] Replayed SiegelMajorant.FormalSolutionConstruction
+⚠ [4617/4625] Built SiegelMajorant.FormalSolutionConstruction (506ms)
 warning: SiegelMajorant/FormalSolutionConstruction.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -526,7 +527,7 @@ info: SiegelMajorant/FormalSolutionConstruction.lean:188:0: 'SiegelMajorant.form
 info: SiegelMajorant/FormalSolutionConstruction.lean:189:0: 'SiegelMajorant.formalMajorantSolution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalSolutionConstruction.lean:190:0: 'SiegelMajorant.formalMajorantSolution_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/FormalSolutionConstruction.lean:191:0: 'SiegelMajorant.formalMajorantSolution_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4619/4625] Replayed SiegelMajorant.ComplexFormalEquation
+⚠ [4619/4625] Built SiegelMajorant.ComplexFormalEquation (596ms)
 warning: SiegelMajorant/ComplexFormalEquation.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -568,7 +569,7 @@ info: SiegelMajorant/ComplexFormalEquation.lean:276:0: 'SiegelMajorant.complex_f
 info: SiegelMajorant/ComplexFormalEquation.lean:277:0: 'SiegelMajorant.complex_formal_weighted_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/ComplexFormalEquation.lean:278:0: 'SiegelMajorant.complex_weightedCoefficientSum_small' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/ComplexFormalEquation.lean:279:0: 'SiegelMajorant.complex_formal_equation_iff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [4621/4625] Replayed SiegelMajorant.SiegelMajorantTheorem
+⚠ [4621/4625] Built SiegelMajorant.SiegelMajorantTheorem (530ms)
 warning: SiegelMajorant/SiegelMajorantTheorem.lean:1:1: * `-/`:
 Copyright too short!
 
@@ -585,4 +586,5 @@ info: SiegelMajorant/SiegelMajorantTheorem.lean:215:0: 'SiegelMajorant.complexMa
 info: SiegelMajorant/SiegelMajorantTheorem.lean:216:0: 'SiegelMajorant.complexMajorantSolution_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/SiegelMajorantTheorem.lean:217:0: 'SiegelMajorant.theorem_II_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SiegelMajorant/SiegelMajorantTheorem.lean:218:0: 'SiegelMajorant.theorem_II_1_1_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4623/4625] Built SiegelMajorant (6.4s)
 Build completed successfully (4625 jobs).

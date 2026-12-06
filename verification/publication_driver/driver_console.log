@@ -1,8 +1,104 @@
-Source integrity passed: 355 baseline entries; 41 cumulative modules (5 new).
-PUBLICATION SOURCE INTEGRITY PASSED: {'manifest_entries': 396, 'lean_sources': 389, 'source_manifest_sha256': '4524e146cbcb3780f72a6d50c8be57f03740afa068c51aaa265f252e697af519'}
+Source integrity passed: 355 baseline entries; 162 cumulative modules (22 new).
+PUBLICATION SOURCE INTEGRITY PASSED: {'manifest_entries': 517, 'lean_sources': 510, 'source_manifest_sha256': '8d8ff2468f5430e1aefd28f75ff967bc74ce87a6b6d3a5ebb93f9376ff2a184b'}
 Running lean_version
 Running all_modules_SiegelMajorant
 Running all_modules_UedaTypeLinearization
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
 Running UedaTypeLinearization_AuditManuscriptFormalAssembly
 Running UedaTypeLinearization_AuditManuscriptReleaseAssembly
 Running UedaTypeLinearization_AuditManuscriptSemantics
@@ -14,5 +110,5 @@ Running UedaTypeLinearization_TestManuscriptFormalAssembly
 Running UedaTypeLinearization_TestManuscriptReleaseAssembly
 Running UedaTypeLinearization_TestManuscriptTheoremsAssembly
 Running UedaTypeLinearization_TestUedaEstimate
-Running round70_build_and_audits
-ROUND70 PUBLICATION VERIFICATION PASSED: <REPOSITORY>/publication_verification_runs/20261205T192809_402862Z
+Running round79_build_and_audits
+ROUND79 PUBLICATION VERIFICATION PASSED: <REPOSITORY>/publication_verification_runs/20261206T134105_064530Z
