@@ -2,7 +2,7 @@
 
 This repository contains supplementary Lean 4 code for Takayuki Koike’s preprint *Ueda-type linearization for singular curves*. The paper is the primary reference for the mathematical statements and proofs.
 
-At the author’s request, OpenAI Codex generated the Lean code from the completed manuscript. ChatGPT helped prepare the documentation. The author has not independently reviewed the formal statements or proofs in Lean.
+The Lean formalization follows the main proof strategy of the paper. In discussions with ChatGPT and Codex, the author also explained how to prove several background results used in the argument. OpenAI Codex generated the Lean code from the completed manuscript and the author’s guidance. ChatGPT helped prepare the documentation. When this supplement was prepared, the author could not yet read Lean code independently and relied on reports from ChatGPT and Codex about their checks of the formal statements and proofs.
 
 ## From the manuscript to the code
 
