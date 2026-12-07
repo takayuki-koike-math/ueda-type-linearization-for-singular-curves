@@ -1,0 +1,47 @@
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.PreparedModel.distinctBranch_meet: ∀ {s : ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)}
+  (M : Ueda.Normalization.PreparedModel s Ω) (b c : M.BranchImage) (e : Ueda.Normalization.RootSpace M.family),
+  e ≠ M.origin → e ∈ ↑b → e ∈ ↑c → b = c
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.SurfaceModel.unique_branch_of_prime: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X] [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X]
+  {C : Set X} {p : X} (S : Ueda.Normalization.SurfaceModel C p),
+  (Ueda.centerStalkIdeal (modelWithCornersSelf ℂ (ℂ × ℂ)) C p).IsPrime → Subsingleton S.model.BranchImage
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.SurfaceModel.regular_off_center: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] {C : Set X} {p : X}
+  (S : Ueda.Normalization.SurfaceModel C p), ∀ q ∈ C ∩ S.domain, q ≠ p → Ueda.Geometry.IsRegularAt C q
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.BranchSource.localDisc_openEmbedding: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X]
+  [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] {C : Set X} (hC : Ueda.Geometry.ReducedAnalyticCurve C)
+  (a : Ueda.Normalization.BranchSource C hC), Topology.IsOpenEmbedding (Ueda.Normalization.BranchSource.localDisc hC a)
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.BranchSource.point_proper: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] {C : Set X}
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C), IsProperMap (Ueda.Normalization.BranchSource.point hC)
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.BranchSource.point_finite_fibres: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] {C : Set X}
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (p : ↑C), (Ueda.Normalization.BranchSource.point hC ⁻¹' {p}).Finite
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.BranchSource.transition_analytic: ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] {C : Set X}
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (a b : Ueda.Normalization.BranchSource C hC),
+  AnalyticOnNhd ℂ
+    (↑((Ueda.Normalization.BranchSource.discChart hC a).symm.trans (Ueda.Normalization.BranchSource.discChart hC b)))
+    ((Ueda.Normalization.BranchSource.discChart hC a).symm.trans
+        (Ueda.Normalization.BranchSource.discChart hC b)).source
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.BranchSource.ambientMap_holomorphic: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X]
+  [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] {C : Set X} (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+  ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤)
+    (Ueda.Normalization.BranchSource.ambientMap hC)
+UNCONDITIONAL CONSTRUCTION Ueda.Normalization.normalizedCurve: {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (ℂ × ℂ) X] →
+      [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] →
+        [T2Space X] → (C : Set X) → Ueda.Geometry.ReducedAnalyticCurve C → Ueda.Geometry.NormalizedCurve C
+UNCONDITIONAL CONSTRUCTION Ueda.Background.reducedCurveNormalization_proved: ∀ (X : Type) [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [inst_3 : T2Space X],
+  Ueda.Background.ReducedCurveNormalization X
+UNCONDITIONAL CONSTRUCTION Ueda.Background.curveNormalizationOneDimensionalConsequences_proved: ∀ (X : Type)
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X] [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X]
+  [T2Space X], Ueda.Background.CurveNormalizationOneDimensionalConsequences X
+C12 CONSTRUCTION DEPENDENCY SCAN PASSED Ueda.Normalization.normalizedCurve: 1518 constants visited.
+C12 CONSTRUCTION DEPENDENCY SCAN PASSED Ueda.Background.reducedCurveNormalization_proved: 1520 constants visited.
+C12 CONSTRUCTION DEPENDENCY SCAN PASSED Ueda.Background.curveNormalizationOneDimensionalConsequences_proved: 1529 constants visited.
+NORMALIZATION CONSTRUCTION AUDIT PASSED: distinct branches, actual prime stalk implication, Hausdorff Riemann surface, holomorphic proper finite surjection, full existing C12 contract; no named standard premise.

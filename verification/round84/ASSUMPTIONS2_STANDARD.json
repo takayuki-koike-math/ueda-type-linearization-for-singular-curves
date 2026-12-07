@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "round": 84,
+  "profile": "proved_global_curve_normalization",
+  "remaining_classical_count": 2,
+  "remaining_literature_count": 0,
+  "new_standard_inputs": [],
+  "previous_assumptions_sha256": "ff3cd7aaeb7a66000e592eab92ce15a380eb7f91494d893fb9b5192ada3023ac",
+  "external": [
+    {
+      "id": "A03",
+      "name": "Ueda.Background.CartanTheoremB",
+      "status": "external_standard_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CartanBAnalyticExtension.lean",
+      "declaration_line": 19,
+      "source_sha256": "7e22c13534debc2f7eed511d9a77bf9b451f896560d6043a806def5969db640b",
+      "statement_and_reference_ja": "Cartanの定理B（Oka–Cartan vanishing theorem）。ℂ²内の任意のStein開領域上で、全ての連接O_D加群層の全正次数層コホモロジーが消える。ANNS III.2.165(B)、印刷p.508/PDF p.526。領域版はIII.2.162(B)。",
+      "exclusions_ja": "任意次元のStein空間全体を定義したとは主張せず、用途に十分なℂ²開領域版を入力とする。実際のmathlib Sheaf.Hを使用。特殊な正則延長結論・ノルム評価・上田評価は含まない。多重円板のStein性はLeanで証明済み。"
+    },
+    {
+      "id": "A04",
+      "name": "Ueda.Background.LojasiewiczCompactCurveTriangulation",
+      "status": "external_standard_premise",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/LojasiewiczTriangulation.lean",
+      "declaration_line": 72,
+      "source_sha256": "ca0040eadcbf7aba9e0ab4e414c46e79abfc57b44f75ac9f55b79ae16a1af953",
+      "statement_and_reference_ja": "Łojasiewiczの三角形分割定理のコンパクト複素解析曲線への適用。有限単体複体と、その幾何学的実現への同相写像が存在する。Łojasiewicz (1964), §3 Theorem 2, 印刷p.464。ANNS III.2.55・Remark III.2.56。入力はこのコンパクト曲線版であり、半解析集合の任意の局所有限族に対する原論文の全定理をLeanで定義したものではない。",
+      "exclusions_ja": "データは頂点数・有限単体複体・同相写像の3フィールドのみ。H₁有限生成性、指標群、ゲージの核、商位相、Lie構造、距離、上田評価は含まない。コンパクト曲線を含む有限個の座標近傍で原定理を適用する通常の帰結を入力とする。"
+    }
+  ],
+  "discharged_this_round": [
+    {
+      "id": "C12",
+      "name": "Ueda.Background.CurveNormalizationOneDimensionalConsequences",
+      "status": "proved_with_full_original_type",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CurveNormalizationStatement.lean",
+      "declaration_line": 70,
+      "source_sha256": "3cee4353c252d55db214247d809d351a9837ab4e7f8e1fe1b50cc2da8f32a250",
+      "statement_and_reference_ja": "岡の第三連接性定理の有限正規化（ANNS III.2.167、印刷p.509）と、一次元正規空間がRiemann面であること・ファイバーと局所枝の対応という標準的帰結。有限なRiemann面からのproper全射正則写像と枝の条件に分けた。旧C12とLeanで同値。正規化層の連接性そのものの正式化ではない。",
+      "exclusions_ja": "`NormalizedCurve` にコンパクト性・同相性・被覆・距離下界・解評価は入っていない",
+      "previous_name": "Ueda.Background.ReducedCurveNormalization",
+      "equivalence_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_iff",
+      "inputs": [],
+      "proof": "Ueda.Background.reducedCurveNormalization_proved",
+      "equivalent_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_proved",
+      "proof_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Normalization/ProvedNormalization.lean"
+    }
+  ],
+  "effective_external_inputs_round84": {
+    "C01": [
+      "A03"
+    ],
+    "C02": [],
+    "C03": [],
+    "C04": [],
+    "C05": [],
+    "D01": [],
+    "C06": [],
+    "C07": [],
+    "C08": [],
+    "C09": [],
+    "C10": [],
+    "C11": [],
+    "C13": [
+      "A04"
+    ],
+    "C14": [
+      "A04"
+    ],
+    "C15": [],
+    "C16": [],
+    "C17": [],
+    "C18": [
+      "A04"
+    ],
+    "actual_surface_stalk_UFD": [],
+    "manuscript_1_1": [
+      "A03"
+    ],
+    "manuscript_1_2": [
+      "A03",
+      "A04"
+    ],
+    "ueda_estimate": [
+      "A04"
+    ],
+    "oka_first_plane_relations": [],
+    "plane_matrix_relations": [],
+    "plane_radical_ideal_dichotomy": [],
+    "oka_first_actual_sheaf": [],
+    "hypersurface_ideal_coherence": [],
+    "polydisc_stein_extension": [
+      "A03"
+    ],
+    "theorem_1_1": [
+      "A03"
+    ],
+    "theorem_1_2": [
+      "A03",
+      "A04"
+    ],
+    "compact_reduced_norm_rigidity": [],
+    "finite_local_disc_presentation": [],
+    "curve_local_path_topology": [],
+    "C12": [],
+    "global_normalization": []
+  },
+  "c12_fully_proved": true,
+  "c12_removed_from_theorem_1_1": true,
+  "c12_removed_from_theorem_1_2": true,
+  "exact_c12_contract_unchanged": true,
+  "general_normalization_theorem_proved": false,
+  "universal_integral_closure_property_proved": false,
+  "all_minimal_primes_classified": false,
+  "note_ja": "残る独立標準入力はCartan Bと三角形分割の2件。元の定義・出典は不変。定理1.1はA03だけ、定理1.2はA03・A04。既存C12の全契約を証明済みで、別の入力へ移していない。旧仮定表はhistory/round83に保存。"
+}

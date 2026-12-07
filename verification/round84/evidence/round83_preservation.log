@@ -1,0 +1,16 @@
+Source integrity passed: 355 baseline entries; 253 cumulative modules (29 new).
+PUBLICATION SOURCE INTEGRITY PASSED: {'manifest_entries': 608, 'lean_sources': 601, 'source_manifest_sha256': 'c6a4b7536b56102045ecd42b862357f0b0f2586d47bd951b94a351a38fe377e5'}
+{
+  "state": "ROUND83_FINAL_CONSISTENCY_PASSED",
+  "files": 954,
+  "source_entries": 608,
+  "library_modules": 590,
+  "declarations": 12625,
+  "remaining_inputs": 3,
+  "round82_preserved": true,
+  "theorem_1_1_inputs": [
+    "A03"
+  ],
+  "c12_fully_proved": false,
+  "archive_sha256": "16e3941d44f5d4bd38b16c815e7a632d66e213ba4eabcd617e53da25329ff0f4"
+}

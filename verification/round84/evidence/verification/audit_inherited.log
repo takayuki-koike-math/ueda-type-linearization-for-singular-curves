@@ -1,0 +1,67 @@
+ROUND83 MANUSCRIPT ENDPOINT PASSED Ueda.Manuscript.theorem_1_1_parametrization_foundations: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X]
+  [inst_3 : T2Space X] (B : Ueda.Geometry.SurfaceCartanCore X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+  IsCompact C →
+    IsConnected C →
+      ∀ (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+        (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N),
+        Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary →
+          IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0) →
+            have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+            (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+                Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+              (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+                  Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+                (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+                  Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+ROUND83 MANUSCRIPT ENDPOINT PASSED Ueda.Manuscript.theorem_1_1_parametrization_foundations_arbitrary: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X]
+  [inst_3 : T2Space X] (B : Ueda.Geometry.SurfaceCartanCore X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+  IsCompact C →
+    IsConnected C →
+      ∀ (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+        (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N),
+        Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary →
+          IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0) →
+            ∀
+              (L :
+                Ueda.Ordinary.ExtensionOf (Ueda.OrdinaryGluing.ordinaryPicardTheory C)
+                  (Ueda.Ordinary.manuscriptNormalClass A0)),
+              have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+              (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+                (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+                  (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+ROUND83 MANUSCRIPT ENDPOINT PASSED Ueda.Manuscript.theorem_1_2_parametrization_foundations: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X]
+  [inst_3 : T2Space X] (B : Ueda.Geometry.SurfaceCartanCore X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+  IsCompact C →
+    ∀ (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+      (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+      (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary)
+      (d : Ueda.Ordinary.EuclideanPicardMetric (Ueda.OrdinaryGluing.ordinaryPicardTheory C)),
+      Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩ →
+        Ueda.Background.CurveNormalizationOneDimensionalConsequences X →
+          Ueda.Background.LojasiewiczCompactCurveTriangulation →
+            IsConnected C →
+              Ueda.Geometry.CurveLocallyIrreducible C →
+                (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+                  Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+ROUND83 MANUSCRIPT ENDPOINT PASSED Ueda.Manuscript.theorem_1_2_parametrization_foundations_arbitrary: ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (ℂ × ℂ) X] [inst_2 : IsManifold 𝓘(ℂ, ℂ × ℂ) ∞ X]
+  [inst_3 : T2Space X] (B : Ueda.Geometry.SurfaceCartanCore X) (C : Set X) (hC : Ueda.Geometry.ReducedAnalyticCurve C),
+  IsCompact C →
+    ∀ (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C))
+      (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+      (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary)
+      (d : Ueda.Ordinary.EuclideanPicardMetric (Ueda.OrdinaryGluing.ordinaryPicardTheory C)),
+      Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩ →
+        Ueda.Background.CurveNormalizationOneDimensionalConsequences X →
+          Ueda.Background.LojasiewiczCompactCurveTriangulation →
+            IsConnected C →
+              Ueda.Geometry.CurveLocallyIrreducible C →
+                ∀
+                  (L :
+                    Ueda.Ordinary.ExtensionOf (Ueda.OrdinaryGluing.ordinaryPicardTheory C)
+                      (Ueda.Ordinary.manuscriptNormalClass A0)),
+                  Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+ROUND83 AUDIT PASSED: 337 new declarations; finite convergent disc presentations; 4 endpoints; theorem 1.1 Cartan B alone; theorem 1.2 retains C12 and A04.

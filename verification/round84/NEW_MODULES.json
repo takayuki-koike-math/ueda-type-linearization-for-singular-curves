@@ -1,0 +1,22 @@
+{
+  "UedaTypeLinearization/ManuscriptNormalizationFoundationsAssembly.lean": "f1871eb1222829983ccfe477a1b33ed875eaab7d6e9f1d809b80c5743e8b5320",
+  "UedaTypeLinearization/Normalization/BranchImages.lean": "5313244f28045946210150b8b94b8e901eba5fa7eb8034da675066e1c7f4b62c",
+  "UedaTypeLinearization/Normalization/BranchOverlaps.lean": "67178cdfb9a40ef0f7a4d1add5399ecf135fee26c6f81e8025c4b2789a8b6ca9",
+  "UedaTypeLinearization/Normalization/BranchTopology.lean": "2115c41266862a5f218edba98482a5aa9f4373898328b55df40e4a74b789ea2e",
+  "UedaTypeLinearization/Normalization/BranchZeroSet.lean": "21bda55c39631886e2e2cdef84f9f4d1353a38f6257765cfac9b019c4fd7d1de",
+  "UedaTypeLinearization/Normalization/ContinuousRoots.lean": "cc6b74aa9da449e31eb3155959adf09523c9e6c0d64cdf48f2174ef45ce21d92",
+  "UedaTypeLinearization/Normalization/DistinctBranches.lean": "c0c7b39b994376cc6c93b7658dad5b84fd3a10ccdde27b726e38928079ddbb48",
+  "UedaTypeLinearization/Normalization/GlobalBranchSet.lean": "afb7a08279a2b103481995fd5973eaf52281432f07cfc73dd56bec38471d4360",
+  "UedaTypeLinearization/Normalization/GlobalBranchTopology.lean": "2789363919ca4ad547b68a1ae455eb0f5bf31cc626e884fcb67f4346961d17dc",
+  "UedaTypeLinearization/Normalization/GlobalCharts.lean": "41156844b2febf1dc712d5ab3d932e51d77c89960d0749e39d797b0f752d7539",
+  "UedaTypeLinearization/Normalization/GlobalProper.lean": "438891d0b5fb9cc0c2aa5504eb4cc8ca9be671804f1956f5cce23808dbf76f7c",
+  "UedaTypeLinearization/Normalization/GlobalRiemann.lean": "e54bb931b0cfae23a682a74fc60ccc919eca40e35d4125c348af3939d0574ec4",
+  "UedaTypeLinearization/Normalization/OrbitEquation.lean": "daa8e91547c59d409448e47f002faa13097f357f99282e8136284ea6d4e16d49",
+  "UedaTypeLinearization/Normalization/PeriodicDescent.lean": "afe72f82f0444e4d8c49702fab140a1a27331440c3c32eb1bea5ef072b656289",
+  "UedaTypeLinearization/Normalization/PrimeBranch.lean": "43232a88d0db815b4b4882220778a43755ab8d1f8920cb0d5d736f68bed7176b",
+  "UedaTypeLinearization/Normalization/ProvedNormalization.lean": "9575ec726a275acdcce51372cb9ac97c6086bd87e86cd473cdc5fa97cd24d84e",
+  "UedaTypeLinearization/Normalization/RegularOffCenter.lean": "7f823e5b78bd4d1ebe28225312ea64442446e489cedb6ecc382b6445813e0c65",
+  "UedaTypeLinearization/Normalization/RootProducts.lean": "2ffb9c2e2398f2639314aab59b450979f27c6e245b4e2c48d70dc7dde94c3c2e",
+  "UedaTypeLinearization/Normalization/SurfaceBranches.lean": "14c51b93d675ca85217ce76972c07fd1fe96f79fc4d368597966224e3b5c5249",
+  "UedaTypeLinearization/Normalization/TransversePrime.lean": "54e03373458049127888cf1f8f0373a6623e4ee96b1d2ca2029216394a41caaf"
+}

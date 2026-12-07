@@ -1,8 +1,12 @@
-Source integrity passed: 355 baseline entries; 162 cumulative modules (22 new).
-PUBLICATION SOURCE INTEGRITY PASSED: {'manifest_entries': 517, 'lean_sources': 510, 'source_manifest_sha256': '8d8ff2468f5430e1aefd28f75ff967bc74ce87a6b6d3a5ebb93f9376ff2a184b'}
+Source integrity passed: 355 baseline entries; 273 cumulative modules (20 new).
+PUBLICATION SOURCE INTEGRITY PASSED: {'manifest_entries': 628, 'lean_sources': 621, 'source_manifest_sha256': 'a01f14b712da615920446b57fab23024ba447c2dca7634cea430af45e67a040a'}
 Running lean_version
 Running all_modules_SiegelMajorant
 Running all_modules_UedaTypeLinearization
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
+all_modules_UedaTypeLinearization: still running
 all_modules_UedaTypeLinearization: still running
 all_modules_UedaTypeLinearization: still running
 all_modules_UedaTypeLinearization: still running
@@ -110,5 +114,5 @@ Running UedaTypeLinearization_TestManuscriptFormalAssembly
 Running UedaTypeLinearization_TestManuscriptReleaseAssembly
 Running UedaTypeLinearization_TestManuscriptTheoremsAssembly
 Running UedaTypeLinearization_TestUedaEstimate
-Running round79_build_and_audits
-ROUND79 PUBLICATION VERIFICATION PASSED: <REPOSITORY>/publication_verification_runs/20261206T134105_064530Z
+Running round84_build_and_audits
+ROUND84 PUBLICATION VERIFICATION PASSED: <REPOSITORY>/publication_verification_runs/20261207T125404_021539Z

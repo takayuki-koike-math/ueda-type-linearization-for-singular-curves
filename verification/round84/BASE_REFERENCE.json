@@ -1,0 +1,9 @@
+{
+  "base_zip": "ueda_formalization_release61_final.zip",
+  "base_sha256": "4e8cf286fc492f537950b2f4e9821456f88580ae072788cb1a0ba2c8b3fdc414",
+  "previous_zip": "ueda_preparation_round79_addendum.zip",
+  "previous_sha256": "ecaf41c988427fd5adf7c9d3df3ade423202da20034441eeac516ec1bdf177f9",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "previous_additive_sources_preserved": 162
+}

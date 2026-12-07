@@ -1,30 +1,42 @@
-# Round79一括配布版の再検証
+# 再検証 — Round84
 
-Python 3.10以上・Git・Elanが必要。WindowsではWSL Ubuntuを推奨。
-Leanは4.37.0-rc1、mathlibは31ce06eaadf4a200c0e1407c5f10953cf606b8f8に固定。
+必要環境：Python 3.10以降、Git、Elan、Linux/WSL。固定Leanは
+`leanprover/lean4:v4.37.0-rc1`、Mathlib commitは
+`31ce06eaadf4a200c0e1407c5f10953cf606b8f8`です。
+残る依存も同梱lake-manifestで固定し、verify.pyがrevisionと追跡ファイルを検査します。
+既存の依存固定値を更新しないでください。
 
-このリポジトリを新しくチェックアウトし、リポジトリのルートで実行する。
+このリポジトリを新しくチェックアウトし、リポジトリのルートで実行します。
 
-```sh
-elan toolchain install leanprover/lean4:v4.37.0-rc1
+```bash
 python3 verify_publication.py --integrity-only
+elan toolchain install leanprover/lean4:v4.37.0-rc1
+export LEAN_NUM_THREADS=8
 python3 verify_publication.py --fetch-cache --require-clean
 ```
 
-`--integrity-only` は Lean とネットワークを使わずにソースと配布物を照合する。
-固定した外部依存とキャッシュが準備済みなら、全体検証では `--fetch-cache` を省略できる。
-自前 `.lake/build` が既にあれば `--require-clean` は拒否する。旧検証フォルダを消す必要はなく新しいコピーを使う。
-所有2プロジェクト全499モジュール、11ルート検査、新旧入口と5標準入力の監査を実行する。
-外部依存の固定revision・追跡ソースと配布source hashを実行前後で照合する。
+固定依存のキャッシュが既に揃っていれば`--fetch-cache`は不要です。
+`--require-clean`はUedaTypeLinearizationとSiegelMajorantの`.lake/build`の不存在を確認。
+既存キャッシュがある場合は新しくチェックアウトした別コピーを使ってください。
+コマンドは所有全610ライブラリモジュール、11ルート検査、追加物6検査を実行します。
+出力は`publication_verification_runs/<run>/RESULT.json`とログ。
+成功時は`state: PASSED`、全コマンドの終了コード0です。
 
-追加物だけを既存のRelease61統合コピーへ入れる場合：
+追加物のみ（旧基盤キャッシュを使用してよい検証）は次で実行できます。
 
-```sh
-python3 verification/round79/verify_additions.py --project /path/to/LeanProjects/UedaTypeLinearization --install --require-new-clean
+```bash
+python3 verification/round84/verify_additions.py --project LeanProjects/UedaTypeLinearization
 ```
 
-この追加物検査は旧ソース・旧キャッシュを利用する。全体空キャッシュ検証とは区別する。
-ソース整合性だけなら各スクリプトに `--integrity-only` を指定する。
-一括検証の結果は `publication_verification_runs/`、追加物の検査結果は
-`verification/round79/verification_runs/` の時刻別ディレクトリに保存される。
-JSONに実コマンド・終了コード・経過秒・ログSHA256を記録する。
+新20モジュールのコンパイル済み成果物が存在しないことも要求する場合は、
+新しい作業コピーで`--require-new-clean`を付けてください。
+累積追加物は273モジュール。独立したRelease61基盤へ載せる場合は`--install`も指定。
+異なる既存ファイルを上書きする動作はありません。
+
+Windowsのアプリケーション制御がLeanを拒否する環境では、WSL内で検証します。
+Linux側の作業コピーを使用した実検証ログを同梱しています。実行環境固有のパスは
+証跡中で略記しています。コンパイラとMathlib等の依存キャッシュは
+再利用しており、それら全体をソースからbootstrapしたという意味ではありません。
+スタイル・非推奨API等の警告はありますが、sorryAxと独自公理は許容しません。
+
+`verify.py`はRelease61由来の基盤検査として保存されたファイルです。旧入力数を出す場合があります。現行Round84全体の検証には上記の`verify_publication.py`を使ってください。

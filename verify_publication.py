@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Verify the assembled Round79 repository. Python 3.10+, Git, Elan."""
+"""Verify the assembled Round84 repository. Python 3.10+, Git, Elan."""
 from pathlib import Path
 import argparse,datetime,json,os,shutil,subprocess,sys,time
 sys.dont_write_bytecode=True
 import verify as baseline
 ROOT=Path(__file__).resolve().parent
 PROJECT=ROOT/'LeanProjects/UedaTypeLinearization'
-ADDON=ROOT/'verification/round79'
+ADDON=ROOT/'verification/round84'
 
 def integrity():
     result=baseline.integrity()
@@ -37,8 +37,10 @@ def main():
     out=ROOT/'publication_verification_runs'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
     out.mkdir(parents=True)
     env=os.environ.copy();env.setdefault('LEAN_NUM_THREADS','8')
-    result=dict(state='RUNNING',remaining_classical_backgrounds=5, remaining_ueda_estimates=0,
-        c13_discharged=True,c14_discharged=True,c15_discharged=True,c18_discharged=True,c16_discharged=True,c16_inputs=[],c17_discharged=True,c17_inputs=[],c02_discharged=True,c02_inputs=['C04'],a01_removed=True,general_regular_local_factoriality_proved=False,c18_inputs=['A04','C12'],c15_inputs=[],c14_inputs=['A04','C04'],a04_statement_unchanged=True,new_standard_inputs=[],source_integrity=checked,owned_build_cache_present_at_start=caches,
+    result=dict(state='RUNNING',remaining_classical_backgrounds=2, remaining_ueda_estimates=0,
+        theorem_1_1_inputs=['A03'],theorem_1_2_inputs=['A03','A04'],
+        c12_fully_proved=True,c12_removed_from_theorem_1_2=True,c12_removed_from_theorem_1_1=True,local_finite_disc_presentations_proved=True,
+        c06_inputs=[],c08_inputs=[],oka_first_analytic_relations_proved=True,categorical_oka_first_bridge_proved=True,a02_removed=True,c13_discharged=True,c14_discharged=True,c15_discharged=True,c18_discharged=True,c16_discharged=True,c16_inputs=[],c17_discharged=True,c17_inputs=[],c02_discharged=True,c02_inputs=[],c04_discharged=True,c04_inputs=[],a01_removed=True,general_regular_local_factoriality_proved=False,c18_inputs=['A04'],c13_inputs=['A04'],c10_inputs=[],c15_inputs=[],c14_inputs=['A04'],a04_statement_unchanged=True,new_standard_inputs=[],source_integrity=checked,owned_build_cache_present_at_start=caches,
         owned_full_clean_build=not any(caches.values()),full_compiler_mathlib_bootstrap=False,commands=[])
     baseline.save(out/'RESULT.json',result)
     try:
@@ -70,25 +72,25 @@ def main():
                 if p.name==project+'.lean':continue
                 root_count+=1
                 execute(project+'_'+p.stem,[lake,'env','lean',p.name],folder)
-        assert module_count==499 and root_count==11,(module_count,root_count)
+        assert module_count==610 and root_count==11,(module_count,root_count)
         old_runs=set((ADDON/'verification_runs').glob('*/RESULT.json'))
-        execute('round79_build_and_audits',[sys.executable,str(ADDON/'verify_additions.py'),
+        execute('round84_build_and_audits',[sys.executable,str(ADDON/'verify_additions.py'),
             '--project',str(PROJECT)],ROOT)
         new_runs=set((ADDON/'verification_runs').glob('*/RESULT.json'))-old_runs
-        if len(new_runs)!=1:raise RuntimeError('Could not identify Round79 verification log')
+        if len(new_runs)!=1:raise RuntimeError('Could not identify Round84 verification log')
         inner=new_runs.pop();inner_result=baseline.read(inner)
-        if inner_result['state']!='PASSED':raise RuntimeError('Round79 audit failed')
-        result['round79_result']=inner.relative_to(ROOT).as_posix()
-        result['round79_result_sha256']=baseline.sha(inner)
+        if inner_result['state']!='PASSED':raise RuntimeError('Round84 audit failed')
+        result['round84_result']=inner.relative_to(ROOT).as_posix()
+        result['round84_result_sha256']=baseline.sha(inner)
         result['dependencies_after']=baseline.dependency_check(env)
         if result['dependencies_after']!=result['dependencies']:raise RuntimeError('Dependencies changed')
         if integrity()!=checked:raise RuntimeError('Sources changed')
         result.update(state='PASSED',library_module_count=module_count,root_check_count=root_count,
-            classical_input_count=5,allowed_axioms=['propext','Classical.choice','Quot.sound'])
+            classical_input_count=2,allowed_axioms=['propext','Classical.choice','Quot.sound'])
     except Exception as exc:
         result.update(state='FAILED',error=str(exc));raise
     finally:baseline.save(out/'RESULT.json',result)
-    print('ROUND79 PUBLICATION VERIFICATION PASSED: '+str(out),flush=True)
+    print('ROUND84 PUBLICATION VERIFICATION PASSED: '+str(out),flush=True)
     return 0
 
 if __name__=='__main__':raise SystemExit(main())

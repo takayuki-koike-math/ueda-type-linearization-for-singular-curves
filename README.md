@@ -6,30 +6,29 @@ The Lean formalization follows the main proof strategy of the paper. In discussi
 
 ## From the manuscript to the code
 
-Theorems 1.1 and 1.2 appear on page 2 of the submitted manuscript. Both concern a connected compact reduced curve in a non-singular complex surface. The following table gives the corresponding declarations in the Round 79 code. All four declarations belong to the namespace `Ueda.Manuscript`. [Read the theorem statements in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ManuscriptPreparationFoundationsAssembly.lean).
+Theorems 1.1 and 1.2 appear on page 2 of the submitted manuscript. Both concern a connected compact reduced curve in a non-singular complex surface. The following table gives the corresponding declarations in the Round 84 code. All four declarations belong to the namespace `Ueda.Manuscript`. [Read the theorem statements in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ManuscriptNormalizationFoundationsAssembly.lean).
 
 | Manuscript | Statement in the paper | Lean declaration |
 | --- | --- | --- |
-| Theorem 1.1 | If the normal bundle has finite order $m$, infinite type is equivalent both to the existence of a defining system with locally constant $m$-th roots of unity as transitions and to the existence, on a neighborhood of the curve, of a proper surjective holomorphic map to the disc whose zero divisor is $mC$. | `theorem_1_1_preparation_foundations` |
-| Theorem 1.2 | If the curve is locally irreducible everywhere and its unitary flat normal bundle is Diophantine, infinite type is equivalent to the existence of a defining system with locally constant $U(1)$-valued transitions. | `theorem_1_2_preparation_foundations` |
+| Theorem 1.1 | If the normal bundle has finite order $m$, infinite type is equivalent both to the existence of a defining system with locally constant $m$-th roots of unity as transitions and to the existence, on a neighborhood of the curve, of a proper surjective holomorphic map to the disc whose zero divisor is $mC$. | `theorem_1_1_normalization_foundations` |
+| Theorem 1.2 | If the curve is locally irreducible everywhere and its unitary flat normal bundle is Diophantine, infinite type is equivalent to the existence of a defining system with locally constant $U(1)$-valued transitions. | `theorem_1_2_normalization_foundations` |
 
-The variants `theorem_1_1_preparation_foundations_arbitrary` and `theorem_1_2_preparation_foundations_arbitrary` state the equivalences for any chosen flat extension of the normal class.
+The variants `theorem_1_1_normalization_foundations_arbitrary` and `theorem_1_2_normalization_foundations_arbitrary` state the equivalences for any chosen flat extension of the normal class.
 
 ## Mathematical inputs
 
-**Theorem 1.1 uses four explicit classical inputs. Theorem 1.2 uses those four plus triangulation, for a total of five distinct inputs across the two theorems.** These are the background results supplied in addition to each theorem’s geometric hypotheses.
+**Theorem 1.1 uses one explicit classical input, Cartan’s theorem B. Theorem 1.2 uses the same input and finite triangulation of compact complex curves.** These are the background results supplied in addition to the geometric hypotheses in the two theorem statements.
 
 | ID | Mathematical content used | Theorems |
 | --- | --- | --- |
-| C04 | Analyticity of holomorphic functions on open subsets of $\mathbb{C}^2$. | 1.1 and 1.2 |
-| C12 | Finite normalization of a reduced complex curve by a Riemann surface, with the points over each point of the curve corresponding to its local branches. | 1.1 and 1.2 |
-| A02 | Coherence of the ideal sheaf of holomorphic functions vanishing on a closed analytic subset of a complex surface (Oka’s second coherence theorem). | 1.1 and 1.2 |
 | A03 | Vanishing of the positive-degree cohomology of every coherent analytic sheaf on a Stein domain in $\mathbb{C}^2$ (Cartan’s theorem B). | 1.1 and 1.2 |
 | A04 | A compact complex analytic curve is homeomorphic to the geometric realization of a finite simplicial complex (Łojasiewicz’s triangulation theorem, compact curve case). | 1.2 |
 
-The Lean code derives the Ueda-type uniform estimate internally. From C04 it also proves the two-variable Weierstrass preparation theorem and unique factorization in the local ring of holomorphic germs at a point of a smooth complex surface. This last result supplies the factoriality needed in the paper. [Weierstrass preparation](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Preparation/PlanePreparationDerived.lean) · [Unique factorization for surface germs](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Preparation/SurfaceFactorial.lean) · [Guide to the proofs](FOUNDATIONS_ROUND79_EN.md) · [Proof of the Ueda estimate, in Japanese](UEDA_PROOF_JA.md).
+The Lean statements receive these inputs through explicit parameters and structures. The inventory identifies their Lean declarations, precise scope and references. [Machine-readable inventory](ASSUMPTIONS2_STANDARD.json) · [Annotated inventory, in Japanese](ASSUMPTIONS2_STANDARD_JA.md).
 
-The theorem statements take the listed inputs through explicit parameters and structures. The inventory gives their Lean declarations, scope and references. [Machine-readable inventory](ASSUMPTIONS5_STANDARD.json) · [Annotated inventory, in Japanese](ASSUMPTIONS5_STANDARD_JA.md).
+The code now proves the finite normalization result used in the paper (formerly the input C12). For a reduced analytic curve in a Hausdorff non-singular complex surface, it constructs a Riemann surface from the local branches and a proper surjective holomorphic map onto the curve with finite fibres. At a point where the ideal of all holomorphic germs vanishing on the curve is prime, the fibre consists of a single point. This construction uses neither A03 nor A04. [Normalization in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Normalization/ProvedNormalization.lean) · [Scope of the construction](FOUNDATIONS_ROUND84_EN.md) · [Mathematical argument, in Japanese](NORMALIZATION_ARGUMENT_JA.md) · [Correspondence between the proof and the code, in Japanese](NORMALIZATION_PROOF_JA.md).
+
+The code also derives the Ueda-type uniform estimate. Its only named background input is A04. [Proof of the Ueda estimate, in Japanese](UEDA_PROOF_JA.md).
 
 ## Reproducing the checks
 
@@ -48,7 +47,7 @@ python3 verify_publication.py --require-clean
 
 If the mathlib build cache is unavailable locally, add `--fetch-cache` to the Python command.
 
-In the recorded verification, both Lean projects started with empty build caches. All 499 library modules were built, 11 top-level checks and six Round 79 checks passed, and the axiom audit covered 11,710 declarations, including 244 new ones. The audit found only `propext`, `Classical.choice` and `Quot.sound` among Lean’s global axioms. The run used the pinned Lean compiler and cached external dependencies, including mathlib. [Recorded verification](PUBLICATION_VERIFICATION_JA.md) · [Driver results](verification/publication_driver/driver/RESULT.json) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md).
+In the recorded verification, both Lean projects started with empty build caches. All 610 library modules were built, 11 top-level checks and six Round 84 checks passed, and the axiom audit covered 12,845 declarations, including the 220 declarations in the 20 modules added since Round 83. The audit found only `propext`, `Classical.choice` and `Quot.sound` among Lean’s global axioms. The run used the pinned Lean compiler and cached external dependencies, including mathlib. [Recorded verification](PUBLICATION_VERIFICATION_JA.md) · [Driver results](verification/publication_driver/driver/RESULT.json) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md).
 
 ## Manuscript checksums
 

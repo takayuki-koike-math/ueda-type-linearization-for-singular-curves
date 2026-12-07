@@ -1,7 +1,23 @@
 {
   "state": "PASSED",
-  "remaining_classical_backgrounds": 5,
+  "remaining_classical_backgrounds": 2,
   "remaining_ueda_estimates": 0,
+  "theorem_1_1_inputs": [
+    "A03"
+  ],
+  "theorem_1_2_inputs": [
+    "A03",
+    "A04"
+  ],
+  "c12_fully_proved": true,
+  "c12_removed_from_theorem_1_2": true,
+  "c12_removed_from_theorem_1_1": true,
+  "local_finite_disc_presentations_proved": true,
+  "c06_inputs": [],
+  "c08_inputs": [],
+  "oka_first_analytic_relations_proved": true,
+  "categorical_oka_first_bridge_proved": true,
+  "a02_removed": true,
   "c13_discharged": true,
   "c14_discharged": true,
   "c15_discharged": true,
@@ -11,26 +27,28 @@
   "c17_discharged": true,
   "c17_inputs": [],
   "c02_discharged": true,
-  "c02_inputs": [
-    "C04"
-  ],
+  "c02_inputs": [],
+  "c04_discharged": true,
+  "c04_inputs": [],
   "a01_removed": true,
   "general_regular_local_factoriality_proved": false,
   "c18_inputs": [
-    "A04",
-    "C12"
+    "A04"
   ],
+  "c13_inputs": [
+    "A04"
+  ],
+  "c10_inputs": [],
   "c15_inputs": [],
   "c14_inputs": [
-    "A04",
-    "C04"
+    "A04"
   ],
   "a04_statement_unchanged": true,
   "new_standard_inputs": [],
   "source_integrity": {
-    "manifest_entries": 517,
-    "lean_sources": 510,
-    "source_manifest_sha256": "8d8ff2468f5430e1aefd28f75ff967bc74ce87a6b6d3a5ebb93f9376ff2a184b"
+    "manifest_entries": 628,
+    "lean_sources": 621,
+    "source_manifest_sha256": "a01f14b712da615920446b57fab23024ba447c2dca7634cea430af45e67a040a"
   },
   "owned_build_cache_present_at_start": {
     "UedaTypeLinearization": false,
@@ -48,7 +66,7 @@
         "--version"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 5.88,
+      "elapsed_seconds": 0.817,
       "log": "lean_version.log",
       "log_sha256": "91cb3661433be8a70db28be8ac1889777bc65ed26eafa0e835f229b4e0e4baae"
     },
@@ -92,9 +110,9 @@
         "SiegelMajorant.SmallDivisorBounds"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 22.675,
+      "elapsed_seconds": 11.298,
       "log": "all_modules_SiegelMajorant.log",
-      "log_sha256": "a96ca271d2848a46424570e258a41f15b7fc3180f438e21d58dc40f9067aa59c"
+      "log_sha256": "e003b29d9d7075965920987fd179d8d4c85db0b95641869e6a7d6028674d9410"
     },
     {
       "label": "all_modules_UedaTypeLinearization",
@@ -103,6 +121,12 @@
         "build",
         "UedaTypeLinearization",
         "UedaTypeLinearization.AdaptedMixedCover",
+        "UedaTypeLinearization.Analyticity.CartanOkaCore",
+        "UedaTypeLinearization.Analyticity.CircleFunctional",
+        "UedaTypeLinearization.Analyticity.DoubleCauchyKernel",
+        "UedaTypeLinearization.Analyticity.PlaneAnalyticity",
+        "UedaTypeLinearization.Analyticity.UedaFromTriangulation",
+        "UedaTypeLinearization.Analyticity.UnconditionalLocalAlgebra",
         "UedaTypeLinearization.Background.AnalyticCoefficientGerms",
         "UedaTypeLinearization.Background.AnalyticFunctionRealization",
         "UedaTypeLinearization.Background.AnalyticFunctionSheaves",
@@ -211,6 +235,31 @@
         "UedaTypeLinearization.CenterFlatEntryAssembly",
         "UedaTypeLinearization.ChoiceIndependentAssembly",
         "UedaTypeLinearization.CoefficientRemainder",
+        "UedaTypeLinearization.Coherence.CartanBWithoutOkaII",
+        "UedaTypeLinearization.Coherence.CenteredIdealEquation",
+        "UedaTypeLinearization.Coherence.DefiningEquationAllPoints",
+        "UedaTypeLinearization.Coherence.FiniteTypeSubobjects",
+        "UedaTypeLinearization.Coherence.FreeVectors",
+        "UedaTypeLinearization.Coherence.HypersurfaceCoherence",
+        "UedaTypeLinearization.Coherence.IdealFiniteType",
+        "UedaTypeLinearization.Coherence.IdealUniformGeneration",
+        "UedaTypeLinearization.Coherence.InteriorIdeal",
+        "UedaTypeLinearization.Coherence.NonisolatedPlaneZeros",
+        "UedaTypeLinearization.Coherence.OpenGeneration",
+        "UedaTypeLinearization.Coherence.PlaneFreeMorphism",
+        "UedaTypeLinearization.Coherence.PlaneKernelGeneration",
+        "UedaTypeLinearization.Coherence.PlaneRelationSections",
+        "UedaTypeLinearization.Coherence.PlaneSectionValues",
+        "UedaTypeLinearization.Coherence.PlaneStructureCoherence",
+        "UedaTypeLinearization.Coherence.PrincipalDerivativeGeneration",
+        "UedaTypeLinearization.Coherence.RadicalGeneratorReduced",
+        "UedaTypeLinearization.Coherence.SiteFreeSections",
+        "UedaTypeLinearization.Coherence.SiteGeneration",
+        "UedaTypeLinearization.Coherence.SiteKernelSections",
+        "UedaTypeLinearization.Coherence.SliceGeneration",
+        "UedaTypeLinearization.Coherence.SurfaceCartanCore",
+        "UedaTypeLinearization.Coherence.SurfaceStalkDichotomy",
+        "UedaTypeLinearization.Coherence.UniformPrincipalEquation",
         "UedaTypeLinearization.CoherentPrescribedCover",
         "UedaTypeLinearization.ConnectedSmallDivisorAssembly",
         "UedaTypeLinearization.ConormalReflexiveAssembly",
@@ -449,6 +498,8 @@
         "UedaTypeLinearization.Main.TransitionShrinking",
         "UedaTypeLinearization.Main.WeightedPowerMap",
         "UedaTypeLinearization.ManuscriptAnalyticFoundationsAssembly",
+        "UedaTypeLinearization.ManuscriptAnalyticityFoundationsAssembly",
+        "UedaTypeLinearization.ManuscriptCartanFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptCartanOkaFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptClassicalStatementsAssembly",
         "UedaTypeLinearization.ManuscriptDefiningAssembly",
@@ -462,7 +513,10 @@
         "UedaTypeLinearization.ManuscriptNamedFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptNeighborhoodFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptNoetherianFoundationsAssembly",
+        "UedaTypeLinearization.ManuscriptNormalizationFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptNormalizedFoundationsAssembly",
+        "UedaTypeLinearization.ManuscriptOkaRelationsFoundationsAssembly",
+        "UedaTypeLinearization.ManuscriptParametrizationFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptPicardFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptPreparationFoundationsAssembly",
         "UedaTypeLinearization.ManuscriptReferenceAssembly",
@@ -474,7 +528,82 @@
         "UedaTypeLinearization.MinimalStrategyCore",
         "UedaTypeLinearization.NormalDualSheafAssembly",
         "UedaTypeLinearization.NormalFlatEntryAssembly",
+        "UedaTypeLinearization.Normalization.AnalyticRootLift",
+        "UedaTypeLinearization.Normalization.BranchImages",
+        "UedaTypeLinearization.Normalization.BranchOverlaps",
+        "UedaTypeLinearization.Normalization.BranchTopology",
+        "UedaTypeLinearization.Normalization.BranchZeroSet",
+        "UedaTypeLinearization.Normalization.CoefficientCovering",
+        "UedaTypeLinearization.Normalization.CompactMaximumRigidity",
+        "UedaTypeLinearization.Normalization.ContinuousRoots",
+        "UedaTypeLinearization.Normalization.CoveringPeriodicity",
+        "UedaTypeLinearization.Normalization.CurveMaximum",
+        "UedaTypeLinearization.Normalization.CurveMetricConsequences",
+        "UedaTypeLinearization.Normalization.CurvePathTopology",
+        "UedaTypeLinearization.Normalization.DistinctBranches",
+        "UedaTypeLinearization.Normalization.FiniteDiscResolution",
+        "UedaTypeLinearization.Normalization.FiniteParametrizations",
+        "UedaTypeLinearization.Normalization.FinitePrimitiveDiscs",
+        "UedaTypeLinearization.Normalization.FiniteProjection",
+        "UedaTypeLinearization.Normalization.GlobalBranchSet",
+        "UedaTypeLinearization.Normalization.GlobalBranchTopology",
+        "UedaTypeLinearization.Normalization.GlobalCharts",
+        "UedaTypeLinearization.Normalization.GlobalProper",
+        "UedaTypeLinearization.Normalization.GlobalRiemann",
+        "UedaTypeLinearization.Normalization.LocalMaximum",
+        "UedaTypeLinearization.Normalization.LocalProjection",
+        "UedaTypeLinearization.Normalization.LogarithmicDisc",
+        "UedaTypeLinearization.Normalization.LogarithmicRoots",
+        "UedaTypeLinearization.Normalization.OrbitEquation",
+        "UedaTypeLinearization.Normalization.ParametrizationCoverage",
+        "UedaTypeLinearization.Normalization.ParametrizedDisc",
+        "UedaTypeLinearization.Normalization.PeriodicDescent",
+        "UedaTypeLinearization.Normalization.PreparedModel",
+        "UedaTypeLinearization.Normalization.PrimeBranch",
+        "UedaTypeLinearization.Normalization.PrimitiveInjectivity",
+        "UedaTypeLinearization.Normalization.PrimitivePeriod",
+        "UedaTypeLinearization.Normalization.ProperParametrization",
+        "UedaTypeLinearization.Normalization.ProperPowerDisc",
+        "UedaTypeLinearization.Normalization.ProvedNormalization",
+        "UedaTypeLinearization.Normalization.PuncturedDiscQuotient",
+        "UedaTypeLinearization.Normalization.RamifiedRoot",
+        "UedaTypeLinearization.Normalization.RegularOffCenter",
+        "UedaTypeLinearization.Normalization.RootLiftFunctions",
+        "UedaTypeLinearization.Normalization.RootProducts",
+        "UedaTypeLinearization.Normalization.SurfaceBranches",
+        "UedaTypeLinearization.Normalization.SurfaceDiscResolution",
+        "UedaTypeLinearization.Normalization.SurfaceEquivalence",
+        "UedaTypeLinearization.Normalization.SurfaceModel",
+        "UedaTypeLinearization.Normalization.TransversePrime",
         "UedaTypeLinearization.NormalizedCechAssembly",
+        "UedaTypeLinearization.Oka.BoundedPolynomialRelations",
+        "UedaTypeLinearization.Oka.CurveLocalEquations",
+        "UedaTypeLinearization.Oka.CurveSetEquation",
+        "UedaTypeLinearization.Oka.DerivativeGeneration",
+        "UedaTypeLinearization.Oka.FiniteFreeSheafSections",
+        "UedaTypeLinearization.Oka.FiniteMatrixRelations",
+        "UedaTypeLinearization.Oka.FinitePreparation",
+        "UedaTypeLinearization.Oka.KernelSections",
+        "UedaTypeLinearization.Oka.MonicLocalFactor",
+        "UedaTypeLinearization.Oka.OneVariableGerms",
+        "UedaTypeLinearization.Oka.OneVariableMatrixRelations",
+        "UedaTypeLinearization.Oka.OneVariableRelations",
+        "UedaTypeLinearization.Oka.OpenSections",
+        "UedaTypeLinearization.Oka.PlaneFirstCoherenceRelations",
+        "UedaTypeLinearization.Oka.PlaneGermTransport",
+        "UedaTypeLinearization.Oka.PlaneMatrixRelations",
+        "UedaTypeLinearization.Oka.PlanePolynomialGerms",
+        "UedaTypeLinearization.Oka.PlaneRelationRepresentatives",
+        "UedaTypeLinearization.Oka.PlaneRelationTransport",
+        "UedaTypeLinearization.Oka.PlaneRelationsAtOrigin",
+        "UedaTypeLinearization.Oka.PolynomialCoefficientMatrix",
+        "UedaTypeLinearization.Oka.PreparedPlaneRelations",
+        "UedaTypeLinearization.Oka.RadicalIdealDichotomy",
+        "UedaTypeLinearization.Oka.SheafGenerationConverse",
+        "UedaTypeLinearization.Oka.SimultaneousRegularDirection",
+        "UedaTypeLinearization.Oka.SurfaceOkaCore",
+        "UedaTypeLinearization.Oka.TranslatedPolynomialRelations",
+        "UedaTypeLinearization.Oka.UniformPolynomialRelations",
         "UedaTypeLinearization.Ordinary.BasisComparison",
         "UedaTypeLinearization.Ordinary.CartierGermTransitions",
         "UedaTypeLinearization.Ordinary.CartierRestriction",
@@ -569,9 +698,9 @@
         "UedaTypeLinearization.UnitarySheafEntryAssembly"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 2899.242,
+      "elapsed_seconds": 3004.661,
       "log": "all_modules_UedaTypeLinearization.log",
-      "log_sha256": "c2feffb308a79d124b721d09840c2e27f376f6b0580ac52eee1fe50b8077b0ba"
+      "log_sha256": "34bcf41b09f064e058b67bcc5455155eed67a646c40256297183c84a57d128af"
     },
     {
       "label": "UedaTypeLinearization_AuditManuscriptFormalAssembly",
@@ -582,7 +711,7 @@
         "AuditManuscriptFormalAssembly.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 5.379,
+      "elapsed_seconds": 2.674,
       "log": "UedaTypeLinearization_AuditManuscriptFormalAssembly.log",
       "log_sha256": "bc80d06aaa89ecf2b1110dd887a3264819f64e030904b1f20274c1585e09cdb5"
     },
@@ -608,7 +737,7 @@
         "AuditManuscriptSemantics.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.57,
+      "elapsed_seconds": 1.569,
       "log": "UedaTypeLinearization_AuditManuscriptSemantics.log",
       "log_sha256": "53a14c90f604442bdbf7422f21d286ea8df35990ad6c29cbe088e3698a745904"
     },
@@ -621,7 +750,7 @@
         "AuditManuscriptTheoremsAssembly.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.32,
+      "elapsed_seconds": 1.269,
       "log": "UedaTypeLinearization_AuditManuscriptTheoremsAssembly.log",
       "log_sha256": "7ead62c0edae9bf681013ae29ff7f23ad741de002fd4eb2910dfe53d35dce7e0"
     },
@@ -634,7 +763,7 @@
         "AuditUedaEstimate.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.268,
+      "elapsed_seconds": 1.319,
       "log": "UedaTypeLinearization_AuditUedaEstimate.log",
       "log_sha256": "b41bcd76db6f112960a7735afa56a5d86238b7dbbe444361ed770fbe6ac56829"
     },
@@ -660,7 +789,7 @@
         "InspectUedaEstimate.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.867,
+      "elapsed_seconds": 0.817,
       "log": "UedaTypeLinearization_InspectUedaEstimate.log",
       "log_sha256": "b9988838f28f28d306394bd75fd2b5035be04cb880fb04089ef8e727653837d7"
     },
@@ -673,7 +802,7 @@
         "TestManuscriptFormalAssembly.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.168,
+      "elapsed_seconds": 1.218,
       "log": "UedaTypeLinearization_TestManuscriptFormalAssembly.log",
       "log_sha256": "73d9c962dcc287e44fdfe699cae010108b6851fee636681e1e03daff6b80f1db"
     },
@@ -686,7 +815,7 @@
         "TestManuscriptReleaseAssembly.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.268,
+      "elapsed_seconds": 1.218,
       "log": "UedaTypeLinearization_TestManuscriptReleaseAssembly.log",
       "log_sha256": "d9962f8935fbb3754ff629c9cb7db48583b6fc06542ce1f6be41585a392af7a1"
     },
@@ -712,22 +841,22 @@
         "TestUedaEstimate.lean"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.818,
+      "elapsed_seconds": 0.817,
       "log": "UedaTypeLinearization_TestUedaEstimate.log",
       "log_sha256": "d0eb4b672da14c17f5442413dd28a98dae18966cfa5e4ed2e33fc06ccc43c4a2"
     },
     {
-      "label": "round79_build_and_audits",
+      "label": "round84_build_and_audits",
       "command": [
         "/usr/bin/python3",
-        "<REPOSITORY>/verification/round79/verify_additions.py",
+        "<REPOSITORY>/verification/round84/verify_additions.py",
         "--project",
         "<REPOSITORY>/LeanProjects/UedaTypeLinearization"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 13.051,
-      "log": "round79_build_and_audits.log",
-      "log_sha256": "7bd38e44e56d69d48b7d2d2888aac4827f63cdf0c2754f5fbb132b08f15d95af"
+      "elapsed_seconds": 13.352,
+      "log": "round84_build_and_audits.log",
+      "log_sha256": "a353e83184cd2eb8fc183ac18c93591ac3f077d1283c02c406caa5cc7c6caa02"
     }
   ],
   "dependencies": [
@@ -777,8 +906,8 @@
       "tracked_sources_clean": true
     }
   ],
-  "round79_result": "verification/round79/verification_runs/20261206T143010_336999Z/RESULT.json",
-  "round79_result_sha256": "a5303980698a3fcc764d9e5f9b79a034ed9abbf193eede3ad960f6dc81422575",
+  "round84_result": "verification/round84/verification_runs/20261207T134435_572246Z/RESULT.json",
+  "round84_result_sha256": "2b9d0e98d2e689f0ba7eabfa7a9511ce6f503df1d55dd9e3b81b78da018eb71e",
   "dependencies_after": [
     {
       "name": "mathlib",
@@ -826,9 +955,9 @@
       "tracked_sources_clean": true
     }
   ],
-  "library_module_count": 499,
+  "library_module_count": 610,
   "root_check_count": 11,
-  "classical_input_count": 5,
+  "classical_input_count": 2,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
