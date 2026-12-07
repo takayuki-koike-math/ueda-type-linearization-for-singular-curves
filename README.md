@@ -6,7 +6,9 @@ The Lean formalization follows the main proof strategy of the paper. In discussi
 
 ## From the manuscript to the code
 
-Theorems 1.1 and 1.2 appear on page 2 of the submitted manuscript. Both concern a connected compact reduced curve in a non-singular complex surface. The following table gives the corresponding declarations in the Round 84 code. All four declarations belong to the namespace `Ueda.Manuscript`. [Read the theorem statements in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ManuscriptNormalizationFoundationsAssembly.lean).
+Theorems 1.1 and 1.2, stated on page 2 of the submitted manuscript, concern a connected compact reduced curve in a non-singular complex surface. Both theorems are proved in Lean modulo Cartan’s theorem B and, for Theorem 1.2 only, Łojasiewicz’s triangulation theorem for compact complex curves. (See [Mathematical inputs](#mathematical-inputs) for details.)
+
+The four Lean declarations below belong to the namespace `Ueda.Manuscript`. [Read the theorem statements in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ManuscriptNormalizationFoundationsAssembly.lean).
 
 | Manuscript | Statement in the paper | Lean declaration |
 | --- | --- | --- |
@@ -47,7 +49,7 @@ python3 verify_publication.py --require-clean
 
 If the mathlib build cache is unavailable locally, add `--fetch-cache` to the Python command.
 
-In the recorded verification, both Lean projects started with empty build caches. All 610 library modules were built, 11 top-level checks and six Round 84 checks passed, and the axiom audit covered 12,845 declarations, including the 220 declarations in the 20 modules added since Round 83. The audit found only `propext`, `Classical.choice` and `Quot.sound` among Lean’s global axioms. The run used the pinned Lean compiler and cached external dependencies, including mathlib. [Recorded verification](PUBLICATION_VERIFICATION_JA.md) · [Driver results](verification/publication_driver/driver/RESULT.json) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md).
+In the recorded verification, both Lean projects started with empty build caches. All 610 library modules were built, and all 11 top-level checks and six additional checks passed. The axiom audit covered 12,845 declarations, including 220 declarations in the 20 newly added modules. The audit found only `propext`, `Classical.choice` and `Quot.sound` among Lean’s global axioms. The run used the pinned Lean compiler and cached external dependencies, including mathlib. [Recorded verification](PUBLICATION_VERIFICATION_JA.md) · [Driver results](verification/publication_driver/driver/RESULT.json) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md).
 
 ## Manuscript checksums
 
