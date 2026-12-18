@@ -1,0 +1,553 @@
+{
+  "state": "PASSED",
+  "round": 85,
+  "remaining_classical_backgrounds": 0,
+  "remaining_ueda_estimates": 0,
+  "endpoints": [
+    "Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns",
+    "Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns",
+    "Ueda.Manuscript.theorem_1_2_riemann_from_anns",
+    "Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns"
+  ],
+  "theorem_1_1_inputs": [],
+  "theorem_1_2_inputs": [],
+  "a03_proved": true,
+  "a04_required": false,
+  "general_a04_proved": false,
+  "c12_fully_proved": true,
+  "anns_commit": "edf3c31f61e1a49cb22970c746db82ac55ab1f6c",
+  "source_integrity": {
+    "manifest_entries": 635,
+    "lean_sources": 628,
+    "source_manifest_sha256": "b5e6ec028d3f4a5a0204763441bc203153da15aecdd375682a9240a775eb5273",
+    "unchanged_round84_lean_files": 620
+  },
+  "owned_build_cache_present_at_start": {
+    "UedaTypeLinearization": true,
+    "SiegelMajorant": true
+  },
+  "owned_full_clean_build": false,
+  "audit_only": true,
+  "full_compiler_mathlib_bootstrap": false,
+  "commands": [
+    {
+      "label": "lean_version",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.666,
+      "log": "lean_version.log",
+      "log_sha256": "91cb3661433be8a70db28be8ac1889777bc65ed26eafa0e835f229b4e0e4baae"
+    },
+    {
+      "label": "UedaTypeLinearization_AuditANNSFinal",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "AuditANNSFinal.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.92,
+      "log": "UedaTypeLinearization_AuditANNSFinal.log",
+      "log_sha256": "ff64bc0f2ead0f226541ea2b68ad11c7b2e18bb2fee982992b841335399d2882"
+    },
+    {
+      "label": "UedaTypeLinearization_AuditManuscriptFormalAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "AuditManuscriptFormalAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.82,
+      "log": "UedaTypeLinearization_AuditManuscriptFormalAssembly.log",
+      "log_sha256": "bc80d06aaa89ecf2b1110dd887a3264819f64e030904b1f20274c1585e09cdb5"
+    },
+    {
+      "label": "UedaTypeLinearization_AuditManuscriptReleaseAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "AuditManuscriptReleaseAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.12,
+      "log": "UedaTypeLinearization_AuditManuscriptReleaseAssembly.log",
+      "log_sha256": "8ef3d8460930b5740153a497af94597d490aad1d8201bba61457418516414a0d"
+    },
+    {
+      "label": "UedaTypeLinearization_AuditManuscriptSemantics",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "AuditManuscriptSemantics.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.873,
+      "log": "UedaTypeLinearization_AuditManuscriptSemantics.log",
+      "log_sha256": "53a14c90f604442bdbf7422f21d286ea8df35990ad6c29cbe088e3698a745904"
+    },
+    {
+      "label": "UedaTypeLinearization_AuditManuscriptTheoremsAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "AuditManuscriptTheoremsAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.07,
+      "log": "UedaTypeLinearization_AuditManuscriptTheoremsAssembly.log",
+      "log_sha256": "7ead62c0edae9bf681013ae29ff7f23ad741de002fd4eb2910dfe53d35dce7e0"
+    },
+    {
+      "label": "UedaTypeLinearization_AuditUedaEstimate",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "AuditUedaEstimate.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.021,
+      "log": "UedaTypeLinearization_AuditUedaEstimate.log",
+      "log_sha256": "b41bcd76db6f112960a7735afa56a5d86238b7dbbe444361ed770fbe6ac56829"
+    },
+    {
+      "label": "UedaTypeLinearization_InspectManuscriptReleaseAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "InspectManuscriptReleaseAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.418,
+      "log": "UedaTypeLinearization_InspectManuscriptReleaseAssembly.log",
+      "log_sha256": "487e111bfb8cd005f212bdf4a4329c9507e899a2381a4c155a9ae1c510438cae"
+    },
+    {
+      "label": "UedaTypeLinearization_InspectUedaEstimate",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "InspectUedaEstimate.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.569,
+      "log": "UedaTypeLinearization_InspectUedaEstimate.log",
+      "log_sha256": "b9988838f28f28d306394bd75fd2b5035be04cb880fb04089ef8e727653837d7"
+    },
+    {
+      "label": "UedaTypeLinearization_TestManuscriptFormalAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "TestManuscriptFormalAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.87,
+      "log": "UedaTypeLinearization_TestManuscriptFormalAssembly.log",
+      "log_sha256": "73d9c962dcc287e44fdfe699cae010108b6851fee636681e1e03daff6b80f1db"
+    },
+    {
+      "label": "UedaTypeLinearization_TestManuscriptReleaseAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "TestManuscriptReleaseAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.82,
+      "log": "UedaTypeLinearization_TestManuscriptReleaseAssembly.log",
+      "log_sha256": "d9962f8935fbb3754ff629c9cb7db48583b6fc06542ce1f6be41585a392af7a1"
+    },
+    {
+      "label": "UedaTypeLinearization_TestManuscriptTheoremsAssembly",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "TestManuscriptTheoremsAssembly.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.92,
+      "log": "UedaTypeLinearization_TestManuscriptTheoremsAssembly.log",
+      "log_sha256": "e3e6cce49927be0b56be093a7c5d0db4a97c9035841ad9e65f278ffe107a2bee"
+    },
+    {
+      "label": "UedaTypeLinearization_TestUedaEstimate",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "TestUedaEstimate.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.518,
+      "log": "UedaTypeLinearization_TestUedaEstimate.log",
+      "log_sha256": "d0eb4b672da14c17f5442413dd28a98dae18966cfa5e4ed2e33fc06ccc43c4a2"
+    },
+    {
+      "label": "AuditNormalization84",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round84/audits/AuditNormalization84.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.374,
+      "log": "AuditNormalization84.log",
+      "log_sha256": "c1a7ea87bbf96ba2616eebdcc19324e1e8aafd42a9ed67cff55310f2e8cfce1b"
+    },
+    {
+      "label": "AuditNormalizationConstructions84",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round84/audits/AuditNormalizationConstructions84.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.071,
+      "log": "AuditNormalizationConstructions84.log",
+      "log_sha256": "2f5eba497321c0ee6071f7fe06382deec755911d9ae454f4c910abdd5070e9c9"
+    },
+    {
+      "label": "AuditInherited83",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round84/audits/AuditInherited83.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.474,
+      "log": "AuditInherited83.log",
+      "log_sha256": "11a911fd5bd1a30fad6bc9c8b0bd8dfe7caedd2ef99fb9a0fb9c29ea9db5a780"
+    },
+    {
+      "label": "AuditClassicalInputs84",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round84/audits/AuditClassicalInputs84.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.021,
+      "log": "AuditClassicalInputs84.log",
+      "log_sha256": "4226470800ecbbb29b7b05ccb8ae226fb718b9c6acd8237f7b1e4f973a3f8c5d"
+    },
+    {
+      "label": "AuditAllSources85",
+      "command": [
+        "<ELAN_HOME>/bin/lake",
+        "env",
+        "lean",
+        "<REPOSITORY>/verification/round85/AuditAllSources85.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.174,
+      "log": "AuditAllSources85.log",
+      "log_sha256": "cca226ce05dd3854fb4c15a331f9e843730e2d846b04cb0d2c3b2414e57c3018"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "anns",
+      "rev": "edf3c31f61e1a49cb22970c746db82ac55ab1f6c",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "mathlib",
+      "rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "plausible",
+      "rev": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "importGraph",
+      "rev": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "aesop",
+      "rev": "637fdbb8689a3387a82568b07355231f892144d7",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "Qq",
+      "rev": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "batteries",
+      "rev": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "Cli",
+      "rev": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+      "tracked_sources_clean": true
+    }
+  ],
+  "dependencies_after": [
+    {
+      "name": "anns",
+      "rev": "edf3c31f61e1a49cb22970c746db82ac55ab1f6c",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "mathlib",
+      "rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "plausible",
+      "rev": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "importGraph",
+      "rev": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "aesop",
+      "rev": "637fdbb8689a3387a82568b07355231f892144d7",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "Qq",
+      "rev": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "batteries",
+      "rev": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+      "tracked_sources_clean": true
+    },
+    {
+      "name": "Cli",
+      "rev": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+      "tracked_sources_clean": true
+    }
+  ],
+  "library_module_count": 616,
+  "root_check_count": 12,
+  "classical_input_count": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "built_for_check": [
+    {
+      "source": "LeanProjects/SiegelMajorant/SiegelMajorant/Basic.lean",
+      "source_sha256": "a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/SiegelMajorant/Basic.olean",
+        "SiegelMajorant/Basic.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.13,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/SiegelMajorant/SiegelMajorant.lean",
+      "source_sha256": "43d956f0935f87d1ebaff6d63501b7c24421bd21d828daebea3c6c201f8a1a91",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/SiegelMajorant.olean",
+        "SiegelMajorant.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.11,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaCartan.lean",
+      "source_sha256": "fea3a3f46bd9767321151f0918f339d4159d9f74855b4ce1cb59658f349ffbaf",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization/ANNS/UedaCartan.olean",
+        "UedaTypeLinearization/ANNS/UedaCartan.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.18,
+      "log_sha256": "4253532ba40ea65f520f33e6ec6d178a2351721207c285b51b6e0511dd5e3b19",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaEndpoints.lean",
+      "source_sha256": "eefe521a30f5a42dfc8114565814bfb8931671e4e04ef143b8af2acdbb7c1587",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization/ANNS/UedaEndpoints.olean",
+        "UedaTypeLinearization/ANNS/UedaEndpoints.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.73,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/TriangulationBridge.lean",
+      "source_sha256": "c3b7eec422a889be5d4a68ef430ed5bc62901ad1f0c4e32720e229dbe2b6a1a2",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization/ANNS/TriangulationBridge.olean",
+        "UedaTypeLinearization/ANNS/TriangulationBridge.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.98,
+      "log_sha256": "e78c26d046f85313ae5c5d63b972544f50ae4beadb6a5d0e118f2ce9659c62b9",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean",
+      "source_sha256": "c177af77a155d5323e3d51078b8f27f3da5bab7254c7b8d4221ee65f2ba6cf8d",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization/ANNS/CurveBridge.olean",
+        "UedaTypeLinearization/ANNS/CurveBridge.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.01,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/LocalizedEndpoints.lean",
+      "source_sha256": "19c8e9c37fb223311774784cb4dcfbe16d2b060c0cfb67cec89953f6b6a425e3",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization/ANNS/LocalizedEndpoints.olean",
+        "UedaTypeLinearization/ANNS/LocalizedEndpoints.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 69.42,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaRiemann.lean",
+      "source_sha256": "5cfd055e04afdc268faff9da86ec7be7ecfe58efc03e36c095fd7c2d93387803",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization/ANNS/UedaRiemann.olean",
+        "UedaTypeLinearization/ANNS/UedaRiemann.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.96,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    {
+      "source": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization.lean",
+      "source_sha256": "32c4fb58dad112d6679ba42eece1b8f6c948dced8c4fbbc95eb6e8f19917c455",
+      "args": [
+        "-Dpp.unicode.fun=true",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-o",
+        ".lake/build/lib/lean/UedaTypeLinearization.olean",
+        "UedaTypeLinearization.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.85,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    }
+  ],
+  "date_utc": "20261218T160718_076790Z",
+  "checked_against_parent": "0409621b26163ebdd4a39d6f710a0d99fa247510",
+  "compiler": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "anns_tree": "d419d00c55fc3557862bdbb5d6c65ab5a92bf7cb",
+  "verified_anns_library_source_counts": {
+    "ANNS": 5587,
+    "Oka": 3229
+  },
+  "mode": "Incremental. Reused 607 unchanged project modules. Compiled the nine listed modules with Lean on the Lake search path before running verify_publication.py --audit-only.",
+  "source_module_count": 616,
+  "source_declaration_count": 12931,
+  "full_kernel_replay": false,
+  "driver_sha256": "a97d5070a4566ee5e6e3c18661f84d85b6e5de1d4034ae60d64a891d874497d0",
+  "inputs_sha256": "74fd5bd25da867087f8c39c1aab5737975e36b6d24bd6c4562f4f40b9d165d3b",
+  "import_tests": {
+    "README": {
+      "module": "UedaTypeLinearization.ANNS.UedaRiemann",
+      "exit_code": 0,
+      "log_sha256": "791316cc4a0be0d44127058eadd70ac823881afb6b31d57c5c4c1466800f3962"
+    },
+    "Root": {
+      "module": "UedaTypeLinearization",
+      "exit_code": 0,
+      "log_sha256": "791316cc4a0be0d44127058eadd70ac823881afb6b31d57c5c4c1466800f3962"
+    }
+  },
+  "audit_only_driver": "python3 verify_publication.py --audit-only"
+}

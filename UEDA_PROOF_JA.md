@@ -1,5 +1,7 @@
 # 上田型一様評価（Round 84 の入口）
 
+このページは従来の一般的な補題を説明します。[Round 85 の定理 1.2](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaRiemann.lean) では、局所既約な対象曲線に必要な計量を[正規化源の三角形分割から構成](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean)します。論文の最終定理には A04 の引数がありません。局所可約な曲線も含む A04 全体は未証明です。
+
 [上田型評価の3つの入口](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Analyticity/UedaFromTriangulation.lean) は次のとおり。
 
 - `Ueda.UedaEstimate.uniform_for_metric_of_triangulation_only`

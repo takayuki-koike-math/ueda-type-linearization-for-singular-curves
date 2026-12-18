@@ -1,5 +1,13 @@
 # Verification records
 
+## Round 85
+
+The [current record](round85/RESULT.json) identifies the compiler, ANNS commit, dependency revisions, nine compiled modules, 607 reused modules, audit commands and SHA-256 hashes. The [signature audit](round85/UedaTypeLinearization_AuditANNSFinal.log) checks four final declarations. The [project audit](round85/AuditAllSources85.log) covers every declaration in the 616 project modules. The two example checks import the [dedicated module](round85/README.log) and the [project root](round85/Root.log).
+
+The command paths use `<REPOSITORY>` and `<ELAN_HOME>` for the checkout and the Elan directory. Log hashes cover the original output. Selected logs accompany the record. The other checks can be run with the [publication verifier](../verify_publication.py).
+
+## Round 84 archive
+
 The verification runs were recorded before this repository was prepared. Five text files used machine-specific paths. The copies here use `<REPOSITORY>` for the verification checkout, `<ADDENDUM>` for the separate addendum directory, and `<ELAN_BIN>` for the directory containing the executable. Command arguments, exit codes, timings and outcomes are preserved with these path abbreviations. The driver’s `log_sha256` and `round84_result_sha256` fields identify the corresponding files in this repository.
 
 | File (relative to this directory) | SHA-256 before path abbreviation |

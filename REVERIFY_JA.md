@@ -1,42 +1,33 @@
-# 再検証 — Round84
+# Round 85 の再検証
 
-必要環境：Python 3.10以降、Git、Elan、Linux/WSL。固定Leanは
-`leanprover/lean4:v4.37.0-rc1`、Mathlib commitは
-`31ce06eaadf4a200c0e1407c5f10953cf606b8f8`です。
-残る依存も同梱lake-manifestで固定し、verify.pyがrevisionと追跡ファイルを検査します。
-既存の依存固定値を更新しないでください。
+リポジトリのルートで実行します。ソースと公開資料の SHA-256 を照合するだけなら、Python 3.10 以降で次を実行できます。ネットワーク接続は不要です。
 
-このリポジトリを新しくチェックアウトし、リポジトリのルートで実行します。
-
-```bash
+```sh
 python3 verify_publication.py --integrity-only
+```
+
+## 新しい作業コピーで全体を検査する
+
+Linux または WSL で、Git と Elan を用意してください。
+
+```sh
 elan toolchain install leanprover/lean4:v4.37.0-rc1
-export LEAN_NUM_THREADS=8
 python3 verify_publication.py --fetch-cache --require-clean
 ```
 
-固定依存のキャッシュが既に揃っていれば`--fetch-cache`は不要です。
-`--require-clean`はUedaTypeLinearizationとSiegelMajorantの`.lake/build`の不存在を確認。
-既存キャッシュがある場合は新しくチェックアウトした別コピーを使ってください。
-コマンドは所有全610ライブラリモジュール、11ルート検査、追加物6検査を実行します。
-出力は`publication_verification_runs/<run>/RESULT.json`とログ。
-成功時は`state: PASSED`、全コマンドの終了コード0です。
+`--fetch-cache` は mathlib のキャッシュを取得します。`--require-clean` は、開始時に論文側の 2 プロジェクトの `.lake/build` がないことを確認します。いずれも省略できます。既存のビルドを更新する場合は `python3 verify_publication.py` を実行してください。`verify.py` も同じ検証を起動します。
 
-追加物のみ（旧基盤キャッシュを使用してよい検証）は次で実行できます。
+- ANNS は [v0.57.0 のコミット](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c) に固定しています。mathlib は `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` です。再現には同梱の `lake-manifest.json` を使います。
+- 全体の検査では `SiegelMajorant` と `UedaTypeLinearization` の計 616 モジュールをビルドし、12 件のルート検査と 5 件の追加検査を実行します。旧定理の仮定を確認する検査も含みます。旧定理に対する A03、A04 の表示は [今回の最終定理の入力](ASSUMPTIONS2_STANDARD_JA.md) とは別です。
+- ソースと一致するビルドがある場合は `python3 verify_publication.py --audit-only` でビルドを省略できます。このオプション自体は、古いコンパイル済みファイルとソースとの対応を保証しません。ソース変更後は先に再ビルドしてください。
+- 各実行の記録は `publication_verification_runs/` の下に作成されます。成功時の `RESULT.json` は `state` が `PASSED` で、全コマンドの終了コードが 0 です。`verification/round84/verify_additions.py` は当時の構成を再現するための履歴資料です。
 
-```bash
-python3 verification/round84/verify_additions.py --project LeanProjects/UedaTypeLinearization
+## 4 定理の型を確認する
+
+```sh
+cd LeanProjects/UedaTypeLinearization
+lake build UedaTypeLinearization.ANNS.UedaRiemann
+lake env lean AuditANNSFinal.lean
 ```
 
-新20モジュールのコンパイル済み成果物が存在しないことも要求する場合は、
-新しい作業コピーで`--require-new-clean`を付けてください。
-累積追加物は273モジュール。独立したRelease61基盤へ載せる場合は`--install`も指定。
-異なる既存ファイルを上書きする動作はありません。
-
-Windowsのアプリケーション制御がLeanを拒否する環境では、WSL内で検証します。
-Linux側の作業コピーを使用した実検証ログを同梱しています。実行環境固有のパスは
-証跡中で略記しています。コンパイラとMathlib等の依存キャッシュは
-再利用しており、それら全体をソースからbootstrapしたという意味ではありません。
-スタイル・非推奨API等の警告はありますが、sorryAxと独自公理は許容しません。
-
-`verify.py`はRelease61由来の基盤検査として保存されたファイルです。旧入力数を出す場合があります。現行Round84全体の検証には上記の`verify_publication.py`を使ってください。
+[型検査の出力](verification/round85/UedaTypeLinearization_AuditANNSFinal.log) と [今回の検証範囲](PUBLICATION_VERIFICATION_JA.md) を参照してください。

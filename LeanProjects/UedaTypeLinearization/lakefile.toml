@@ -13,5 +13,10 @@ maxSynthPendingDepth = 3
 name = "SiegelMajorant"
 path = "../SiegelMajorant"
 
+[[require]]
+name = "anns"
+git = "https://github.com/takayuki-koike-math/anns-lean.git"
+rev = "edf3c31f61e1a49cb22970c746db82ac55ab1f6c"
+
 [[lean_lib]]
 name = "UedaTypeLinearization"

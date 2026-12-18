@@ -1,0 +1,46 @@
+Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C) (hconn : IsConnected C)
+  (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C)) (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary)
+  (hfinite : IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+  (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+      Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+    (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+        Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+      (Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+        Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns {X : Type} [TopologicalSpace X]
+  [ChartedSpace (ℂ × ℂ) X] [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C) (hconn : IsConnected C)
+  (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C)) (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary)
+  (hfinite : IsOfFinOrder (Ueda.Ordinary.manuscriptNormalClass A0))
+  (L :
+    Ueda.Ordinary.ExtensionOf (Ueda.OrdinaryGluing.ordinaryPicardTheory C) (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  have m := orderOf (Ueda.Ordinary.manuscriptNormalClass A0);
+  (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteRootUnityDefiningSystem (ℂ × ℂ) X C m) ∧
+    (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Nonempty (Ueda.Main.DivisorDiscMap (ℂ × ℂ) X C m)) ∧
+      (Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C)
+Ueda.Manuscript.theorem_1_2_riemann_from_anns {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C)
+  (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C)) (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary)
+  (d : Ueda.Ordinary.EuclideanPicardMetric (Ueda.OrdinaryGluing.ordinaryPicardTheory C))
+  (hD : Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩) (hconn : IsConnected C)
+  (hlocal : Ueda.Geometry.CurveLocallyIrreducible C) :
+  Ueda.Manuscript.InfiniteTypeOfNormal C hC ⋯ ⋯ (Ueda.OrdinaryGluing.ordinaryPicardTheory C) A0 ↔
+    Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C
+Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns {X : Type} [TopologicalSpace X] [ChartedSpace (ℂ × ℂ) X]
+  [IsManifold (modelWithCornersSelf ℂ (ℂ × ℂ)) (↑⊤) X] [T2Space X] (C : Set X)
+  (hC : Ueda.Geometry.ReducedAnalyticCurve C) (hcompact : IsCompact C)
+  (N : SheafOfModules (Ueda.Conormal.scalarRingSheaf C)) (A0 : Ueda.Geometry.ManuscriptNormalPresentation C hC ⋯ ⋯ N)
+  (hflat : Ueda.Ordinary.manuscriptNormalClass A0 ∈ (Ueda.OrdinaryGluing.ordinaryPicardTheory C).unitary)
+  (d : Ueda.Ordinary.EuclideanPicardMetric (Ueda.OrdinaryGluing.ordinaryPicardTheory C))
+  (hD : Ueda.Ordinary.IsDiophantine ⟨Ueda.Ordinary.manuscriptNormalClass A0, hflat⟩) (hconn : IsConnected C)
+  (hlocal : Ueda.Geometry.CurveLocallyIrreducible C)
+  (L :
+    Ueda.Ordinary.ExtensionOf (Ueda.OrdinaryGluing.ordinaryPicardTheory C) (Ueda.Ordinary.manuscriptNormalClass A0)) :
+  Ueda.Manuscript.InfiniteType C hC ⋯ ⋯ ↑L ↔ Ueda.Main.HasFiniteFlatDefiningSystem (ℂ × ℂ) X C

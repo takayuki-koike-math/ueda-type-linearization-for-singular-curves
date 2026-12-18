@@ -1,12 +1,14 @@
-# Exact foundation boundary — Round84
+# Finite normalization and background results in Round 84
 
-The independent named inputs are A03 (Cartan Theorem B for Stein open domains
-in C²) and A04 (finite triangulation of compact complex analytic curves).
-Their original formal statements are unchanged. Theorem 1.1 uses A03 alone;
-Theorem 1.2 uses A03 and A04. The Ueda estimate uses A04 alone.
+This note describes the [Round 84 statements](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ManuscriptNormalizationFoundationsAssembly.lean). The [Round 85 statements](MANUSCRIPT_MAPPING.md) supply Cartan B from ANNS and use the normalization below to remove the triangulation argument. The full A04 for curves with several local branches remains unproved here.
 
-C12 is discharged with its full previous type, not replaced by another
-normalization assumption. Finite convergent branch maps are deduplicated by
+The earlier Theorem 1.1 took A03 (Cartan’s theorem B on Stein domains
+in C²). The earlier Theorem 1.2 also took A04 (finite triangulation of
+compact complex analytic curves). The Ueda estimate in that version
+took A04 alone.
+
+The Round 84 proof establishes the full original statement of C12.
+It introduces no further normalization assumption. Finite convergent branch maps are deduplicated by
 their images. Orbit products provide analytic equations separating branches.
 Primeness of the actual full vanishing ideal forces a single branch. Local
 discs glue to a Hausdorff Riemann surface with a proper finite surjection to

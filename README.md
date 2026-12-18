@@ -6,31 +6,37 @@ The Lean formalization follows the main proof strategy of the paper. In discussi
 
 ## From the manuscript to the code
 
-Theorems 1.1 and 1.2, stated on page 2 of the submitted manuscript, concern a connected compact reduced curve in a non-singular complex surface. Both theorems are proved in Lean modulo Cartan’s theorem B and, for Theorem 1.2 only, Łojasiewicz’s triangulation theorem for compact complex curves. (See [Mathematical inputs](#mathematical-inputs) for details.)
+Theorems 1.1 and 1.2, stated on page 2 of the submitted manuscript, concern a connected compact reduced analytic curve in a non-singular complex surface. **All four final Lean statements retain the geometric and arithmetic hypotheses and require no additional background theorem as an argument.** [How Cartan B and triangulation enter the proofs](#mathematical-inputs) · [Manuscript mapping](MANUSCRIPT_MAPPING.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
-The four Lean declarations below belong to the namespace `Ueda.Manuscript`. [Read the theorem statements in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ManuscriptNormalizationFoundationsAssembly.lean).
+The four declarations belong to the namespace `Ueda.Manuscript`. After [building the project](#reproducing-the-checks), use this import in [UedaTypeLinearization](LeanProjects/UedaTypeLinearization/).
+
+```lean
+import UedaTypeLinearization.ANNS.UedaRiemann
+
+#check Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns
+#check Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns
+#check Ueda.Manuscript.theorem_1_2_riemann_from_anns
+#check Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns
+```
 
 | Manuscript | Statement in the paper | Lean declaration |
 | --- | --- | --- |
-| Theorem 1.1 | If the normal bundle has finite order $m$, infinite type is equivalent both to the existence of a defining system with locally constant $m$-th roots of unity as transitions and to the existence, on a neighborhood of the curve, of a proper surjective holomorphic map to the disc whose zero divisor is $mC$. | `theorem_1_1_normalization_foundations` |
-| Theorem 1.2 | If the curve is locally irreducible everywhere and its unitary flat normal bundle is Diophantine, infinite type is equivalent to the existence of a defining system with locally constant $U(1)$-valued transitions. | `theorem_1_2_normalization_foundations` |
+| Theorem 1.1 | If the unitary flat normal bundle has finite order $m$, infinite type is equivalent both to the existence of a defining system with locally constant $m$-th roots of unity as transitions and to the existence, on a neighborhood of the curve, of a proper surjective holomorphic map to the disc whose zero divisor is $mC$. The Lean statement also gives the equivalence with a finite flat defining system. | [`theorem_1_1_normalization_foundations_from_anns`](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaEndpoints.lean) |
+| Theorem 1.2 | If the curve is locally irreducible everywhere and its unitary flat normal bundle is Diophantine for the specified Euclidean Picard metric, infinite type is equivalent to the existence of a defining system with locally constant $U(1)$-valued transitions. | [`theorem_1_2_riemann_from_anns`](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaRiemann.lean) |
 
-The variants `theorem_1_1_normalization_foundations_arbitrary` and `theorem_1_2_normalization_foundations_arbitrary` state the equivalences for any chosen flat extension of the normal class.
+The two `_arbitrary_from_anns` variants give the same equivalences for any chosen unitary flat extension of the normal class.
 
 ## Mathematical inputs
 
-**Theorem 1.1 uses one explicit classical input, Cartan’s theorem B. Theorem 1.2 uses the same input and finite triangulation of compact complex curves.** These are the background results supplied in addition to the geometric hypotheses in the two theorem statements.
+Round 85 pins [ANNS v0.57.0](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c) at commit `edf3c31f61e1a49cb22970c746db82ac55ab1f6c` in the [Lake configuration](LeanProjects/UedaTypeLinearization/lakefile.toml). The earlier theorem names remain available with their original arguments.
 
-| ID | Mathematical content used | Theorems |
-| --- | --- | --- |
-| A03 | Vanishing of the positive-degree cohomology of every coherent analytic sheaf on a Stein domain in $\mathbb{C}^2$ (Cartan’s theorem B). | 1.1 and 1.2 |
-| A04 | A compact complex analytic curve is homeomorphic to the geometric realization of a finite simplicial complex (Łojasiewicz’s triangulation theorem, compact curve case). | 1.2 |
+**Cartan B (A03).** The [Cartan B proof](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaCartan.lean) uses the Oka library in ANNS to prove the full statement required here. Every coherent analytic module sheaf on a Stein open domain in $\mathbb{C}^2$ has vanishing cohomology in every positive degree. This supplies A03 for both theorems.
 
-The Lean statements receive these inputs through explicit parameters and structures. The inventory identifies their Lean declarations, precise scope and references. [Machine-readable inventory](ASSUMPTIONS2_STANDARD.json) · [Annotated inventory, in Japanese](ASSUMPTIONS2_STANDARD_JA.md).
+**Triangulation (A04).** Theorem 1.2 already assumes local irreducibility. Its compact curve is therefore homeomorphic to its normalization, a compact Riemann surface. The [proof for this curve](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean) transports a finite triangulation obtained from [`ANNS.Riemann.compact_riemann_triangulable`](https://github.com/takayuki-koike-math/anns-lean/blob/edf3c31f61e1a49cb22970c746db82ac55ab1f6c/ANNS/Riemann/Triangulation.lean). Neither version of Theorem 1.2 requires triangulation as an input. **The original A04 for all compact reduced analytic curves, including locally reducible ones, remains unproved here.** Theorem 1.1 needs no triangulation.
 
-The code now proves the finite normalization result used in the paper (formerly the input C12). For a reduced analytic curve in a Hausdorff non-singular complex surface, it constructs a Riemann surface from the local branches and a proper surjective holomorphic map onto the curve with finite fibres. At a point where the ideal of all holomorphic germs vanishing on the curve is prime, the fibre consists of a single point. This construction uses neither A03 nor A04. [Normalization in Lean](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Normalization/ProvedNormalization.lean) · [Scope of the construction](FOUNDATIONS_ROUND84_EN.md) · [Mathematical argument, in Japanese](NORMALIZATION_ARGUMENT_JA.md) · [Correspondence between the proof and the code, in Japanese](NORMALIZATION_PROOF_JA.md).
+**Normalization (C12).** The [normalization construction](LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Normalization/ProvedNormalization.lean) from Round 84 gives a proper surjective holomorphic map with finite fibres. At a point where the full vanishing ideal is prime, the fibre consists of a single point. [Scope of the construction](FOUNDATIONS_ROUND84_EN.md) · [Mathematical argument, in Japanese](NORMALIZATION_ARGUMENT_JA.md) · [Correspondence between the proof and the code, in Japanese](NORMALIZATION_PROOF_JA.md)
 
-The code also derives the Ueda-type uniform estimate. Its only named background input is A04. [Proof of the Ueda estimate, in Japanese](UEDA_PROOF_JA.md).
+[Machine-readable inventory](ASSUMPTIONS2_STANDARD.json) · [Annotated inventory, in Japanese](ASSUMPTIONS2_STANDARD_JA.md) · [Earlier Ueda estimate statements with A04, in Japanese](UEDA_PROOF_JA.md)
 
 ## Reproducing the checks
 
@@ -44,12 +50,12 @@ For the Lean checks, use Linux or WSL with Git, Python and Elan. The two Lean pr
 
 ```sh
 elan toolchain install leanprover/lean4:v4.37.0-rc1
-python3 verify_publication.py --require-clean
+python3 verify_publication.py
 ```
 
 If the mathlib build cache is unavailable locally, add `--fetch-cache` to the Python command.
 
-In the recorded verification, both Lean projects started with empty build caches. All 610 library modules were built, and all 11 top-level checks and six additional checks passed. The axiom audit covered 12,845 declarations, including 220 declarations in the 20 newly added modules. The audit found only `propext`, `Classical.choice` and `Quot.sound` among Lean’s global axioms. The run used the pinned Lean compiler and cached external dependencies, including mathlib. [Recorded verification](PUBLICATION_VERIFICATION_JA.md) · [Driver results](verification/publication_driver/driver/RESULT.json) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md).
+The [latest verification record](verification/round85/RESULT.json) documents an incremental build, all four [type comparisons](verification/round85/UedaTypeLinearization_AuditANNSFinal.log) and an [axiom audit of 616 project modules](verification/round85/AuditAllSources85.log). The [final theorem audit](LeanProjects/UedaTypeLinearization/AuditANNSFinal.lean) compares all four types with their Round 84 counterparts after supplying the proved Cartan B instance and removing the A04 argument from Theorem 1.2. It checks the axioms of each final theorem against `propext`, `Classical.choice` and `Quot.sound`. These checks concern the formal statements. Their correspondence with the manuscript remains a matter for mathematical review. [Recorded verification](PUBLICATION_VERIFICATION_JA.md) · [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md)
 
 ## Manuscript checksums
 

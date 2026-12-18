@@ -1,109 +1,178 @@
 {
   "schema_version": 2,
-  "round": 84,
-  "profile": "proved_global_curve_normalization",
-  "remaining_classical_count": 2,
+  "round": 85,
+  "profile": "anns_manuscript_endpoints",
+  "remaining_classical_count": 0,
   "remaining_literature_count": 0,
   "new_standard_inputs": [],
-  "previous_assumptions_sha256": "ff3cd7aaeb7a66000e592eab92ce15a380eb7f91494d893fb9b5192ada3023ac",
-  "external": [
+  "previous_assumptions_sha256": "13d19621a3e608c3c2734f94cbd40096861379630b6913797b89ddc5b81a8b16",
+  "external": [],
+  "scope_ja": "外部入力は記載した最終定理の引数として必要な追加の標準定理・文献上の評価に限る。論文の幾何学的・算術的仮定と、任意の延長版の延長データを維持する。",
+  "endpoints": [
+    {
+      "name": "Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaEndpoints.lean",
+      "declaration_line": 27,
+      "source_sha256": "eefe521a30f5a42dfc8114565814bfb8931671e4e04ef143b8af2acdbb7c1587",
+      "manuscript": "1.1",
+      "variant": "ordinary",
+      "round84_name": "Ueda.Manuscript.theorem_1_1_normalization_foundations",
+      "inputs": []
+    },
+    {
+      "name": "Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaEndpoints.lean",
+      "declaration_line": 44,
+      "source_sha256": "eefe521a30f5a42dfc8114565814bfb8931671e4e04ef143b8af2acdbb7c1587",
+      "manuscript": "1.1",
+      "variant": "arbitrary_extension",
+      "round84_name": "Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary",
+      "inputs": []
+    },
+    {
+      "name": "Ueda.Manuscript.theorem_1_2_riemann_from_anns",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaRiemann.lean",
+      "declaration_line": 21,
+      "source_sha256": "5cfd055e04afdc268faff9da86ec7be7ecfe58efc03e36c095fd7c2d93387803",
+      "manuscript": "1.2",
+      "variant": "ordinary",
+      "round84_name": "Ueda.Manuscript.theorem_1_2_normalization_foundations",
+      "inputs": []
+    },
+    {
+      "name": "Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns",
+      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaRiemann.lean",
+      "declaration_line": 35,
+      "source_sha256": "5cfd055e04afdc268faff9da86ec7be7ecfe58efc03e36c095fd7c2d93387803",
+      "manuscript": "1.2",
+      "variant": "arbitrary_extension",
+      "round84_name": "Ueda.Manuscript.theorem_1_2_normalization_foundations_arbitrary",
+      "inputs": []
+    }
+  ],
+  "effective_external_inputs_round85": {
+    "theorem_1_1": [],
+    "theorem_1_1_arbitrary": [],
+    "theorem_1_2": [],
+    "theorem_1_2_arbitrary": []
+  },
+  "anns": {
+    "repository": "https://github.com/takayuki-koike-math/anns-lean",
+    "tag": "v0.57.0",
+    "commit": "edf3c31f61e1a49cb22970c746db82ac55ab1f6c",
+    "declarations": [
+      {
+        "name": "Oka.Stein.IsStein.transportB",
+        "source_file": "Oka/SteinTransport.lean",
+        "declaration_line": 24,
+        "source_sha256": "9adde951f4e65a9a02ef70356d1d6f617413dcc3d915f5b8f540a7db4e33684b"
+      },
+      {
+        "name": "ANNS.Riemann.compact_riemann_triangulable",
+        "source_file": "ANNS/Riemann/Triangulation.lean",
+        "declaration_line": 73,
+        "source_sha256": "9587bb5a781bb5c876baf2343d2324615d72ef53dc26b710e06555a8a5312068"
+      }
+    ]
+  },
+  "discharged_this_round": [
     {
       "id": "A03",
       "name": "Ueda.Background.CartanTheoremB",
-      "status": "external_standard_premise",
       "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CartanBAnalyticExtension.lean",
       "declaration_line": 19,
       "source_sha256": "7e22c13534debc2f7eed511d9a77bf9b451f896560d6043a806def5969db640b",
-      "statement_and_reference_ja": "Cartanの定理B（Oka–Cartan vanishing theorem）。ℂ²内の任意のStein開領域上で、全ての連接O_D加群層の全正次数層コホモロジーが消える。ANNS III.2.165(B)、印刷p.508/PDF p.526。領域版はIII.2.162(B)。",
-      "exclusions_ja": "任意次元のStein空間全体を定義したとは主張せず、用途に十分なℂ²開領域版を入力とする。実際のmathlib Sheaf.Hを使用。特殊な正則延長結論・ノルム評価・上田評価は含まない。多重円板のStein性はLeanで証明済み。"
-    },
+      "status": "proved_with_full_original_type",
+      "inputs": [],
+      "proof": "Ueda.Background.cartanTheoremB_from_anns",
+      "proof_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaEndpoints.lean",
+      "proof_line": 12,
+      "proof_sha256": "eefe521a30f5a42dfc8114565814bfb8931671e4e04ef143b8af2acdbb7c1587",
+      "bridge": {
+        "name": "Oka.Stein.UedaBridge.cartanB",
+        "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaCartan.lean",
+        "declaration_line": 78,
+        "source_sha256": "fea3a3f46bd9767321151f0918f339d4159d9f74855b4ce1cb59658f349ffbaf"
+      },
+      "supplies": {
+        "name": "Ueda.Manuscript.surfaceCartanCore_from_anns",
+        "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaEndpoints.lean",
+        "declaration_line": 22,
+        "source_sha256": "eefe521a30f5a42dfc8114565814bfb8931671e4e04ef143b8af2acdbb7c1587"
+      },
+      "scope_ja": "ℂ² の Stein 開集合上のすべての連接加群層、すべての正次数について元の A03 を証明。"
+    }
+  ],
+  "bypassed_this_round": [
     {
       "id": "A04",
       "name": "Ueda.Background.LojasiewiczCompactCurveTriangulation",
-      "status": "external_standard_premise",
       "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/LojasiewiczTriangulation.lean",
       "declaration_line": 72,
       "source_sha256": "ca0040eadcbf7aba9e0ab4e414c46e79abfc57b44f75ac9f55b79ae16a1af953",
-      "statement_and_reference_ja": "Łojasiewiczの三角形分割定理のコンパクト複素解析曲線への適用。有限単体複体と、その幾何学的実現への同相写像が存在する。Łojasiewicz (1964), §3 Theorem 2, 印刷p.464。ANNS III.2.55・Remark III.2.56。入力はこのコンパクト曲線版であり、半解析集合の任意の局所有限族に対する原論文の全定理をLeanで定義したものではない。",
-      "exclusions_ja": "データは頂点数・有限単体複体・同相写像の3フィールドのみ。H₁有限生成性、指標群、ゲージの核、商位相、Lie構造、距離、上田評価は含まない。コンパクト曲線を含む有限個の座標近傍で原定理を適用する通常の帰結を入力とする。"
+      "status": "not_required_by_final_endpoints",
+      "full_statement_proved": false,
+      "scope_ja": "定理 1.2 は対象曲線の局所既約性を用い、正規化源の分割を同相写像で移す。局所可約な曲線を含む元の A04 全体は未証明。定理 1.1 は従来から A04 を使わない。",
+      "specialization": {
+        "name": "Ueda.Background.compactRiemannTriangulable_from_anns",
+        "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/UedaRiemann.lean",
+        "declaration_line": 12,
+        "source_sha256": "5cfd055e04afdc268faff9da86ec7be7ecfe58efc03e36c095fd7c2d93387803"
+      },
+      "steps": [
+        {
+          "name": "Ueda.Topology.finiteTriangulation_of_triangulable",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/TriangulationBridge.lean",
+          "declaration_line": 129,
+          "source_sha256": "c3b7eec422a889be5d4a68ef430ed5bc62901ad1f0c4e32720e229dbe2b6a1a2"
+        },
+        {
+          "name": "Ueda.Background.curveTriangulation_of_anns",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean",
+          "declaration_line": 44,
+          "source_sha256": "c177af77a155d5323e3d51078b8f27f3da5bab7254c7b8d4221ee65f2ba6cf8d"
+        },
+        {
+          "name": "Ueda.Background.curveMetric_of_anns",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean",
+          "declaration_line": 63,
+          "source_sha256": "c177af77a155d5323e3d51078b8f27f3da5bab7254c7b8d4221ee65f2ba6cf8d"
+        },
+        {
+          "name": "Ueda.Background.riemannMetric_of_anns",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean",
+          "declaration_line": 21,
+          "source_sha256": "c177af77a155d5323e3d51078b8f27f3da5bab7254c7b8d4221ee65f2ba6cf8d"
+        },
+        {
+          "name": "Ueda.Background.unitaryPresentation_of_anns",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/CurveBridge.lean",
+          "declaration_line": 75,
+          "source_sha256": "c177af77a155d5323e3d51078b8f27f3da5bab7254c7b8d4221ee65f2ba6cf8d"
+        },
+        {
+          "name": "Ueda.Manuscript.theorem_1_2_riemann",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/LocalizedEndpoints.lean",
+          "declaration_line": 1226,
+          "source_sha256": "19c8e9c37fb223311774784cb4dcfbe16d2b060c0cfb67cec89953f6b6a425e3"
+        },
+        {
+          "name": "Ueda.Manuscript.theorem_1_2_riemann_arbitrary",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/ANNS/LocalizedEndpoints.lean",
+          "declaration_line": 1247,
+          "source_sha256": "19c8e9c37fb223311774784cb4dcfbe16d2b060c0cfb67cec89953f6b6a425e3"
+        }
+      ]
     }
   ],
-  "discharged_this_round": [
-    {
-      "id": "C12",
-      "name": "Ueda.Background.CurveNormalizationOneDimensionalConsequences",
-      "status": "proved_with_full_original_type",
-      "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CurveNormalizationStatement.lean",
-      "declaration_line": 70,
-      "source_sha256": "3cee4353c252d55db214247d809d351a9837ab4e7f8e1fe1b50cc2da8f32a250",
-      "statement_and_reference_ja": "岡の第三連接性定理の有限正規化（ANNS III.2.167、印刷p.509）と、一次元正規空間がRiemann面であること・ファイバーと局所枝の対応という標準的帰結。有限なRiemann面からのproper全射正則写像と枝の条件に分けた。旧C12とLeanで同値。正規化層の連接性そのものの正式化ではない。",
-      "exclusions_ja": "`NormalizedCurve` にコンパクト性・同相性・被覆・距離下界・解評価は入っていない",
-      "previous_name": "Ueda.Background.ReducedCurveNormalization",
-      "equivalence_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_iff",
-      "inputs": [],
-      "proof": "Ueda.Background.reducedCurveNormalization_proved",
-      "equivalent_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_proved",
-      "proof_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Normalization/ProvedNormalization.lean"
-    }
-  ],
-  "effective_external_inputs_round84": {
-    "C01": [
-      "A03"
-    ],
-    "C02": [],
-    "C03": [],
-    "C04": [],
-    "C05": [],
-    "D01": [],
-    "C06": [],
-    "C07": [],
-    "C08": [],
-    "C09": [],
-    "C10": [],
-    "C11": [],
-    "C13": [
-      "A04"
-    ],
-    "C14": [
-      "A04"
-    ],
-    "C15": [],
-    "C16": [],
-    "C17": [],
-    "C18": [
-      "A04"
-    ],
-    "actual_surface_stalk_UFD": [],
-    "manuscript_1_1": [
-      "A03"
-    ],
-    "manuscript_1_2": [
-      "A03",
-      "A04"
-    ],
-    "ueda_estimate": [
-      "A04"
-    ],
-    "oka_first_plane_relations": [],
-    "plane_matrix_relations": [],
-    "plane_radical_ideal_dichotomy": [],
-    "oka_first_actual_sheaf": [],
-    "hypersurface_ideal_coherence": [],
-    "polydisc_stein_extension": [
-      "A03"
-    ],
-    "theorem_1_1": [
-      "A03"
-    ],
-    "theorem_1_2": [
-      "A03",
-      "A04"
-    ],
-    "compact_reduced_norm_rigidity": [],
-    "finite_local_disc_presentation": [],
-    "curve_local_path_topology": [],
-    "C12": [],
-    "global_normalization": []
+  "audit": {
+    "source_file": "LeanProjects/UedaTypeLinearization/AuditANNSFinal.lean",
+    "source_sha256": "703da56f821446cb4348497dda913fb7b52237dd0b73b6ef4dc0050d0e0a8e53",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   "c12_fully_proved": true,
   "c12_removed_from_theorem_1_1": true,
@@ -112,5 +181,111 @@
   "general_normalization_theorem_proved": false,
   "universal_integral_closure_property_proved": false,
   "all_minimal_primes_classified": false,
-  "note_ja": "残る独立標準入力はCartan Bと三角形分割の2件。元の定義・出典は不変。定理1.1はA03だけ、定理1.2はA03・A04。既存C12の全契約を証明済みで、別の入力へ移していない。旧仮定表はhistory/round83に保存。"
+  "history": {
+    "round84": {
+      "commit": "0409621b26163ebdd4a39d6f710a0d99fa247510",
+      "assumptions_sha256": "13d19621a3e608c3c2734f94cbd40096861379630b6913797b89ddc5b81a8b16",
+      "profile": "proved_global_curve_normalization",
+      "external": [
+        {
+          "id": "A03",
+          "name": "Ueda.Background.CartanTheoremB",
+          "status": "external_standard_premise",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CartanBAnalyticExtension.lean",
+          "declaration_line": 19,
+          "source_sha256": "7e22c13534debc2f7eed511d9a77bf9b451f896560d6043a806def5969db640b",
+          "statement_and_reference_ja": "Cartanの定理B（Oka–Cartan vanishing theorem）。ℂ²内の任意のStein開領域上で、全ての連接O_D加群層の全正次数層コホモロジーが消える。ANNS III.2.165(B)、印刷p.508/PDF p.526。領域版はIII.2.162(B)。",
+          "exclusions_ja": "任意次元のStein空間全体を定義したとは主張せず、用途に十分なℂ²開領域版を入力とする。実際のmathlib Sheaf.Hを使用。特殊な正則延長結論・ノルム評価・上田評価は含まない。多重円板のStein性はLeanで証明済み。"
+        },
+        {
+          "id": "A04",
+          "name": "Ueda.Background.LojasiewiczCompactCurveTriangulation",
+          "status": "external_standard_premise",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/LojasiewiczTriangulation.lean",
+          "declaration_line": 72,
+          "source_sha256": "ca0040eadcbf7aba9e0ab4e414c46e79abfc57b44f75ac9f55b79ae16a1af953",
+          "statement_and_reference_ja": "Łojasiewiczの三角形分割定理のコンパクト複素解析曲線への適用。有限単体複体と、その幾何学的実現への同相写像が存在する。Łojasiewicz (1964), §3 Theorem 2, 印刷p.464。ANNS III.2.55・Remark III.2.56。入力はこのコンパクト曲線版であり、半解析集合の任意の局所有限族に対する原論文の全定理をLeanで定義したものではない。",
+          "exclusions_ja": "データは頂点数・有限単体複体・同相写像の3フィールドのみ。H₁有限生成性、指標群、ゲージの核、商位相、Lie構造、距離、上田評価は含まない。コンパクト曲線を含む有限個の座標近傍で原定理を適用する通常の帰結を入力とする。"
+        }
+      ],
+      "discharged_this_round": [
+        {
+          "id": "C12",
+          "name": "Ueda.Background.CurveNormalizationOneDimensionalConsequences",
+          "status": "proved_with_full_original_type",
+          "source_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Background/CurveNormalizationStatement.lean",
+          "declaration_line": 70,
+          "source_sha256": "3cee4353c252d55db214247d809d351a9837ab4e7f8e1fe1b50cc2da8f32a250",
+          "statement_and_reference_ja": "岡の第三連接性定理の有限正規化（ANNS III.2.167、印刷p.509）と、一次元正規空間がRiemann面であること・ファイバーと局所枝の対応という標準的帰結。有限なRiemann面からのproper全射正則写像と枝の条件に分けた。旧C12とLeanで同値。正規化層の連接性そのものの正式化ではない。",
+          "exclusions_ja": "`NormalizedCurve` にコンパクト性・同相性・被覆・距離下界・解評価は入っていない",
+          "previous_name": "Ueda.Background.ReducedCurveNormalization",
+          "equivalence_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_iff",
+          "inputs": [],
+          "proof": "Ueda.Background.reducedCurveNormalization_proved",
+          "equivalent_proof": "Ueda.Background.curveNormalizationOneDimensionalConsequences_proved",
+          "proof_file": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Normalization/ProvedNormalization.lean"
+        }
+      ],
+      "effective_external_inputs": {
+        "C01": [
+          "A03"
+        ],
+        "C02": [],
+        "C03": [],
+        "C04": [],
+        "C05": [],
+        "D01": [],
+        "C06": [],
+        "C07": [],
+        "C08": [],
+        "C09": [],
+        "C10": [],
+        "C11": [],
+        "C13": [
+          "A04"
+        ],
+        "C14": [
+          "A04"
+        ],
+        "C15": [],
+        "C16": [],
+        "C17": [],
+        "C18": [
+          "A04"
+        ],
+        "actual_surface_stalk_UFD": [],
+        "manuscript_1_1": [
+          "A03"
+        ],
+        "manuscript_1_2": [
+          "A03",
+          "A04"
+        ],
+        "ueda_estimate": [
+          "A04"
+        ],
+        "oka_first_plane_relations": [],
+        "plane_matrix_relations": [],
+        "plane_radical_ideal_dichotomy": [],
+        "oka_first_actual_sheaf": [],
+        "hypersurface_ideal_coherence": [],
+        "polydisc_stein_extension": [
+          "A03"
+        ],
+        "theorem_1_1": [
+          "A03"
+        ],
+        "theorem_1_2": [
+          "A03",
+          "A04"
+        ],
+        "compact_reduced_norm_rigidity": [],
+        "finite_local_disc_presentation": [],
+        "curve_local_path_topology": [],
+        "C12": [],
+        "global_normalization": []
+      }
+    }
+  },
+  "note_ja": "A03 は元の型を証明した。A04 は定理 1.2 の通常版と任意の延長版の外部入力から外れたが、一般のコンパクト被約解析曲線について証明したわけではない。"
 }

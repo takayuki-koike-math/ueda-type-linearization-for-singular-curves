@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the assembled Round84 repository. Python 3.10+, Git, Elan."""
+"""Verify the Round 85 repository. Python 3.10+, Git, Elan."""
 from pathlib import Path
 import argparse,datetime,json,os,shutil,subprocess,sys,time
 sys.dont_write_bytecode=True
@@ -7,6 +7,42 @@ import verify as baseline
 ROOT=Path(__file__).resolve().parent
 PROJECT=ROOT/'LeanProjects/UedaTypeLinearization'
 ADDON=ROOT/'verification/round84'
+FINAL=ROOT/'verification/round85'
+EXPECTED_NAMES = [
+    'Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns',
+    'Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns',
+    'Ueda.Manuscript.theorem_1_2_riemann_from_anns',
+    'Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns',
+]
+
+def inventory():
+    info = baseline.read(ROOT/'ASSUMPTIONS2_STANDARD.json')
+    if (info['round'] != 85 or info['external'] or info['remaining_classical_count']
+            or info['remaining_literature_count'] or info['new_standard_inputs']
+            or info['anns']['commit'] != baseline.ANNS
+            or [x['name'] for x in info['endpoints']] != EXPECTED_NAMES
+            or any(x['inputs'] for x in info['endpoints'])
+            or any(info['effective_external_inputs_round85'].values())):
+        raise RuntimeError('Unexpected Round 85 dependency inventory')
+    for row in [*info['endpoints'],info['audit']]:
+        path = ROOT/row['source_file']
+        if not path.resolve().is_relative_to(PROJECT.resolve()) or baseline.sha(path)!=row['source_sha256']:
+            raise RuntimeError('Source digest mismatch: ' + row['source_file'])
+        if 'declaration_line' in row:
+            line = path.read_text(encoding='utf8').splitlines()[row['declaration_line']-1]
+            if row['name'].split('.')[-1] not in line:
+                raise RuntimeError('Stale declaration location: ' + row['name'])
+    # The Round 84 runner also checks a superseded umbrella and Lake configuration.
+    # Check all its original Lean implementation and test files here instead.
+    old = baseline.read(ADDON/'BASE_SOURCE_MANIFEST.json')
+    keep = {k: v for k,v in old.items() if k.endswith('.lean')
+            and k != 'LeanProjects/UedaTypeLinearization/UedaTypeLinearization.lean'}
+    keep.update({'LeanProjects/UedaTypeLinearization/'+k:v
+                 for k,v in baseline.read(ADDON/'ADDITIONS.json').items()})
+    if len(keep)!=620 or any(baseline.sha(ROOT/k)!=h for k,h in keep.items()):
+        raise RuntimeError('Round 84 sources changed')
+    return len(keep)
+
 
 def integrity():
     result=baseline.integrity()
@@ -16,6 +52,7 @@ def integrity():
             raise RuntimeError('Unsafe path: '+name)
         if baseline.sha(ROOT/p)!=digest:
             raise RuntimeError('Publication integrity mismatch: '+name)
+    result["unchanged_round84_lean_files"]=inventory()
     return result
 
 def main():
@@ -23,10 +60,12 @@ def main():
     ap.add_argument('--integrity-only',action='store_true')
     ap.add_argument('--fetch-cache',action='store_true')
     ap.add_argument('--require-clean',action='store_true')
+    ap.add_argument('--audit-only',action='store_true',
+        help='Use already built modules to run the root checks and audits, skipping lake build')
     args=ap.parse_args()
+    if args.audit_only and (args.require_clean or args.fetch_cache):
+        ap.error('--audit-only requires an existing build')
     checked=integrity()
-    subprocess.run([sys.executable,str(ADDON/'verify_additions.py'),'--project',str(PROJECT),
-        '--integrity-only'],check=True)
     print('PUBLICATION SOURCE INTEGRITY PASSED: '+str(checked),flush=True)
     if args.integrity_only:return 0
     lake=shutil.which('lake')
@@ -37,11 +76,12 @@ def main():
     out=ROOT/'publication_verification_runs'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
     out.mkdir(parents=True)
     env=os.environ.copy();env.setdefault('LEAN_NUM_THREADS','8')
-    result=dict(state='RUNNING',remaining_classical_backgrounds=2, remaining_ueda_estimates=0,
-        theorem_1_1_inputs=['A03'],theorem_1_2_inputs=['A03','A04'],
-        c12_fully_proved=True,c12_removed_from_theorem_1_2=True,c12_removed_from_theorem_1_1=True,local_finite_disc_presentations_proved=True,
-        c06_inputs=[],c08_inputs=[],oka_first_analytic_relations_proved=True,categorical_oka_first_bridge_proved=True,a02_removed=True,c13_discharged=True,c14_discharged=True,c15_discharged=True,c18_discharged=True,c16_discharged=True,c16_inputs=[],c17_discharged=True,c17_inputs=[],c02_discharged=True,c02_inputs=[],c04_discharged=True,c04_inputs=[],a01_removed=True,general_regular_local_factoriality_proved=False,c18_inputs=['A04'],c13_inputs=['A04'],c10_inputs=[],c15_inputs=[],c14_inputs=['A04'],a04_statement_unchanged=True,new_standard_inputs=[],source_integrity=checked,owned_build_cache_present_at_start=caches,
-        owned_full_clean_build=not any(caches.values()),full_compiler_mathlib_bootstrap=False,commands=[])
+    result=dict(state='RUNNING',round=85,remaining_classical_backgrounds=0,remaining_ueda_estimates=0,
+        endpoints=EXPECTED_NAMES,theorem_1_1_inputs=[],theorem_1_2_inputs=[],
+        a03_proved=True,a04_required=False,general_a04_proved=False,c12_fully_proved=True,
+        anns_commit=baseline.ANNS,source_integrity=checked,owned_build_cache_present_at_start=caches,
+        owned_full_clean_build=not any(caches.values()) and not args.audit_only,
+        audit_only=args.audit_only,full_compiler_mathlib_bootstrap=False,commands=[])
     baseline.save(out/'RESULT.json',result)
     try:
         def execute(label,cmd,cwd):
@@ -67,30 +107,31 @@ def main():
             modules=[project]+sorted('.'.join(p.relative_to(folder).with_suffix('').parts)
                 for p in (folder/project).rglob('*.lean'))
             module_count+=len(modules)
-            execute('all_modules_'+project,[lake,'build',*modules],folder)
+            if not args.audit_only:
+                execute('all_modules_'+project,[lake,'build',*modules],folder)
             for p in sorted(folder.glob('*.lean')):
                 if p.name==project+'.lean':continue
                 root_count+=1
                 execute(project+'_'+p.stem,[lake,'env','lean',p.name],folder)
-        assert module_count==610 and root_count==11,(module_count,root_count)
-        old_runs=set((ADDON/'verification_runs').glob('*/RESULT.json'))
-        execute('round84_build_and_audits',[sys.executable,str(ADDON/'verify_additions.py'),
-            '--project',str(PROJECT)],ROOT)
-        new_runs=set((ADDON/'verification_runs').glob('*/RESULT.json'))-old_runs
-        if len(new_runs)!=1:raise RuntimeError('Could not identify Round84 verification log')
-        inner=new_runs.pop();inner_result=baseline.read(inner)
-        if inner_result['state']!='PASSED':raise RuntimeError('Round84 audit failed')
-        result['round84_result']=inner.relative_to(ROOT).as_posix()
-        result['round84_result_sha256']=baseline.sha(inner)
+        if (module_count,root_count)!=(616,12):
+            raise RuntimeError(f'Unexpected project inventory: {module_count}, {root_count}')
+        for label in ['AuditNormalization84','AuditNormalizationConstructions84','AuditInherited83','AuditClassicalInputs84']:
+            execute(label,[lake,'env','lean',str(ADDON/'audits'/(label+'.lean'))],PROJECT)
+        execute('AuditAllSources85',[lake,'env','lean',str(FINAL/'AuditAllSources85.lean')],PROJECT)
+        matches=(out/'UedaTypeLinearization_AuditANNSFinal.log').read_text(encoding='utf8')
+        if matches.count('Round 84 match')!=4 or not all(name in matches for name in EXPECTED_NAMES):
+            raise RuntimeError('Final theorem comparison incomplete')
+        if '616 modules' not in (out/'AuditAllSources85.log').read_text(encoding='utf8'):
+            raise RuntimeError('Incomplete source audit')
         result['dependencies_after']=baseline.dependency_check(env)
         if result['dependencies_after']!=result['dependencies']:raise RuntimeError('Dependencies changed')
         if integrity()!=checked:raise RuntimeError('Sources changed')
         result.update(state='PASSED',library_module_count=module_count,root_check_count=root_count,
-            classical_input_count=2,allowed_axioms=['propext','Classical.choice','Quot.sound'])
+            classical_input_count=0,allowed_axioms=['propext','Classical.choice','Quot.sound'])
     except Exception as exc:
         result.update(state='FAILED',error=str(exc));raise
     finally:baseline.save(out/'RESULT.json',result)
-    print('ROUND84 PUBLICATION VERIFICATION PASSED: '+str(out),flush=True)
+    print('ROUND85 PUBLICATION VERIFICATION PASSED: '+str(out),flush=True)
     return 0
 
 if __name__=='__main__':raise SystemExit(main())
