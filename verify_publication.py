@@ -1,137 +1,201 @@
 #!/usr/bin/env python3
-"""Verify the Round 85 repository. Python 3.10+, Git, Elan."""
-from pathlib import Path
-import argparse,datetime,json,os,shutil,subprocess,sys,time
-sys.dont_write_bytecode=True
-import verify as baseline
-ROOT=Path(__file__).resolve().parent
-PROJECT=ROOT/'LeanProjects/UedaTypeLinearization'
-ADDON=ROOT/'verification/round84'
-FINAL=ROOT/'verification/round85'
-EXPECTED_NAMES = [
-    'Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns',
-    'Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns',
-    'Ueda.Manuscript.theorem_1_2_riemann_from_anns',
-    'Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns',
-]
+"""Verify the pinned, shared-core Ueda supplement (Python 3.10+, Git, Lean/Lake)."""
 
-def inventory():
-    info = baseline.read(ROOT/'ASSUMPTIONS2_STANDARD.json')
-    if (info['round'] != 85 or info['external'] or info['remaining_classical_count']
-            or info['remaining_literature_count'] or info['new_standard_inputs']
-            or info['anns']['commit'] != baseline.ANNS
-            or [x['name'] for x in info['endpoints']] != EXPECTED_NAMES
-            or any(x['inputs'] for x in info['endpoints'])
-            or any(info['effective_external_inputs_round85'].values())):
-        raise RuntimeError('Unexpected Round 85 dependency inventory')
-    for row in [*info['endpoints'],info['audit']]:
-        path = ROOT/row['source_file']
-        if not path.resolve().is_relative_to(PROJECT.resolve()) or baseline.sha(path)!=row['source_sha256']:
-            raise RuntimeError('Source digest mismatch: ' + row['source_file'])
-        if 'declaration_line' in row:
-            line = path.read_text(encoding='utf8').splitlines()[row['declaration_line']-1]
-            if row['name'].split('.')[-1] not in line:
-                raise RuntimeError('Stale declaration location: ' + row['name'])
-    # The Round 84 runner also checks a superseded umbrella and Lake configuration.
-    # Check all its original Lean implementation and test files here instead.
-    old = baseline.read(ADDON/'BASE_SOURCE_MANIFEST.json')
-    keep = {k: v for k,v in old.items() if k.endswith('.lean')
-            and k != 'LeanProjects/UedaTypeLinearization/UedaTypeLinearization.lean'}
-    keep.update({'LeanProjects/UedaTypeLinearization/'+k:v
-                 for k,v in baseline.read(ADDON/'ADDITIONS.json').items()})
-    if len(keep)!=620 or any(baseline.sha(ROOT/k)!=h for k,h in keep.items()):
-        raise RuntimeError('Round 84 sources changed')
-    return len(keep)
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+ANNS = "261e275fb5fe127d4ba31caf71fb818cb1623b88"
+MATHLIB = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+HISTORICAL = "93f9337745c16a3e8a3b735a3163d0e5160443fc"
+TOOLCHAIN = "leanprover/lean4:v4.37.0-rc1"
+ENTRY = "UedaTypeLinearization.ANNS.UedaRiemann"
+PREFIXES = {"ANNS", "Oka", "UedaTypeLinearization"}
+IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([\w.]+)", re.MULTILINE)
+NAMES = ["theorem_1_1", "theorem_1_1_arbitrary", "theorem_1_2", "theorem_1_2_arbitrary"]
+
+
+def read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save(path: Path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def sha(path: Path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def capture(args, cwd=ROOT):
+    return subprocess.check_output(args, cwd=cwd, text=True, encoding="utf-8").strip()
 
 
 def integrity():
-    result=baseline.integrity()
-    for name,digest in baseline.read(ROOT/'PUBLICATION_MANIFEST.json').items():
-        p=Path(name)
-        if p.is_absolute() or '..' in p.parts or ':' in name:
-            raise RuntimeError('Unsafe path: '+name)
-        if baseline.sha(ROOT/p)!=digest:
-            raise RuntimeError('Publication integrity mismatch: '+name)
-    result["unchanged_round84_lean_files"]=inventory()
+    manifest = read(ROOT / "SOURCE_MANIFEST.json")
+    if manifest["schema_version"] != 1:
+        raise RuntimeError("Unsupported source manifest")
+    for name, digest in manifest["files"].items():
+        path = ROOT / name
+        if not path.resolve().is_relative_to(ROOT) or not path.is_file() or sha(path) != digest:
+            raise RuntimeError("Source integrity mismatch: " + name)
+    owned = {p.relative_to(ROOT).as_posix() for d in ("UedaSupplement", "Verification")
+             for p in (ROOT / d).rglob("*.lean")} | {"UedaSupplement.lean"}
+    if owned != set(manifest["lean_files"]):
+        raise RuntimeError("The local Lean source inventory changed")
+    if (ROOT / "lean-toolchain").read_text().strip() != TOOLCHAIN:
+        raise RuntimeError("Unexpected toolchain")
+    lake = read(ROOT / "lake-manifest.json")
+    pins = {p["name"]: p for p in lake["packages"]}
+    if lake["name"] != "uedaSupplement" or pins["anns"]["rev"] != ANNS or pins["mathlib"]["rev"] != MATHLIB:
+        raise RuntimeError("Dependency pin mismatch")
+    if any(p["type"] != "git" for p in pins.values()):
+        raise RuntimeError("An unpinned local dependency was added")
+    assumptions = read(ROOT / "Verification/ASSUMPTIONS.json")
+    if (assumptions["anns_revision"] != ANNS or assumptions["historical_revision"] != HISTORICAL
+            or assumptions["external_background_theorem_arguments"]
+            or any(row["extra_background_arguments"] for row in assumptions["endpoints"])
+            or [x["name"] for x in assumptions["endpoints"]] != ["UedaSupplement." + n for n in NAMES]):
+        raise RuntimeError("The endpoint inventory changed")
+    migration = read(ROOT / "Verification/MIGRATION.json")
+    if migration["anns_revision"] != ANNS or migration["paper_revision"] != HISTORICAL:
+        raise RuntimeError("Migration record pin mismatch")
+    for obsolete in ("LeanProjects", "UedaTypeLinearization", "SiegelMajorant"):
+        if (ROOT / obsolete).exists():
+            raise RuntimeError("Remove obsolete local package before checking: " + obsolete)
+    return {"files": len(manifest["files"]), "local_lean_files": len(owned),
+            "manifest_sha256": sha(ROOT / "SOURCE_MANIFEST.json")}
+
+
+def dependencies():
+    result = {}
+    for package in read(ROOT / "lake-manifest.json")["packages"]:
+        folder = ROOT / ".lake/packages" / package["name"]
+        if capture(["git", "rev-parse", "HEAD"], folder) != package["rev"]:
+            raise RuntimeError("Wrong dependency revision: " + package["name"])
+        if capture(["git", "status", "--porcelain", "--untracked-files=no"], folder):
+            raise RuntimeError("Modified dependency: " + package["name"])
+        # Lake's ignored build artifacts are allowed; extra source overlays are not.
+        extras = capture(["git", "ls-files", "--others", "--exclude-standard"], folder).splitlines()
+        if any(p.endswith((".lean", ".toml")) for p in extras):
+            raise RuntimeError("Untracked source overlay in dependency: " + package["name"])
+        result[package["name"]] = package["rev"]
     return result
 
+
+def closure():
+    folder = ROOT / ".lake/packages/anns"
+    seen, todo = set(), [ENTRY]
+    while todo:
+        module = todo.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        path = folder / (module.replace(".", "/") + ".lean")
+        for dep in IMPORT.findall(path.read_text(encoding="utf-8")):
+            if dep.split(".")[0] in PREFIXES:
+                todo.append(dep)
+    expected = read(ROOT / "Verification/MIGRATION.json")["current_anns_transitive_closure"]["modules"]
+    if seen != set(expected) or len(seen) != 820:
+        raise RuntimeError("Shared source import closure changed")
+    return sorted(seen)
+
+
 def main():
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--integrity-only',action='store_true')
-    ap.add_argument('--fetch-cache',action='store_true')
-    ap.add_argument('--require-clean',action='store_true')
-    ap.add_argument('--audit-only',action='store_true',
-        help='Use already built modules to run the root checks and audits, skipping lake build')
-    args=ap.parse_args()
-    if args.audit_only and (args.require_clean or args.fetch_cache):
-        ap.error('--audit-only requires an existing build')
-    checked=integrity()
-    print('PUBLICATION SOURCE INTEGRITY PASSED: '+str(checked),flush=True)
-    if args.integrity_only:return 0
-    lake=shutil.which('lake')
-    if not lake:raise RuntimeError('lake is not on PATH; see REVERIFY_JA.md')
-    caches={p:(ROOT/'LeanProjects'/p/'.lake/build').exists() for p in ('UedaTypeLinearization','SiegelMajorant')}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--integrity-only", action="store_true", help="Check local hashes and metadata only; no Lean proof checking")
+    parser.add_argument("--fetch-cache", action="store_true", help="Fetch the mathlib cache needed by the selected theorem closure")
+    parser.add_argument("--require-clean", action="store_true", help="Reject existing local or shared ANNS build outputs")
+    args = parser.parse_args()
+    if args.integrity_only and (args.fetch_cache or args.require_clean):
+        parser.error("--integrity-only does not build or download anything")
+    checked = integrity()
+    print("LOCAL SOURCE INTEGRITY PASSED: " + json.dumps(checked), flush=True)
+    if args.integrity_only:
+        return 0
+    if not shutil.which("lake"):
+        raise RuntimeError("lake is not on PATH; see REVERIFY_JA.md")
+    lake = "lake"
+    caches = {p: (ROOT / p).exists() for p in (".lake/build", ".lake/packages/anns/.lake/build")}
     if args.require_clean and any(caches.values()):
-        raise RuntimeError('Owned build cache exists; unpack a fresh copy for --require-clean')
-    out=ROOT/'publication_verification_runs'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
+        raise RuntimeError("Existing project/ANNS build outputs; use a fresh checkout for --require-clean")
+    out = ROOT / "publication_verification_runs" / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     out.mkdir(parents=True)
-    env=os.environ.copy();env.setdefault('LEAN_NUM_THREADS','8')
-    result=dict(state='RUNNING',round=85,remaining_classical_backgrounds=0,remaining_ueda_estimates=0,
-        endpoints=EXPECTED_NAMES,theorem_1_1_inputs=[],theorem_1_2_inputs=[],
-        a03_proved=True,a04_required=False,general_a04_proved=False,c12_fully_proved=True,
-        anns_commit=baseline.ANNS,source_integrity=checked,owned_build_cache_present_at_start=caches,
-        owned_full_clean_build=not any(caches.values()) and not args.audit_only,
-        audit_only=args.audit_only,full_compiler_mathlib_bootstrap=False,commands=[])
-    baseline.save(out/'RESULT.json',result)
+    result = {"schema_version": 1, "state": "RUNNING", "anns_revision": ANNS,
+              "mathlib_revision": MATHLIB, "historical_revision": HISTORICAL,
+              "source_integrity": checked, "build_outputs_present_at_start": caches,
+              "fresh_project_and_anns_build": False, "completed_build": False,
+              "mathlib_bootstrapped_from_source": False,
+              "commands": [], "endpoints": ["UedaSupplement." + n for n in NAMES]}
+    env = os.environ.copy()
+    env.setdefault("LEAN_NUM_THREADS", "1")
+
+    def execute(label, command):
+        log = out / (label + ".log")
+        started = time.monotonic()
+        print("Running " + label, flush=True)
+        with log.open("w", encoding="utf-8") as stream:
+            process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
+            while True:
+                try:
+                    code = process.wait(timeout=30)
+                    break
+                except subprocess.TimeoutExpired:
+                    print(label + ": still running", flush=True)
+        result["commands"].append({"label": label, "command": list(map(str, command)), "exit_code": code,
+                                   "elapsed_seconds": round(time.monotonic() - started, 3),
+                                   "log": log.name, "log_sha256": sha(log)})
+        save(out / "RESULT.json", result)
+        if code:
+            raise RuntimeError("Failed " + label + "; see " + str(log))
+        return log.read_text(encoding="utf-8")
+
+    save(out / "RESULT.json", result)
     try:
-        def execute(label,cmd,cwd):
-            log=out/(label+'.log');start=time.monotonic()
-            print('Running '+label,flush=True)
-            with log.open('w',encoding='utf-8') as stream:
-                proc=subprocess.Popen(cmd,cwd=cwd,env=env,stdout=stream,stderr=subprocess.STDOUT)
-                while True:
-                    try:code=proc.wait(timeout=30);break
-                    except subprocess.TimeoutExpired:print(label+': still running',flush=True)
-            result['commands'].append(dict(label=label,command=list(map(str,cmd)),exit_code=code,
-                elapsed_seconds=round(time.monotonic()-start,3),log=log.name,log_sha256=baseline.sha(log)))
-            baseline.save(out/'RESULT.json',result)
-            if code:raise RuntimeError('Failed '+label+'; see '+str(log))
-        execute('lean_version',[lake,'env','lean','--version'],PROJECT)
-        if 'version 4.37.0-rc1' not in (out/'lean_version.log').read_text():
-            raise RuntimeError('Incorrect Lean version')
-        if args.fetch_cache:execute('dependency_cache',[lake,'exe','cache','get'],PROJECT)
-        result['dependencies']=baseline.dependency_check(env)
-        module_count=0;root_count=0
-        for project in ('SiegelMajorant','UedaTypeLinearization'):
-            folder=ROOT/'LeanProjects'/project
-            modules=[project]+sorted('.'.join(p.relative_to(folder).with_suffix('').parts)
-                for p in (folder/project).rglob('*.lean'))
-            module_count+=len(modules)
-            if not args.audit_only:
-                execute('all_modules_'+project,[lake,'build',*modules],folder)
-            for p in sorted(folder.glob('*.lean')):
-                if p.name==project+'.lean':continue
-                root_count+=1
-                execute(project+'_'+p.stem,[lake,'env','lean',p.name],folder)
-        if (module_count,root_count)!=(616,12):
-            raise RuntimeError(f'Unexpected project inventory: {module_count}, {root_count}')
-        for label in ['AuditNormalization84','AuditNormalizationConstructions84','AuditInherited83','AuditClassicalInputs84']:
-            execute(label,[lake,'env','lean',str(ADDON/'audits'/(label+'.lean'))],PROJECT)
-        execute('AuditAllSources85',[lake,'env','lean',str(FINAL/'AuditAllSources85.lean')],PROJECT)
-        matches=(out/'UedaTypeLinearization_AuditANNSFinal.log').read_text(encoding='utf8')
-        if matches.count('Round 84 match')!=4 or not all(name in matches for name in EXPECTED_NAMES):
-            raise RuntimeError('Final theorem comparison incomplete')
-        if '616 modules' not in (out/'AuditAllSources85.log').read_text(encoding='utf8'):
-            raise RuntimeError('Incomplete source audit')
-        result['dependencies_after']=baseline.dependency_check(env)
-        if result['dependencies_after']!=result['dependencies']:raise RuntimeError('Dependencies changed')
-        if integrity()!=checked:raise RuntimeError('Sources changed')
-        result.update(state='PASSED',library_module_count=module_count,root_check_count=root_count,
-            classical_input_count=0,allowed_axioms=['propext','Classical.choice','Quot.sound'])
-    except Exception as exc:
-        result.update(state='FAILED',error=str(exc));raise
-    finally:baseline.save(out/'RESULT.json',result)
-    print('ROUND85 PUBLICATION VERIFICATION PASSED: '+str(out),flush=True)
+        version = execute("lean_version", [lake, "env", "lean", "--version"])
+        if "version 4.37.0-rc1" not in version:
+            raise RuntimeError("Unexpected Lean version")
+        if args.fetch_cache:
+            external = read(ROOT / "Verification/MIGRATION.json")["current_anns_transitive_closure"]["direct_external_imports"]
+            modules = sorted(m for m in external if m.startswith("Mathlib."))
+            execute("mathlib_cache", [lake, "exe", "cache", "get", *modules])
+        result["dependencies"] = dependencies()
+        result["shared_source_modules"] = len(closure())
+        execute("build", [lake, "build", "UedaSupplement"])
+        result["completed_build"] = True
+        result["fresh_project_and_anns_build"] = not any(caches.values())
+        audit = execute("audit", [lake, "env", "lean", "Verification/Audit.lean"])
+        if audit.count("Round 84 match") != 4 or audit.count("PASS wrapper") != 4:
+            raise RuntimeError("Incomplete theorem type/axiom audit")
+        if not all("UedaSupplement." + name in audit for name in NAMES):
+            raise RuntimeError("Missing paper-facing theorem in audit")
+        origins = execute("origins", [lake, "env", "lean", "Verification/Origins.lean"])
+        if "PASS origins | 820 modules" not in origins:
+            raise RuntimeError("Incomplete source-origin audit")
+        if dependencies() != result["dependencies"] or integrity() != checked:
+            raise RuntimeError("Sources or dependencies changed during verification")
+        result.update(state="PASSED", original_type_comparisons=4, wrapper_type_comparisons=4,
+                      allowed_axioms=["propext", "Classical.choice", "Quot.sound"],
+                      external_background_theorem_arguments=[], general_a04_proved=False)
+    except BaseException as exc:
+        result.update(state="FAILED", error=str(exc))
+        raise
+    finally:
+        save(out / "RESULT.json", result)
+    print("SHARED-CORE VERIFICATION PASSED: " + str(out), flush=True)
     return 0
 
-if __name__=='__main__':raise SystemExit(main())
+
+if __name__ == "__main__":
+    sys.exit(main())

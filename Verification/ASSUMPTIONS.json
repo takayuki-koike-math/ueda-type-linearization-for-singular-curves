@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "Four paper-facing endpoints; no claim about every declaration in ANNS.",
+  "paper": "https://arxiv.org/abs/2612.09133",
+  "anns_revision": "261e275fb5fe127d4ba31caf71fb818cb1623b88",
+  "historical_revision": "93f9337745c16a3e8a3b735a3163d0e5160443fc",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_background_theorem_arguments": [],
+  "general_a04_proved_by_this_supplement": false,
+  "endpoints": [
+    {
+      "name": "UedaSupplement.theorem_1_1",
+      "original": "Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns",
+      "source": "UedaSupplement/Theorems.lean",
+      "extra_background_arguments": []
+    },
+    {
+      "name": "UedaSupplement.theorem_1_1_arbitrary",
+      "original": "Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns",
+      "source": "UedaSupplement/Theorems.lean",
+      "extra_background_arguments": []
+    },
+    {
+      "name": "UedaSupplement.theorem_1_2",
+      "original": "Ueda.Manuscript.theorem_1_2_riemann_from_anns",
+      "source": "UedaSupplement/Theorems.lean",
+      "extra_background_arguments": []
+    },
+    {
+      "name": "UedaSupplement.theorem_1_2_arbitrary",
+      "original": "Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns",
+      "source": "UedaSupplement/Theorems.lean",
+      "extra_background_arguments": []
+    }
+  ],
+  "scope_notes": [
+    "Theorem 1.1 retains compactness, connectedness, reducedness and the torsion unitary normal class hypotheses.",
+    "Theorem 1.2 retains local irreducibility, the chosen Euclidean Picard metric, and its Diophantine hypothesis.",
+    "The normal presentation and ambient complex surface hypotheses are unchanged.",
+    "Cartan B is supplied by the pinned Oka implementation; triangulation uses the Riemann-surface normalization route.",
+    "This migration does not claim an independent proof or a new general triangulation result."
+  ]
+}
