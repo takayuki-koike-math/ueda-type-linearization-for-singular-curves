@@ -1,4 +1,0 @@
-module
-
-public import UedaTypeLinearization.PrescribedMixedCover
-public import UedaTypeLinearization.CoverConstruction.FrameFirstOrder

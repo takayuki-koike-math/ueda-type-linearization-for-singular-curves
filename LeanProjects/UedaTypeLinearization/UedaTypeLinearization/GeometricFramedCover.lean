@@ -1,3 +1,0 @@
-module
-
-public import UedaTypeLinearization.CoverConstruction.PrescribedFlatGeometricCover

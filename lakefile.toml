@@ -1,0 +1,17 @@
+name = "uedaSupplement"
+version = "0.2.0"
+defaultTargets = ["UedaSupplement"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "anns"
+git = "https://github.com/takayuki-koike-math/anns-lean.git"
+rev = "261e275fb5fe127d4ba31caf71fb818cb1623b88"
+
+[[lean_lib]]
+name = "UedaSupplement"

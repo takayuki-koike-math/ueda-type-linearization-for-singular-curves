@@ -1,2 +1,0 @@
-ALL SHIPPED SOURCE AXIOM AUDIT PASSED: 610 modules, 12845 declarations.
-Selection uses source-module provenance, including private names; allowed axioms: propext, Classical.choice, Quot.sound.

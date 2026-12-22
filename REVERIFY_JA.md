@@ -1,33 +1,92 @@
-# Round 85 の再検証
+# 再ビルドと検証
 
-リポジトリのルートで実行します。ソースと公開資料の SHA-256 を照合するだけなら、Python 3.10 以降で次を実行できます。ネットワーク接続は不要です。
+現在の構成では、リポジトリ直下の `UedaSupplement` が論文の入口です。共通の証明コードは固定した ANNS から読み込みます。以下のコマンドは、すべてリポジトリ直下で実行します。
+
+## ファイルの整合性だけを検査する
+
+Python 3.10 以降を使います。依存ライブラリのダウンロードは不要です。
 
 ```sh
 python3 verify_publication.py --integrity-only
 ```
 
-## 新しい作業コピーで全体を検査する
+これは記録された整合性情報との照合です。Lean による型検査や証明の検査を実行するものではありません。
 
-Linux または WSL で、Git と Elan を用意してください。
+## Lean でビルドし、公開定理を検査する
+
+Linux または WSL で、Git、Python、Elan を用意してください。
 
 ```sh
 elan toolchain install leanprover/lean4:v4.37.0-rc1
+python3 verify_publication.py --fetch-cache
+```
+
+`--fetch-cache` は mathlib のビルドキャッシュを取得するための指定です。必要なキャッシュを既に用意している場合は `python3 verify_publication.py` を実行します。ライブラリのビルドだけなら、次のコマンドを使います。
+
+```sh
+lake build UedaSupplement
+```
+
+検証用スクリプトは、必ず先に `lake build UedaSupplement` を実行し、その後 [Verification/Audit.lean](Verification/Audit.lean) を用いて公開定理の型と公理依存を調べます。[Verification/Origins.lean](Verification/Origins.lean) では、共有モジュールのソースとコンパイル済みファイルが固定した ANNS の場所から読み込まれること、および同名の旧コピーが検索パスに混在しないことを検査します。単に `lake build` が成功することと、公開定理の型を以前のものと比較することは、別の確認です。
+
+各実行の結果とログは `publication_verification_runs/<timestamp>/` に保存されます。その実行の `RESULT.json` を確認してください。リポジトリに同梱する検証状態は `Verification/RESULT.json`、移行時のソース比較は [Verification/MIGRATION.json](Verification/MIGRATION.json) に記録します。
+
+## 論文側と ANNS を新規にビルドする場合
+
+新しい作業コピーで、論文側と ANNS の既存のビルド成果物を使わずに検証を始める場合は、次を実行します。
+
+```sh
 python3 verify_publication.py --fetch-cache --require-clean
 ```
 
-`--fetch-cache` は mathlib のキャッシュを取得します。`--require-clean` は、開始時に論文側の 2 プロジェクトの `.lake/build` がないことを確認します。いずれも省略できます。既存のビルドを更新する場合は `python3 verify_publication.py` を実行してください。`verify.py` も同じ検証を起動します。
+`--require-clean` は、開始時に `.lake/build` と `.lake/packages/anns/.lake/build` が存在しないことを確認します。mathlib のキャッシュは利用できます。この指定は、Lean 自体や mathlib 全体をソースから新規に構築することを意味しません。既存の作業コピーでビルドを更新する場合は、`--require-clean` を付けずに実行してください。
 
-- ANNS は [v0.57.0 のコミット](https://github.com/takayuki-koike-math/anns-lean/tree/edf3c31f61e1a49cb22970c746db82ac55ab1f6c) に固定しています。mathlib は `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` です。再現には同梱の `lake-manifest.json` を使います。
-- 全体の検査では `SiegelMajorant` と `UedaTypeLinearization` の計 616 モジュールをビルドし、12 件のルート検査と 5 件の追加検査を実行します。旧定理の仮定を確認する検査も含みます。旧定理に対する A03、A04 の表示は [今回の最終定理の入力](ASSUMPTIONS2_STANDARD_JA.md) とは別です。
-- ソースと一致するビルドがある場合は `python3 verify_publication.py --audit-only` でビルドを省略できます。このオプション自体は、古いコンパイル済みファイルとソースとの対応を保証しません。ソース変更後は先に再ビルドしてください。
-- 各実行の記録は `publication_verification_runs/` の下に作成されます。成功時の `RESULT.json` は `state` が `PASSED` で、全コマンドの終了コードが 0 です。`verification/round84/verify_additions.py` は当時の構成を再現するための履歴資料です。
+## 固定している環境
 
-## 4 定理の型を確認する
+| 対象 | 固定値 |
+| --- | --- |
+| Lean | `leanprover/lean4:v4.37.0-rc1` |
+| ANNS | `261e275fb5fe127d4ba31caf71fb818cb1623b88`（v0.87.0） |
+| mathlib | `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
 
-```sh
-cd LeanProjects/UedaTypeLinearization
-lake build UedaTypeLinearization.ANNS.UedaRiemann
-lake env lean AuditANNSFinal.lean
+依存先はリポジトリの Lake 設定と manifest に従います。再現するときに `main` の最新状態や別のリリースへ置き換えないでください。現在の ANNS は `UedaTypeLinearization` モジュールも提供するため、旧版の独立した同名パッケージを同じ Lake プロジェクトへ追加する必要はありません。
+
+## 何を確認するか
+
+公開する4つの入口は次のとおりです。
+
+```lean
+import UedaSupplement
+
+#check UedaSupplement.theorem_1_1
+#check UedaSupplement.theorem_1_1_arbitrary
+#check UedaSupplement.theorem_1_2
+#check UedaSupplement.theorem_1_2_arbitrary
 ```
 
-[型検査の出力](verification/round85/UedaTypeLinearization_AuditANNSFinal.log) と [今回の検証範囲](PUBLICATION_VERIFICATION_JA.md) を参照してください。
+従来の `Ueda.Manuscript` 名前空間にある元の定理も利用できます。検証では次を区別します。
+
+- 新しい短い名前と元の定理の型が対応すること。
+- 元の公開定理の比較で使っていた、証明済み Cartan B の適用と定理 1.2 の A04 引数の除去が維持されること。
+- 主要定理の公理依存が `propext`、`Classical.choice`、`Quot.sound` の範囲に収まること。
+- 実際に使う共有ソースが固定した ANNS に由来し、旧コピーが検索パスに混在しないこと。
+
+検証の対象、コマンド、終了状態は、実行によって得られた記録を確認してください。この手順書自体はビルド成功を証明する記録ではありません。
+
+## 保守時にソース一覧を更新する
+
+ソースや文書を意図して変更し、その変更内容を確認した後に限り、保守用スクリプトでハッシュ一覧を更新します。
+
+```sh
+python3 scripts/update_manifest.py
+python3 verify_publication.py --integrity-only
+python3 verify_publication.py --fetch-cache
+```
+
+`update_manifest.py` は現在のファイルのハッシュを `SOURCE_MANIFEST.json` に記録します。変更の正しさを判断したり、Lean の証明を検査したりする処理ではありません。予期しない整合性エラーが出た場合は、一覧を書き換えて済ませず、どのファイルがなぜ変わったかを先に確認してください。意図した変更であっても、ハッシュの更新後は通常のビルドと監査を実行して、その結果を別に記録します。
+
+## 以前の公開版を再現する
+
+旧版はコミット `93f9337745c16a3e8a3b735a3163d0e5160443fc` に固定しています。[履歴の案内](history/README.md)から、その版の全ソース、依存先、検証記録と手順をたどれます。
+
+旧版の `LeanProjects/` 内の2プロジェクトや旧オプションを使う場合は、保存版を別の作業ディレクトリに checkout して、[当時の手順](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/REVERIFY_JA.md)に従ってください。旧版の記録にある616モジュールの検査は旧構成についての結果であり、新しい `UedaSupplement` の検査範囲や実行結果を表す数字ではありません。
