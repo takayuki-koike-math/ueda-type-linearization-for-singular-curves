@@ -1,0 +1,89 @@
+{
+  "repository": "takayuki-koike-math/ueda-type-linearization-for-singular-curves",
+  "run_url": "https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/actions/runs/51132428994",
+  "run_id": 51132428994,
+  "workflow_id": 464318428,
+  "path": ".github/workflows/verify.yml",
+  "head_branch": "refactor/anns-shared-core",
+  "head_sha": "1fe728cfa58e19ce9c58abd0f44dc05338df6870",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "created_at": "2026-12-22T18:10:38Z",
+  "run_started_at": "2026-12-22T18:10:38Z",
+  "updated_at": "2026-12-22T19:56:45Z",
+  "pull_requests": [
+    {
+      "number": 1,
+      "head_sha": "1fe728cfa58e19ce9c58abd0f44dc05338df6870",
+      "base_sha": "93f9337745c16a3e8a3b735a3163d0e5160443fc"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 157906386415,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 51132428994,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check source integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build and audit the selected paper theorems",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check migration provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Print verification records and logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ]
+}
