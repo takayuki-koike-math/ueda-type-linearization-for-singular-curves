@@ -3,12 +3,13 @@
   "description": "Integrity inventory of current sources and documentation; not a proof-checking result.",
   "files": {
     ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/workflows/verify.yml": "739f91a15449414b285cece7ac3c7234c03147e8b4781f297b8365e867fc1e0e",
     ".gitignore": "cf04289831be6d36cf578ee420272385520449063382c98d580a3c338d27cc0a",
     "FORMALIZATION_INDEX_JA.md": "461fbde063d6fd7dc393b2fbf70f9cb98eb07943350b55ea07db0b634ec48982",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "MANUSCRIPT_MAPPING.md": "e16e2b703a43b2aec52d4cc2da04a656abf5a92c36b89c161f71cbd66f6a9be1",
-    "README.md": "b0bccf74ae9506243c00ed93a6784fa0a39fb4bdc012d646ad68476ccf38d46f",
-    "REVERIFY_JA.md": "dd4f2c50cad66381aa514a9f4aa661f0321b92c01322ca3a21791006046a99e1",
+    "README.md": "8d93c5a5e6cc508a2f289399489571d4fab707ed052af9c8ae311773580127a1",
+    "REVERIFY_JA.md": "ab3594de3f46ade59c55c81611d55db6c87a9f780980888b489185c8b03fece9",
     "UedaSupplement.lean": "59b9c777cade3a5291b8aaba96b4e957acc5e4dd08e8c11ff116966b3e889434",
     "UedaSupplement/Theorems.lean": "fd9d715fb255048a39d5ade1440fa27e953f67adcc231a4d5653361f2714774e",
     "Verification/ASSUMPTIONS.json": "9dcca56171349b35946e51d9481b48227aa740e2ef04f58ada20cf6abb42f632",
@@ -21,8 +22,9 @@
     "lakefile.toml": "9a4229a37fc32bcc935ab2140367614f99c71fb7f5cc7ce5f5972737f3fb8dab",
     "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
     "scripts/check_migration.py": "d2bd73785d41d93401dfb2960dfd3438885178318eb231c5c907312b1370b1f7",
-    "scripts/update_manifest.py": "769b9a59f5aabbae91425342fadea7aacf79c7a417a26aa36afc6165096771c1",
-    "verify_publication.py": "c64724da11c4f2ca15f5754d89fc100d3329b656779a20693d58f0f124de93f6"
+    "scripts/print_verification_logs.py": "af7df37bd1aa839668218a7d99051fab7181c5355e93d6b149f64cb750c97ba2",
+    "scripts/update_manifest.py": "bbdac61791284e3999de8ef90c22f48465538cac06970c04d821752917ef530d",
+    "verify_publication.py": "8da284c94f976f866af9013bec9c3ec7d19d3a98af6af7e1caa1e652b41629b8"
   },
   "lean_files": [
     "UedaSupplement.lean",

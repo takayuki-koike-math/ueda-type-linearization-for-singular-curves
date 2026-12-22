@@ -124,9 +124,9 @@ def main():
     print("LOCAL SOURCE INTEGRITY PASSED: " + json.dumps(checked), flush=True)
     if args.integrity_only:
         return 0
-    lake = shutil.which("lake")
-    if not lake:
+    if not shutil.which("lake"):
         raise RuntimeError("lake is not on PATH; see REVERIFY_JA.md")
+    lake = "lake"
     caches = {p: (ROOT / p).exists() for p in (".lake/build", ".lake/packages/anns/.lake/build")}
     if args.require_clean and any(caches.values()):
         raise RuntimeError("Existing project/ANNS build outputs; use a fresh checkout for --require-clean")
@@ -139,7 +139,7 @@ def main():
               "mathlib_bootstrapped_from_source": False,
               "commands": [], "endpoints": ["UedaSupplement." + n for n in NAMES]}
     env = os.environ.copy()
-    env.setdefault("LEAN_NUM_THREADS", "2")
+    env.setdefault("LEAN_NUM_THREADS", "1")
 
     def execute(label, command):
         log = out / (label + ".log")

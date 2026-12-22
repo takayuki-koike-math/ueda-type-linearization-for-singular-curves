@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "state": "BLOCKED_OOM",
+  "scope": "Local attempt before GitHub Actions validation. Final theorem type/axiom/origin audits have not run.",
+  "anns_revision": "261e275fb5fe127d4ba31caf71fb818cb1623b88",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "completed_shared_modules": 677,
+  "expected_shared_modules": 820,
+  "paper_interface_build": "NOT_COMPLETED",
+  "final_type_and_axiom_audit": "NOT_RUN",
+  "module_origin_audit": "NOT_RUN",
+  "initial_build_record": "INITIAL_BUILD.json",
+  "blocker": {
+    "module": "UedaTypeLinearization.Formal.GaugeIsomorphisms",
+    "lean_process_exit_code": 137,
+    "retry_lean_num_threads": 1,
+    "heavy_lean_process_count_sampled": 1,
+    "retry_seconds": 139.41,
+    "retry_child_maxrss_kib": 7683944,
+    "kernel_oom_kill_counter_before_retry_failure": 1,
+    "kernel_oom_kill_counter_after_retry_failure": 2,
+    "cgroup_mount_present": false,
+    "effective_cgroup_memory_limit_known": false,
+    "formal_statement_or_proof_diagnostic_observed": false,
+    "source_or_proof_changed_to_work_around_failure": false
+  }
+}

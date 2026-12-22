@@ -10,7 +10,7 @@ SOURCES = [
     "FORMALIZATION_INDEX_JA.md", "REVERIFY_JA.md", "lean-toolchain", "lakefile.toml",
     "lake-manifest.json", "UedaSupplement.lean", "verify_publication.py",
 ]
-for folder in ("UedaSupplement", "docs", "history", "scripts"):
+for folder in ("UedaSupplement", "docs", "history", "scripts", ".github"):
     SOURCES.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob("*")
                    if p.is_file() and "__pycache__" not in p.parts)
 SOURCES.extend(["Verification/Audit.lean", "Verification/Origins.lean",

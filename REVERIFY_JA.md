@@ -23,13 +23,15 @@ python3 verify_publication.py --fetch-cache
 
 `--fetch-cache` は mathlib のビルドキャッシュを取得するための指定です。必要なキャッシュを既に用意している場合は `python3 verify_publication.py` を実行します。ライブラリのビルドだけなら、次のコマンドを使います。
 
+検証スクリプトは、環境変数 `LEAN_NUM_THREADS` が指定されていない場合、メモリ使用を抑えるため `1` を設定します。初回ビルドでは、形式的近傍を扱う一部のモジュールに長い時間と多くのメモリを要する場合があります。
+
 ```sh
 lake build UedaSupplement
 ```
 
 検証用スクリプトは、必ず先に `lake build UedaSupplement` を実行し、その後 [Verification/Audit.lean](Verification/Audit.lean) を用いて公開定理の型と公理依存を調べます。[Verification/Origins.lean](Verification/Origins.lean) では、共有モジュールのソースとコンパイル済みファイルが固定した ANNS の場所から読み込まれること、および同名の旧コピーが検索パスに混在しないことを検査します。単に `lake build` が成功することと、公開定理の型を以前のものと比較することは、別の確認です。
 
-各実行の結果とログは `publication_verification_runs/<timestamp>/` に保存されます。その実行の `RESULT.json` を確認してください。リポジトリに同梱する検証状態は `Verification/RESULT.json`、移行時のソース比較は [Verification/MIGRATION.json](Verification/MIGRATION.json) に記録します。
+各実行の結果とログは `publication_verification_runs/<timestamp>/` に保存されます。その実行の `RESULT.json` を確認してください。リポジトリに同梱する検証状態は [Verification/RESULT.json](Verification/RESULT.json)、初回コンパイルの記録は [Verification/INITIAL_BUILD.json](Verification/INITIAL_BUILD.json)、移行時のソース比較は [Verification/MIGRATION.json](Verification/MIGRATION.json) に記録します。
 
 ## 論文側と ANNS を新規にビルドする場合
 

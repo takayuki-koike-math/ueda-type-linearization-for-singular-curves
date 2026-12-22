@@ -1,0 +1,38 @@
+name: Verify paper supplement
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ueda-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check source integrity
+        run: python3 verify_publication.py --integrity-only
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Build and audit the selected paper theorems
+        run: python3 verify_publication.py --fetch-cache
+      - name: Check migration provenance
+        run: python3 scripts/check_migration.py
+      - name: Print verification records and logs
+        if: always()
+        run: python3 scripts/print_verification_logs.py

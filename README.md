@@ -53,6 +53,12 @@ python3 verify_publication.py --fetch-cache
 
 For a direct build of the library, run `lake build UedaSupplement` from the repository root. The verification runner additionally checks the public theorem types and their axiom dependencies in [Verification/Audit.lean](Verification/Audit.lean). Each run writes its own result and logs under `publication_verification_runs/`. These checks concern the formal statements; their correspondence with the manuscript remains a matter for mathematical review. [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md)
 
+The [recorded verification result](Verification/RESULT.json) and
+[initial compilation record](Verification/INITIAL_BUILD.json) describe the checks
+of this shared configuration. The initial build can take substantial time,
+especially in the formal-neighborhood modules. Later runs can reuse matching
+compiled modules; the verification record distinguishes that from an initial build.
+
 The [previous published snapshot](history/README.md) preserves its source files and verification records. Those records describe the previous configuration and are not a verification result for this reorganized package.
 
 ## Manuscript checksums
