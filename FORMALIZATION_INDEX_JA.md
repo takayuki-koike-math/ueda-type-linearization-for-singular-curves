@@ -19,19 +19,21 @@ import UedaSupplement
 
 ## 証明の場所
 
-共通コードは、固定した ANNS の版 `261e275fb5fe127d4ba31caf71fb818cb1623b88` に一本化しています。以下のリンクはすべてこの版を参照します。論文固有の証明も、もともとこの補助資料で作成したものが ANNS に収録されています。この整理によって、別の証明や滑らかな曲線だけの定理へ置き換えたわけではありません。
+ANNS v0.89.0（`113fc6c5c06e11cce6272a2432dfe3c3284423e9`）に、この論文の補助資料で作成した証明が `UedaTypeLinearization` として収録されています。論文側の4定理はその証明を読み込みます。
+
+**依存関係の向き**　ANNS の滑らかな曲線への応用も同じ特異曲線の証明を使います。特異曲線の証明はその応用を使わず、ANNS の検索画面に載せた論文併用例にも依存しません。検証時には共有820モジュールの読み込み関係をたどり、循環がないことと外部の直接の読み込みが Lean の Init と Mathlib に限られることを調べます。
 
 | 目的 | 参照先 |
 | --- | --- |
-| 定理 1.1 の両版、Cartan B の適用 | [UedaEndpoints.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/UedaEndpoints.lean) |
-| 定理 1.2 の両版、コンパクト Riemann 面の三角形分割の適用 | [UedaRiemann.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/UedaRiemann.lean) |
-| A03 の証明 | [UedaCartan.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/UedaCartan.lean) |
-| 正規化（C12）の証明 | [ProvedNormalization.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/Normalization/ProvedNormalization.lean) |
+| 定理 1.1 の両版、Cartan B の適用 | [UedaEndpoints.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/UedaEndpoints.lean) |
+| 定理 1.2 の両版、コンパクト Riemann 面の三角形分割の適用 | [UedaRiemann.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/UedaRiemann.lean) |
+| A03 の証明 | [UedaCartan.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/UedaCartan.lean) |
+| 正規化（C12）の証明 | [ProvedNormalization.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/Normalization/ProvedNormalization.lean) |
 | 正規化の数学的な論証と実装との対応 | 保存版の[論証](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/NORMALIZATION_ARGUMENT_JA.md)・[実装との対応](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/NORMALIZATION_PROOF_JA.md) |
-| 有限個の頂点への番号付け、正規化から曲線への移送 | [TriangulationBridge.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/TriangulationBridge.lean)・[CurveBridge.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/CurveBridge.lean) |
-| 対象の曲線に特化した定理 1.2 の証明 | [LocalizedEndpoints.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/LocalizedEndpoints.lean) |
-| Siegel 優級数定理 | [SiegelMajorantTheorem.lean](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/ANNS/ChapterII/Siegel/SiegelMajorantTheorem.lean) |
-| ソースの出典と依存関係 | [構成の説明](docs/ARCHITECTURE.md)・ANNS の[出典記録](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/docs/UEDA_SOURCES.md) |
+| 有限個の頂点への番号付け、正規化から曲線への移送 | [TriangulationBridge.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/TriangulationBridge.lean)・[CurveBridge.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/CurveBridge.lean) |
+| 対象の曲線に特化した定理 1.2 の証明 | [LocalizedEndpoints.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/LocalizedEndpoints.lean) |
+| Siegel 優級数定理 | [SiegelMajorantTheorem.lean](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterII/Siegel/SiegelMajorantTheorem.lean) |
+| ソースの出典と依存関係 | [構成の説明](docs/ARCHITECTURE.md)・ANNS の[出典記録](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/UEDA_SOURCES.md) |
 | 公開定理の型と公理を検査するコード | [Verification/Audit.lean](Verification/Audit.lean) |
 | 再検証 | [現在の構成の手順](REVERIFY_JA.md)・[以前のソースと記録](history/README.md) |
 
@@ -43,6 +45,6 @@ import UedaSupplement
 
 ## 検証記録の読み方
 
-現在の入口については、現在のソースと依存先で再ビルドし、型と公理を検査します。以前の公開版の検証記録は、その版についての記録として残しています。以前の成功記録を、そのまま新しい構成でのビルド成功の証拠として扱うことはできません。
+[v0.89.0 の検証記録](Verification/ANNS_089.json)は、既存のコンパイル結果を再利用した検査です。共有820ファイルの内容が従来の固定版と一致することを確認し、論文側の入口を再コンパイルして、型、公理依存、共有モジュールの読み込み元を検査しました。[以前の CI の記録](Verification/RESULT.json) は ANNS v0.87.0 での結果です。
 
 Lean による検査は形式化された命題とその証明に対するものです。論文の数学的な記述との対応については、別途吟味する必要があります。著者と ChatGPT/Codex の役割は [README](README.md) に記載しています。

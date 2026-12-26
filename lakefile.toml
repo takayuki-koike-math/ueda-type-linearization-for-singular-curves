@@ -11,7 +11,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "anns"
 git = "https://github.com/takayuki-koike-math/anns-lean.git"
-rev = "261e275fb5fe127d4ba31caf71fb818cb1623b88"
+rev = "113fc6c5c06e11cce6272a2432dfe3c3284423e9"
 
 [[lean_lib]]
 name = "UedaSupplement"

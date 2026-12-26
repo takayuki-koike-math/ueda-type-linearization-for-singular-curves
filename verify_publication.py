@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import graphlib
 import hashlib
 import json
 import os
@@ -16,12 +17,11 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parent
-ANNS = "261e275fb5fe127d4ba31caf71fb818cb1623b88"
+ANNS = "113fc6c5c06e11cce6272a2432dfe3c3284423e9"
 MATHLIB = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 HISTORICAL = "93f9337745c16a3e8a3b735a3163d0e5160443fc"
 TOOLCHAIN = "leanprover/lean4:v4.37.0-rc1"
 ENTRY = "UedaTypeLinearization.ANNS.UedaRiemann"
-PREFIXES = {"ANNS", "Oka", "UedaTypeLinearization"}
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([\w.]+)", re.MULTILINE)
 NAMES = ["theorem_1_1", "theorem_1_1_arbitrary", "theorem_1_2", "theorem_1_2_arbitrary"]
 
@@ -58,7 +58,9 @@ def integrity():
         raise RuntimeError("Unexpected toolchain")
     lake = read(ROOT / "lake-manifest.json")
     pins = {p["name"]: p for p in lake["packages"]}
-    if lake["name"] != "uedaSupplement" or pins["anns"]["rev"] != ANNS or pins["mathlib"]["rev"] != MATHLIB:
+    if (lake["name"] != "uedaSupplement" or pins["anns"]["rev"] != ANNS
+            or pins["anns"]["inputRev"] != ANNS or pins["mathlib"]["rev"] != MATHLIB
+            or f'rev = "{ANNS}"' not in (ROOT / "lakefile.toml").read_text(encoding="utf-8").splitlines()):
         raise RuntimeError("Dependency pin mismatch")
     if any(p["type"] != "git" for p in pins.values()):
         raise RuntimeError("An unpinned local dependency was added")
@@ -96,20 +98,33 @@ def dependencies():
 
 def closure():
     folder = ROOT / ".lake/packages/anns"
-    seen, todo = set(), [ENTRY]
+    expected = read(ROOT / "Verification/MIGRATION.json")["current_anns_transitive_closure"]
+    shared, external = set(expected["modules"]), set(expected["direct_external_imports"])
+    if any(m.split(".")[0] not in {"Mathlib", "Init"} for m in external):
+        raise RuntimeError("Unexpected dependency in the shared proof inventory")
+    graph, imports, hashes, todo = {}, set(), {}, [ENTRY]
     while todo:
         module = todo.pop()
-        if module in seen:
+        if module in graph:
             continue
-        seen.add(module)
         path = folder / (module.replace(".", "/") + ".lean")
-        for dep in IMPORT.findall(path.read_text(encoding="utf-8")):
-            if dep.split(".")[0] in PREFIXES:
-                todo.append(dep)
-    expected = read(ROOT / "Verification/MIGRATION.json")["current_anns_transitive_closure"]["modules"]
-    if seen != set(expected) or len(seen) != 820:
+        data = path.read_bytes()
+        deps = set(IMPORT.findall(data.decode("utf-8")))
+        hashes[module] = hashlib.sha256(data).digest()
+        graph[module] = deps & shared
+        imports.update(deps - shared)
+        todo.extend(graph[module])
+    if set(graph) != shared or len(graph) != 820 or imports != external:
         raise RuntimeError("Shared source import closure changed")
-    return sorted(seen)
+    # The proof graph may use only the recorded shared modules, Init and Mathlib.
+    # TopologicalSorter raises CycleError for any cycle, including a self-import.
+    graphlib.TopologicalSorter(graph).prepare()
+    digest = hashlib.sha256()
+    for name in sorted(shared):
+        digest.update(name.encode("utf-8") + bytes(1) + hashes[name])
+    if digest.hexdigest() != expected["sources_sha256"]:
+        raise RuntimeError("Shared proof source digest changed")
+    return sorted(shared)
 
 
 def main():
@@ -172,6 +187,8 @@ def main():
             execute("mathlib_cache", [lake, "exe", "cache", "get", *modules])
         result["dependencies"] = dependencies()
         result["shared_source_modules"] = len(closure())
+        result["shared_import_graph_acyclic"] = True
+        result["shared_source_digest_checked"] = True
         execute("build", [lake, "build", "UedaSupplement"])
         result["completed_build"] = True
         result["fresh_project_and_anns_build"] = not any(caches.values())

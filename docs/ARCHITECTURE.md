@@ -2,7 +2,7 @@
 
 ## Current organization
 
-The Lake package in this repository is named `uedaSupplement`; its library is `UedaSupplement` and its public entry point is `import UedaSupplement`. Its dependency is the fixed ANNS commit `261e275fb5fe127d4ba31caf71fb818cb1623b88` (v0.87.0).
+The Lake package in this repository is named `uedaSupplement`; its library is `UedaSupplement` and its public entry point is `import UedaSupplement`. Its dependency is the fixed ANNS commit `113fc6c5c06e11cce6272a2432dfe3c3284423e9` (v0.89.0).
 
 | Part | Build owner | Purpose |
 | --- | --- | --- |
@@ -12,11 +12,11 @@ The Lake package in this repository is named `uedaSupplement`; its library is `U
 | Manuscript mapping and verification runner | This repository | Explain the statements and check the package being distributed |
 | Earlier complete supplement | Commit `93f9337745c16a3e8a3b735a3163d0e5160443fc` | Preserve the original source layout, optional modules and recorded checks |
 
-Only ANNS owns the `UedaTypeLinearization` modules in the current Lake build. The consumer package has a different name and imports the required module, `UedaTypeLinearization.ANNS.UedaRiemann`, rather than adding a second standalone copy or importing the entire `ANNS.Ueda` application library.
+ANNS builds the only copy of `UedaTypeLinearization`. Use `import UedaSupplement` to access the paper’s theorems. Avoid adding a second standalone copy of the shared modules to the same Lake project.
 
 ## Origin of the shared code
 
-ANNS incorporated 554 modules from the [published supplement](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects/UedaTypeLinearization/UedaTypeLinearization), which had 582 modules under that directory. Its [source record](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/docs/UEDA_SOURCES.md) identifies the original commit and Apache-2.0 license. Comparing those directories at the two fixed commits gives:
+ANNS incorporated 554 modules from the [published supplement](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects/UedaTypeLinearization/UedaTypeLinearization), which had 582 modules under that directory. Its [source record](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/UEDA_SOURCES.md) identifies the original commit and Apache-2.0 license. Comparing those directories at the two fixed commits gives:
 
 | Comparison | Files |
 | --- | ---: |
@@ -27,15 +27,17 @@ ANNS incorporated 554 modules from the [published supplement](https://github.com
 
 These counts concern the `UedaTypeLinearization/` directory, not all Lean files in either repository. The 28 remaining files are available in the historical snapshot; the current entry points use the supporting modules included in ANNS. Removing duplicate active sources is not a claim that every older auxiliary entry point has been ported to the new package. The [migration inventory](../Verification/MIGRATION.json) records the comparison.
 
-`Theorem38Batch.lean` now imports `ANNS.ChapterII.Siegel.SiegelMajorantTheorem`. The Chapter II copy preserves the `SiegelMajorant` namespace and includes import adjustments and small proof-script cleanups relative to the earlier standalone project. It is the copy used by this configuration. The source and license notices for the supporting modules remain in [ANNS](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/docs/THIRD_PARTY_NOTICES.md).
+`Theorem38Batch.lean` now imports `ANNS.ChapterII.Siegel.SiegelMajorantTheorem`. The Chapter II copy preserves the `SiegelMajorant` namespace and includes import adjustments and small proof-script cleanups relative to the earlier standalone project. It is the copy used by this configuration. The source and license notices for the supporting modules remain in [ANNS](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/THIRD_PARTY_NOTICES.md).
 
 ## Mathematical ownership and dependency direction
 
 The paper remains the primary mathematical reference. The singular-curve arguments originated in this supplement and are now distributed as shared modules in ANNS. Their physical location in that dependency does not make them an independent proof from the lecture notes.
 
-In particular, ANNS’s [smooth-curve linearization application](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/ANNSUeda/Linearization.lean) calls the singular-curve endpoints from this development. The supplement continues to expose the original singular-curve endpoints, including their original geometric and arithmetic hypotheses. It does not replace them with the smooth-curve application.
+In particular, ANNS’s [smooth-curve linearization application](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNSUeda/Linearization.lean) calls the singular-curve endpoints from this development. The supplement continues to expose the original singular-curve endpoints, including their original geometric and arithmetic hypotheses. It does not replace them with the smooth-curve application.
 
-The shared configuration avoids a circular Lake dependency: ANNS contains the proof modules it needs, and this small consumer package depends on ANNS. Returning the proof implementation to a separately maintained paper package while keeping ANNS’s applications would require a coordinated split of foundations and applications. That larger extraction is not part of this reorganization.
+The [four paper-facing statements](../UedaSupplement/Theorems.lean) import `UedaTypeLinearization.ANNS.UedaRiemann`. Following that module’s imports gives 554 modules under `UedaTypeLinearization`, 199 under `Oka` and 67 under `ANNS`. Neither the ANNS smooth-curve application nor the examples under `docs/papers/` belong to that set. The example for a reduced curve imports this supplement in a separate project.
+
+During a Lean verification run, [the runner](../verify_publication.py) checks the shared source files against [the inventory](../Verification/MIGRATION.json), orders the import graph to detect cycles and checks that its only other direct imports come from `Init` and `Mathlib`. [Origins.lean](../Verification/Origins.lean) separately checks the locations of the 820 shared modules seen by Lean. [Audit.lean](../Verification/Audit.lean) checks the four original statements and the four wrappers, including their axiom dependencies. These tests concern formal dependencies. They cannot determine whether the terms faithfully capture the intended geometry.
 
 ## Scope of the reorganization
 
@@ -63,9 +65,7 @@ A handoff between Codex sessions should include both repository commit IDs, the 
 
 ## Verification and historical records
 
-The current verification must build this package with the fixed dependency and check its theorem signatures and axiom dependencies in [Verification/Audit.lean](../Verification/Audit.lean). Earlier successful runs are evidence about the earlier configuration only. The [reproduction guide](../REVERIFY_JA.md) explains the current commands; the [history guide](../history/README.md) links to the previous source and records.
-
-The source provenance, mathematical scope and build result are separate facts. Agreement of source text does not by itself replace a build of the new dependency configuration, and Lean’s checks do not replace mathematical review of the correspondence with the paper.
+The [v0.89.0 results](../Verification/ANNS_089.json) record an incremental check. [Earlier CI](../Verification/RESULT.json) was run with ANNS v0.87.0. The [reproduction guide](../REVERIFY_JA.md) gives the current commands and the [history guide](../history/README.md) identifies the standalone configuration.
 
 The source comparison can also be reproduced with `python3 scripts/check_migration.py`
 after the pinned ANNS checkout is available. It compares the old Git snapshot with

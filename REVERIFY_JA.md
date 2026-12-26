@@ -29,9 +29,15 @@ python3 verify_publication.py --fetch-cache
 lake build UedaSupplement
 ```
 
-検証用スクリプトは、必ず先に `lake build UedaSupplement` を実行し、その後 [Verification/Audit.lean](Verification/Audit.lean) を用いて公開定理の型と公理依存を調べます。[Verification/Origins.lean](Verification/Origins.lean) では、共有モジュールのソースとコンパイル済みファイルが固定した ANNS の場所から読み込まれること、および同名の旧コピーが検索パスに混在しないことを検査します。単に `lake build` が成功することと、公開定理の型を以前のものと比較することは、別の確認です。
+検証用スクリプトは、ソースの照合後に `lake build UedaSupplement` を実行し、続いて [Verification/Audit.lean](Verification/Audit.lean) を用いて公開定理の型と公理依存を調べます。[Verification/Origins.lean](Verification/Origins.lean) では、共有モジュールのソースとコンパイル済みファイルが固定した ANNS の場所から読み込まれること、および同名の旧コピーが検索パスに混在しないことを検査します。単に `lake build` が成功することと、公開定理の型を以前のものと比較することは、別の確認です。
 
-各実行の結果とログは `publication_verification_runs/<timestamp>/` に保存されます。その実行の `RESULT.json` を確認してください。リポジトリに同梱する検証状態は [Verification/RESULT.json](Verification/RESULT.json)、初回コンパイルの記録は [Verification/INITIAL_BUILD.json](Verification/INITIAL_BUILD.json)、移行時のソース比較は [Verification/MIGRATION.json](Verification/MIGRATION.json) に記録します。
+各実行の結果とログは `publication_verification_runs/<timestamp>/` に保存されます。その実行の `RESULT.json` を確認してください。[今回の差分検証](Verification/ANNS_089.json)は共有820ファイルの一致を確認してコンパイル済みの依存先を再利用しました。[過去の CI](Verification/RESULT.json) と[当時の初回ビルド](Verification/INITIAL_BUILD.json) は ANNS v0.87.0 の記録です。
+
+### 依存の向きの確認
+
+`verify_publication.py` は Lean の実行時に [共有ソースの一覧](Verification/MIGRATION.json) とファイルのハッシュを照合します。定理の読み込み元 `UedaTypeLinearization.ANNS.UedaRiemann` からたどる820本は、論文由来の554本、Oka の199本、ANNS の67本です。これらの間で循環がなく、一覧の外で直接参照するモジュールは Init と Mathlib に限られることを確認します。特異曲線の証明では、滑らかな曲線への応用や ANNS の `docs/papers/` にある論文併用例を読み込みません。
+
+移管前からのソースの対応も調べる場合は、上の検証を実行してから `python3 scripts/check_migration.py` を実行してください。履歴を省略して取得した場合は、先に `git fetch origin 93f9337745c16a3e8a3b735a3163d0e5160443fc` を実行します。
 
 ## 論文側と ANNS を新規にビルドする場合
 
@@ -48,7 +54,7 @@ python3 verify_publication.py --fetch-cache --require-clean
 | 対象 | 固定値 |
 | --- | --- |
 | Lean | `leanprover/lean4:v4.37.0-rc1` |
-| ANNS | `261e275fb5fe127d4ba31caf71fb818cb1623b88`（v0.87.0） |
+| ANNS | `113fc6c5c06e11cce6272a2432dfe3c3284423e9`（v0.89.0） |
 | mathlib | `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
 
 依存先はリポジトリの Lake 設定と manifest に従います。再現するときに `main` の最新状態や別のリリースへ置き換えないでください。現在の ANNS は `UedaTypeLinearization` モジュールも提供するため、旧版の独立した同名パッケージを同じ Lake プロジェクトへ追加する必要はありません。

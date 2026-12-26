@@ -1,5 +1,5 @@
 {
-  "anns_revision": "261e275fb5fe127d4ba31caf71fb818cb1623b88",
+  "anns_revision": "113fc6c5c06e11cce6272a2432dfe3c3284423e9",
   "paper_revision": "93f9337745c16a3e8a3b735a3163d0e5160443fc",
   "counts": {
     "anns": 554,
@@ -322,6 +322,8 @@
   "current_anns_transitive_closure": {
     "entry": "UedaTypeLinearization.ANNS.UedaRiemann",
     "local_lean_files": 820,
+    "sources_sha256": "173ab89544654d60b63c8da272386e0b8af69bc6ad3e90b1eb9f3e333d2a6342",
+    "sources_sha256_method": "For each sorted module, feed UTF-8 module name, a NUL byte and the raw SHA-256 of its Lean file into SHA-256.",
     "prefix_counts": {
       "Oka": 199,
       "UedaTypeLinearization": 554,
@@ -1577,7 +1579,7 @@
   "repositories": {
     "anns": {
       "url": "https://github.com/takayuki-koike-math/anns-lean",
-      "revision": "261e275fb5fe127d4ba31caf71fb818cb1623b88",
+      "revision": "113fc6c5c06e11cce6272a2432dfe3c3284423e9",
       "source_prefix": "UedaTypeLinearization/"
     },
     "paper": {
@@ -1586,7 +1588,7 @@
       "source_prefix": "LeanProjects/UedaTypeLinearization/UedaTypeLinearization/"
     }
   },
-  "provenance_document": "https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/docs/UEDA_SOURCES.md",
+  "provenance_document": "https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/UEDA_SOURCES.md",
   "siegel_terminal_after_import_rewrite_identical": true,
   "endpoint_declaration_source_files_identical_bytes": {
     "ANNS/UedaEndpoints.lean": true,

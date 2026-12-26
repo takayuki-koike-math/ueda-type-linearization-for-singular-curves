@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "state": "PASSED",
+  "scope": "Incremental source, type, axiom and module-origin checks against ANNS v0.89.0. Compiled the two paper library modules with Lean directly. Reused checked shared artifacts. No fresh ANNS build or new CI run is claimed.",
+  "anns_revision": "113fc6c5c06e11cce6272a2432dfe3c3284423e9",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "previous_anns_revision": "261e275fb5fe127d4ba31caf71fb818cb1623b88",
+  "source_manifest_sha256": "a855b371ddca2349fdd351b28783cef6c2024eab0bff56ec326ecbfb9898c14f",
+  "shared_source_modules": 820,
+  "shared_sources_identical_to_previous_pin": 820,
+  "shared_import_graph_acyclic": true,
+  "shared_source_digest_checked": true,
+  "direct_imports_outside_shared_modules": {
+    "Init": 2,
+    "Mathlib": 247
+  },
+  "migration_source_comparison": "passed",
+  "local_modules_compiled": [
+    "UedaSupplement.Theorems",
+    "UedaSupplement"
+  ],
+  "origin_audit": "PASS origins | 820 modules",
+  "theorem_audit": [
+    "Ueda.Manuscript.theorem_1_1_normalization_foundations -> Ueda.Manuscript.theorem_1_1_normalization_foundations_from_anns | Round 84 match | axioms [propext, Classical.choice, Quot.sound]",
+    "Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary -> Ueda.Manuscript.theorem_1_1_normalization_foundations_arbitrary_from_anns | Round 84 match | axioms [propext, Classical.choice, Quot.sound]",
+    "Ueda.Manuscript.theorem_1_2_normalization_foundations -> Ueda.Manuscript.theorem_1_2_riemann_from_anns | Round 84 match | axioms [propext, Classical.choice, Quot.sound]",
+    "Ueda.Manuscript.theorem_1_2_normalization_foundations_arbitrary -> Ueda.Manuscript.theorem_1_2_riemann_arbitrary_from_anns | Round 84 match | axioms [propext, Classical.choice, Quot.sound]",
+    "wrapper UedaSupplement.theorem_1_1 | exact type | axioms [propext, Classical.choice, Quot.sound]",
+    "wrapper UedaSupplement.theorem_1_1_arbitrary | exact type | axioms [propext, Classical.choice, Quot.sound]",
+    "wrapper UedaSupplement.theorem_1_2 | exact type | axioms [propext, Classical.choice, Quot.sound]",
+    "wrapper UedaSupplement.theorem_1_2_arbitrary | exact type | axioms [propext, Classical.choice, Quot.sound]"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_background_theorem_arguments": [],
+  "general_a04_proved": false,
+  "independent_reproduction": "python3 verify_publication.py --fetch-cache --require-clean",
+  "previous_ci_record": "RESULT.json",
+  "log_sha256": {
+    "Audit": "d8a9b60b9d98f9362b7d00c90ad0c86cfd7c084ed42545f1e31e3a28a56e77c2",
+    "Origins": "84a1666f7a1fd25dbbb49b1109a104fabe9ca759e1bd7642c4f6e16592008919"
+  }
+}

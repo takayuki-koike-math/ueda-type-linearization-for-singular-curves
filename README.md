@@ -28,13 +28,15 @@ The `_arbitrary` variants give the same equivalences for any chosen unitary flat
 
 ## Shared proofs and mathematical inputs
 
-The supporting proof modules now come from a fixed revision of [ANNS v0.87.0](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/lakefile.toml), commit `261e275fb5fe127d4ba31caf71fb818cb1623b88`. ANNS includes the paper-specific proof modules originally developed in this supplement, as well as the Oka, Cartan and topology libraries they use. This repository provides the paper’s entry points, correspondence with the manuscript and verification instructions. The arrangement gives the shared modules one build owner. It continues to use the original paper proofs; it is not a replacement by an independent proof of the smooth-curve case. [Architecture and provenance](docs/ARCHITECTURE.md)
+The project pins [ANNS v0.89.0](https://github.com/takayuki-koike-math/anns-lean/tree/113fc6c5c06e11cce6272a2432dfe3c3284423e9). The proofs of Theorems 1.1 and 1.2 originated in this supplement. ANNS distributes them in `UedaTypeLinearization` alongside the analytic and topological results they use. The four declarations in [this repository](UedaSupplement/Theorems.lean) expose those proofs under the names above.
 
-**Cartan B (A03).** The [Cartan B bridge](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/UedaCartan.lean) uses the Oka library in ANNS to prove the full statement required here: every coherent analytic module sheaf on a Stein open domain in $\mathbb{C}^2$ has vanishing cohomology in every positive degree. This supplies A03 for both theorems.
+**Which results depend on which?** The paper imports the original singular-curve proofs. The smooth-curve application in ANNS also uses them. Neither the smooth-curve application nor ANNS’s examples using companion repositories enter the proofs of the four declarations. The [dependency check](verify_publication.py) follows all 820 shared modules to their imports in Lean and Mathlib and checks for cycles. See [architecture and provenance](docs/ARCHITECTURE.md).
 
-**Triangulation (A04).** Theorem 1.2 already assumes local irreducibility. Its compact curve is therefore homeomorphic to its normalization, a compact Riemann surface. The [proof for this curve](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/ANNS/CurveBridge.lean) transports a finite triangulation obtained from [`ANNS.Riemann.compact_riemann_triangulable`](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/ANNS/Riemann/Triangulation.lean). Neither version of Theorem 1.2 requires triangulation as an input. Theorem 1.1 needs no triangulation. **This reorganization does not prove or connect the original A04 for all compact reduced analytic curves, including locally reducible ones.** The four entry points use the established argument for the curve appearing in Theorem 1.2.
+**Cartan B (A03).** The [Cartan B bridge](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/UedaCartan.lean) uses the Oka library in ANNS to prove the full statement required here: every coherent analytic module sheaf on a Stein open domain in $\mathbb{C}^2$ has vanishing cohomology in every positive degree. This supplies A03 for both theorems.
 
-**Normalization (C12).** The [normalization construction](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/UedaTypeLinearization/Normalization/ProvedNormalization.lean) gives a proper surjective holomorphic map with finite fibres. At a point where the full vanishing ideal is prime, the fibre consists of a single point. The mathematical discussion and source correspondence in the [historical supplement](history/README.md) remain available.
+**Triangulation (A04).** Theorem 1.2 already assumes local irreducibility. Its compact curve is therefore homeomorphic to its normalization, a compact Riemann surface. The [proof for this curve](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/ANNS/CurveBridge.lean) transports a finite triangulation obtained from [`ANNS.Riemann.compact_riemann_triangulable`](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/Riemann/Triangulation.lean). Neither version of Theorem 1.2 requires triangulation as an input. Theorem 1.1 needs no triangulation. **This reorganization does not prove or connect the original A04 for all compact reduced analytic curves, including locally reducible ones.** The four entry points use the established argument for the curve appearing in Theorem 1.2.
+
+**Normalization (C12).** The [normalization construction](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/Normalization/ProvedNormalization.lean) gives a proper surjective holomorphic map with finite fibres. At a point where the full vanishing ideal is prime, the fibre consists of a single point. The mathematical discussion and source correspondence in the [historical supplement](history/README.md) remain available.
 
 ## Reproducing the checks
 
@@ -44,7 +46,7 @@ From the repository root, Python 3.10 or later can check the recorded integrity 
 python3 verify_publication.py --integrity-only
 ```
 
-For the Lean checks, use Linux or WSL with Git, Python and Elan. The project pins Lean `4.37.0-rc1`, ANNS commit `261e275fb5fe127d4ba31caf71fb818cb1623b88` and mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+For the Lean checks, use Linux or WSL with Git, Python and Elan. The project pins Lean `4.37.0-rc1`, ANNS commit `113fc6c5c06e11cce6272a2432dfe3c3284423e9` and mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
 
 ```sh
 elan toolchain install leanprover/lean4:v4.37.0-rc1
@@ -53,13 +55,9 @@ python3 verify_publication.py --fetch-cache
 
 For a direct build of the library, run `lake build UedaSupplement` from the repository root. The verification runner additionally checks the public theorem types and their axiom dependencies in [Verification/Audit.lean](Verification/Audit.lean). Each run writes its own result and logs under `publication_verification_runs/`. These checks concern the formal statements; their correspondence with the manuscript remains a matter for mathematical review. [Detailed reproduction instructions, in Japanese](REVERIFY_JA.md)
 
-The [recorded verification result](Verification/RESULT.json) and
-[initial compilation record](Verification/INITIAL_BUILD.json) describe the checks
-of this shared configuration. The initial build can take substantial time,
-especially in the formal-neighborhood modules. Later runs can reuse matching
-compiled modules; the verification record distinguishes that from an initial build.
+The [v0.89.0 verification record](Verification/ANNS_089.json) describes an incremental check. All 820 shared source files match the previous pin. The two local library modules were compiled against the matching build artifacts, and Lean checked the public types, axiom dependencies and module origins. For a new build of both this package and the shared modules, run `python3 verify_publication.py --fetch-cache --require-clean` from a fresh checkout.
 
-The [previous published snapshot](history/README.md) preserves its source files and verification records. Those records describe the previous configuration and are not a verification result for this reorganized package.
+The [earlier CI result](Verification/RESULT.json) and [initial local build record](Verification/INITIAL_BUILD.json) concern ANNS v0.87.0. The [history guide](history/README.md) covers the original standalone supplement.
 
 ## Manuscript checksums
 
@@ -76,4 +74,4 @@ The accompanying paper acknowledges support from JSPS KAKENHI Grant Number JP23K
 
 ## License
 
-The original Lean and Python source files in this repository are licensed under the [Apache License, Version 2.0](LICENSE). External dependencies retain their respective licenses. The ANNS dependency records the origin and license of the shared proof modules in its [source notes](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/docs/UEDA_SOURCES.md) and [third-party notices](https://github.com/takayuki-koike-math/anns-lean/blob/261e275fb5fe127d4ba31caf71fb818cb1623b88/docs/THIRD_PARTY_NOTICES.md).
+The original Lean and Python source files in this repository are licensed under the [Apache License, Version 2.0](LICENSE). External dependencies retain their respective licenses. The ANNS dependency records the origin and license of the shared proof modules in its [source notes](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/UEDA_SOURCES.md) and [third-party notices](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/THIRD_PARTY_NOTICES.md).

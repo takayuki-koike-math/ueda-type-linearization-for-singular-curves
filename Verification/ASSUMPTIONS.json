@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "Four paper-facing endpoints; no claim about every declaration in ANNS.",
   "paper": "https://arxiv.org/abs/2612.09133",
-  "anns_revision": "261e275fb5fe127d4ba31caf71fb818cb1623b88",
+  "anns_revision": "113fc6c5c06e11cce6272a2432dfe3c3284423e9",
   "historical_revision": "93f9337745c16a3e8a3b735a3163d0e5160443fc",
   "allowed_axioms": [
     "propext",
